@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "tom/**"]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Check and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev pkg-config
+      - name: cargo check
+        run: cargo check --all-targets --locked
+      - name: Unit tests
+        run: cargo test --locked --lib --bins
+      - name: Shader tests
+        run: cargo test --locked --test shaders
+      - name: MCP tests
+        run: cargo test --locked --test mcp

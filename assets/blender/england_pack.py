@@ -874,7 +874,7 @@ def bounds(obs):
     return lo, hi
 
 
-def export_all():
+def export_all(manifest_name="manifest.json"):
     manifest = []
     for cat, name, root, objs, note in ASSETS:
         d = os.path.join(PACK, cat)
@@ -891,7 +891,7 @@ def export_all():
         manifest.append(dict(name=name, category=cat, file=f"{cat}/{fn}", triangles=tris(objs),
                              size_m=dict(width=round(hi.x - lo.x, 3), length=round(hi.y - lo.y, 3), height=round(hi.z - lo.z, 3)),
                              nodes=[o.name for o in objs], note=note))
-    with open(os.path.join(PACK, "manifest.json"), "w") as f:
+    with open(os.path.join(PACK, manifest_name), "w") as f:
         json.dump(dict(units="metres", up="+Y", forward="-Z (vehicle nose, sign and person face)", origin="ground, centre",
                        count=len(manifest), assets=manifest), f, indent=1)
     return manifest
@@ -956,9 +956,76 @@ def layout_and_render():
     shot("preview_people.png", (-0.6, -30, 0.9), 60, 17, (2000, 700))
 
 
-build_vehicles()
-build_props()
-build_people()
-m = export_all()
-print("exported", len(m), "assets,", sum(a["triangles"] for a in m), "triangles")
-layout_and_render()
+def finish_pack(tag, render=True):
+    """For add-on scripts: export everything registered, write
+    manifest_<tag>.json, lay the assets out in a grid, save
+    blender/england_pack_<tag>.blend and render preview_<tag>.jpg."""
+    global ASSETS
+    man = export_all("manifest_%s.json" % tag)
+    print("exported", len(man), "assets,", sum(a["triangles"] for a in man), "triangles")
+    sizes = []
+    for cat, name, root, objs, note in ASSETS:
+        lo, hi = bounds(objs)
+        sizes.append((lo, hi))
+    total = sum((hi.x - lo.x + 1.0) * (hi.y - lo.y + 1.0) for lo, hi in sizes)
+    roww = max(8.0, math.sqrt(total) * 1.5)
+    x = y = rowd = 0.0
+    maxx = 0.0
+    for (cat, name, root, objs, note), (lo, hi) in zip(ASSETS, sizes):
+        w, d = hi.x - lo.x + 1.0, hi.y - lo.y + 1.0
+        if x + w > roww and x > 0:
+            x, y, rowd = 0.0, y - rowd, 0.0
+        root.location.x += x - lo.x + 0.5
+        root.location.y += y - hi.y - 0.5
+        x += w
+        rowd = max(rowd, d)
+        maxx = max(maxx, x)
+    depth = -(y - rowd)
+    os.makedirs(os.path.join(OUT_ASSETS, "blender"), exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_ASSETS, "blender", "england_pack_%s.blend" % tag))
+    if not render:
+        return man
+    gm = bpy.data.meshes.new("ground")
+    gb = bmesh.new()
+    bmesh.ops.create_grid(gb, x_segments=1, y_segments=1, size=300)
+    gb.to_mesh(gm)
+    go = bpy.data.objects.new("ground", gm)
+    gm.materials.append(mat("#5c6166", 0.9))
+    COL.objects.link(go)
+    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+    sun.data.energy = 3.5
+    sun.rotation_euler = (math.radians(50), 0, math.radians(150))
+    COL.objects.link(sun)
+    w = bpy.data.worlds.new("w")
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.7, 0.95, 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.9
+    scene.world = w
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = 16
+    scene.cycles.use_denoising = False
+    scene.view_settings.view_transform = "Standard"
+    scene.render.image_settings.file_format = "JPEG"
+    scene.render.image_settings.quality = 85
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    cam.data.type = "ORTHO"
+    cam.data.ortho_scale = (maxx + depth) * 0.8 + 4
+    cam.data.clip_end = 2000
+    d = Vector((0.75, 1.0, 0.75)).normalized()
+    cam.location = Vector((maxx / 2, -depth / 2, 1.0)) + d * 400
+    cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    COL.objects.link(cam)
+    scene.camera = cam
+    scene.render.resolution_x, scene.render.resolution_y = 1800, 1200
+    scene.render.filepath = os.path.join(PACK, "preview_%s.jpg" % tag)
+    bpy.ops.render.render(write_still=True)
+    return man
+
+
+if __name__ == "__main__":
+    build_vehicles()
+    build_props()
+    build_people()
+    m = export_all()
+    print("exported", len(m), "assets,", sum(a["triangles"] for a in m), "triangles")
+    layout_and_render()

@@ -30,7 +30,7 @@ This fork treats England as the home region (`src/england.rs`):
 
 - **Finer ground.** Inside England the terrain is built from zoom 15 elevation tiles, about 2.9 m a sample instead of 5.7 m. Those tiles come from the Environment Agency's 2 m LIDAR composite, so embankments, cuttings, quaysides and river banks are really there. Physics, roads and buildings read the same heights, so nothing floats.
 - **Deeper streaming.** With no `--max-zoom`, imagery and ground mesh stream to zoom 19 over England (17 elsewhere). Pass `--max-zoom 17` if your connection or GPU struggles.
-- **Places.** The game starts at Tower Bridge, the globe labels 45 English towns and cities once you zoom in, and the one-click starts lead with English landmarks from St Michael's Mount to Bamburgh Castle.
+- **Places.** The game starts at Onesign and Digital on Princesway North in Team Valley, Gateshead, the globe labels 45 English towns and cities once you zoom in, and the one-click starts lead with English landmarks from St Michael's Mount to Bamburgh Castle.
 
 For the best picture add `--graphics ultra`, and `--render-scale 2 --upscaler bilinear` if the GPU has room.
 

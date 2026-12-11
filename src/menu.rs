@@ -112,6 +112,7 @@ pub const CITIES: &[(&str, f64, f64, u8)] = &[
 
 /// Places offered as one-click starts.
 pub const QUICK: &[(&str, f64, f64)] = &[
+    ("Onesign and Digital, Team Valley", 54.9330, -1.6237),
     ("Tower Bridge", 51.5055, -0.0754),
     ("Tyne Bridge", 54.9680, -1.6060),
     ("Durham Cathedral", 54.7732, -1.5763),

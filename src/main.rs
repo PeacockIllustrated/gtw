@@ -651,9 +651,10 @@ fn parse_args() -> Args {
 
 fn parse_args_from(v: &[String]) -> Result<Args, String> {
     let mut a = Args {
-        // Tower Bridge, from the west: England is the home region (england.rs)
-        lat: 51.5055,
-        lon: -0.0900,
+        // Onesign and Digital, Princesway North, Team Valley, Gateshead (NE11 0TU,
+        // the postcode's centre): England is the home region (england.rs)
+        lat: 54.9330,
+        lon: -1.6237,
         alt: None,
         agl: None,
         heading: 95.0,

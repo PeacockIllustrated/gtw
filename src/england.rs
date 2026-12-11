@@ -177,6 +177,7 @@ mod tests {
             ("Kielder", 55.2340, -2.5800),
             ("Scafell Pike", 54.4542, -3.2116),
             ("Birmingham", 52.4862, -1.8904),
+            ("Team Valley, Gateshead", 54.9330, -1.6237),
         ] {
             assert!(contains(lat, lon), "{name} should be in England");
         }

@@ -3,7 +3,7 @@
  "up": "+Y",
  "forward": "-Z (vehicle nose, sign and person face)",
  "origin": "ground, centre",
- "count": 68,
+ "count": 384,
  "assets": [
   {
    "name": "hatchback red",
@@ -1224,6 +1224,5407 @@
     "student lower leg r"
    ],
    "note": ""
+  },
+  {
+   "name": "terraced house red door",
+   "category": "buildings",
+   "file": "buildings/terraced_house_red_door.glb",
+   "triangles": 576,
+   "size_m": {
+    "width": 5.0,
+    "length": 8.7,
+    "height": 9.35
+   },
+   "nodes": [
+    "terraced house red door"
+   ],
+   "note": "Victorian red-brick mid-terrace, 5 m frontage"
+  },
+  {
+   "name": "terraced house green door bay",
+   "category": "buildings",
+   "file": "buildings/terraced_house_green_door_bay.glb",
+   "triangles": 612,
+   "size_m": {
+    "width": 5.0,
+    "length": 9.03,
+    "height": 9.35
+   },
+   "nodes": [
+    "terraced house green door bay"
+   ],
+   "note": "Victorian terrace with a ground-floor bay"
+  },
+  {
+   "name": "terraced house blue door",
+   "category": "buildings",
+   "file": "buildings/terraced_house_blue_door.glb",
+   "triangles": 576,
+   "size_m": {
+    "width": 5.0,
+    "length": 8.7,
+    "height": 9.35
+   },
+   "nodes": [
+    "terraced house blue door"
+   ],
+   "note": "dark-brick terrace"
+  },
+  {
+   "name": "terraced house painted",
+   "category": "buildings",
+   "file": "buildings/terraced_house_painted.glb",
+   "triangles": 612,
+   "size_m": {
+    "width": 5.0,
+    "length": 9.03,
+    "height": 9.35
+   },
+   "nodes": [
+    "terraced house painted"
+   ],
+   "note": "painted render terrace with bay"
+  },
+  {
+   "name": "terraced house yellow brick",
+   "category": "buildings",
+   "file": "buildings/terraced_house_yellow_brick.glb",
+   "triangles": 576,
+   "size_m": {
+    "width": 5.0,
+    "length": 8.7,
+    "height": 9.35
+   },
+   "nodes": [
+    "terraced house yellow brick"
+   ],
+   "note": "London stock brick terrace"
+  },
+  {
+   "name": "terrace row",
+   "category": "buildings",
+   "file": "buildings/terrace_row.glb",
+   "triangles": 2376,
+   "size_m": {
+    "width": 20.0,
+    "length": 9.03,
+    "height": 9.35
+   },
+   "nodes": [
+    "terrace row"
+   ],
+   "note": "four terraced houses, 20 m"
+  },
+  {
+   "name": "semi detached pair",
+   "category": "buildings",
+   "file": "buildings/semi_detached_pair.glb",
+   "triangles": 1076,
+   "size_m": {
+    "width": 14.4,
+    "length": 9.09,
+    "height": 9.75
+   },
+   "nodes": [
+    "semi detached pair"
+   ],
+   "note": "1930s semi-detached pair with two-storey bays"
+  },
+  {
+   "name": "detached house",
+   "category": "buildings",
+   "file": "buildings/detached_house.glb",
+   "triangles": 848,
+   "size_m": {
+    "width": 13.5,
+    "length": 9.34,
+    "height": 9.75
+   },
+   "nodes": [
+    "detached house"
+   ],
+   "note": "detached house with porch and attached garage"
+  },
+  {
+   "name": "bungalow",
+   "category": "buildings",
+   "file": "buildings/bungalow.glb",
+   "triangles": 588,
+   "size_m": {
+    "width": 12.4,
+    "length": 9.02,
+    "height": 6.45
+   },
+   "nodes": [
+    "bungalow"
+   ],
+   "note": ""
+  },
+  {
+   "name": "stone cottage",
+   "category": "buildings",
+   "file": "buildings/stone_cottage.glb",
+   "triangles": 816,
+   "size_m": {
+    "width": 8.9,
+    "length": 7.14,
+    "height": 8.65
+   },
+   "nodes": [
+    "stone cottage"
+   ],
+   "note": ""
+  },
+  {
+   "name": "thatched cottage",
+   "category": "buildings",
+   "file": "buildings/thatched_cottage.glb",
+   "triangles": 656,
+   "size_m": {
+    "width": 9.8,
+    "length": 7.1,
+    "height": 7.55
+   },
+   "nodes": [
+    "thatched cottage"
+   ],
+   "note": ""
+  },
+  {
+   "name": "georgian townhouse",
+   "category": "buildings",
+   "file": "buildings/georgian_townhouse.glb",
+   "triangles": 1192,
+   "size_m": {
+    "width": 7.247,
+    "length": 11.14,
+    "height": 12.05
+   },
+   "nodes": [
+    "georgian townhouse"
+   ],
+   "note": ""
+  },
+  {
+   "name": "farmhouse",
+   "category": "buildings",
+   "file": "buildings/farmhouse.glb",
+   "triangles": 1224,
+   "size_m": {
+    "width": 13.4,
+    "length": 8.99,
+    "height": 9.65
+   },
+   "nodes": [
+    "farmhouse"
+   ],
+   "note": ""
+  },
+  {
+   "name": "tower block",
+   "category": "buildings",
+   "file": "buildings/tower_block.glb",
+   "triangles": 1944,
+   "size_m": {
+    "width": 20.2,
+    "length": 15.75,
+    "height": 35.6
+   },
+   "nodes": [
+    "tower block"
+   ],
+   "note": "10-storey council block"
+  },
+  {
+   "name": "low rise flats",
+   "category": "buildings",
+   "file": "buildings/low_rise_flats.glb",
+   "triangles": 1164,
+   "size_m": {
+    "width": 18.06,
+    "length": 10.1,
+    "height": 8.86
+   },
+   "nodes": [
+    "low rise flats"
+   ],
+   "note": "three-storey flats with balconies"
+  },
+  {
+   "name": "pub",
+   "category": "buildings",
+   "file": "buildings/pub.glb",
+   "triangles": 1688,
+   "size_m": {
+    "width": 13.4,
+    "length": 10.67,
+    "height": 10.35
+   },
+   "nodes": [
+    "pub"
+   ],
+   "note": "generic pub with hanging sign"
+  },
+  {
+   "name": "corner shop",
+   "category": "buildings",
+   "file": "buildings/corner_shop.glb",
+   "triangles": 1888,
+   "size_m": {
+    "width": 7.5,
+    "length": 9.65,
+    "height": 10.05
+   },
+   "nodes": [
+    "corner shop"
+   ],
+   "note": "newsagent with a second frontage on +x"
+  },
+  {
+   "name": "fish and chip shop",
+   "category": "buildings",
+   "file": "buildings/fish_and_chip_shop.glb",
+   "triangles": 1064,
+   "size_m": {
+    "width": 6.3,
+    "length": 9.65,
+    "height": 9.95
+   },
+   "nodes": [
+    "fish and chip shop"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bakery",
+   "category": "buildings",
+   "file": "buildings/bakery.glb",
+   "triangles": 1324,
+   "size_m": {
+    "width": 6.3,
+    "length": 10.55,
+    "height": 9.95
+   },
+   "nodes": [
+    "bakery"
+   ],
+   "note": ""
+  },
+  {
+   "name": "charity shop",
+   "category": "buildings",
+   "file": "buildings/charity_shop.glb",
+   "triangles": 1048,
+   "size_m": {
+    "width": 6.06,
+    "length": 9.65,
+    "height": 6.76
+   },
+   "nodes": [
+    "charity shop"
+   ],
+   "note": ""
+  },
+  {
+   "name": "post office",
+   "category": "buildings",
+   "file": "buildings/post_office.glb",
+   "triangles": 968,
+   "size_m": {
+    "width": 7.3,
+    "length": 9.65,
+    "height": 9.95
+   },
+   "nodes": [
+    "post office"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bank",
+   "category": "buildings",
+   "file": "buildings/bank.glb",
+   "triangles": 1200,
+   "size_m": {
+    "width": 10.2,
+    "length": 11.58,
+    "height": 8.66
+   },
+   "nodes": [
+    "bank"
+   ],
+   "note": ""
+  },
+  {
+   "name": "high street shop row",
+   "category": "buildings",
+   "file": "buildings/high_street_shop_row.glb",
+   "triangles": 4816,
+   "size_m": {
+    "width": 27.66,
+    "length": 10.65,
+    "height": 9.46
+   },
+   "nodes": [
+    "high street shop row"
+   ],
+   "note": "five shops with two floors of flats above"
+  },
+  {
+   "name": "supermarket",
+   "category": "buildings",
+   "file": "buildings/supermarket.glb",
+   "triangles": 836,
+   "size_m": {
+    "width": 32.6,
+    "length": 24.85,
+    "height": 7.82
+   },
+   "nodes": [
+    "supermarket"
+   ],
+   "note": ""
+  },
+  {
+   "name": "parish church",
+   "category": "buildings",
+   "file": "buildings/parish_church.glb",
+   "triangles": 992,
+   "size_m": {
+    "width": 9.2,
+    "length": 26.55,
+    "height": 20.5
+   },
+   "nodes": [
+    "parish church"
+   ],
+   "note": "nave, chancel and west tower"
+  },
+  {
+   "name": "village hall",
+   "category": "buildings",
+   "file": "buildings/village_hall.glb",
+   "triangles": 1004,
+   "size_m": {
+    "width": 10.6,
+    "length": 18.15,
+    "height": 6.92
+   },
+   "nodes": [
+    "village hall"
+   ],
+   "note": ""
+  },
+  {
+   "name": "primary school",
+   "category": "buildings",
+   "file": "buildings/primary_school.glb",
+   "triangles": 1636,
+   "size_m": {
+    "width": 26.4,
+    "length": 11.69,
+    "height": 8.6
+   },
+   "nodes": [
+    "primary school"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fire station",
+   "category": "buildings",
+   "file": "buildings/fire_station.glb",
+   "triangles": 1300,
+   "size_m": {
+    "width": 21.93,
+    "length": 13.45,
+    "height": 13.2
+   },
+   "nodes": [
+    "fire station"
+   ],
+   "note": "three bays and a drill tower"
+  },
+  {
+   "name": "police station",
+   "category": "buildings",
+   "file": "buildings/police_station.glb",
+   "triangles": 1164,
+   "size_m": {
+    "width": 14.06,
+    "length": 10.85,
+    "height": 11.4
+   },
+   "nodes": [
+    "police station"
+   ],
+   "note": ""
+  },
+  {
+   "name": "railway station",
+   "category": "buildings",
+   "file": "buildings/railway_station.glb",
+   "triangles": 1724,
+   "size_m": {
+    "width": 20.4,
+    "length": 10.55,
+    "height": 7.75
+   },
+   "nodes": [
+    "railway station"
+   ],
+   "note": "street side +y, platform canopy -y"
+  },
+  {
+   "name": "petrol station",
+   "category": "buildings",
+   "file": "buildings/petrol_station.glb",
+   "triangles": 1080,
+   "size_m": {
+    "width": 18.93,
+    "length": 16.243,
+    "height": 5.3
+   },
+   "nodes": [
+    "petrol station"
+   ],
+   "note": "canopy, pumps, kiosk and price totem"
+  },
+  {
+   "name": "warehouse unit",
+   "category": "buildings",
+   "file": "buildings/warehouse_unit.glb",
+   "triangles": 464,
+   "size_m": {
+    "width": 18.4,
+    "length": 26.58,
+    "height": 8.72
+   },
+   "nodes": [
+    "warehouse unit"
+   ],
+   "note": ""
+  },
+  {
+   "name": "brick mill",
+   "category": "buildings",
+   "file": "buildings/brick_mill.glb",
+   "triangles": 2492,
+   "size_m": {
+    "width": 39.1,
+    "length": 17.66,
+    "height": 36.8
+   },
+   "nodes": [
+    "brick mill"
+   ],
+   "note": "four-storey mill with a 36 m chimney"
+  },
+  {
+   "name": "garage block",
+   "category": "buildings",
+   "file": "buildings/garage_block.glb",
+   "triangles": 276,
+   "size_m": {
+    "width": 14.2,
+    "length": 5.75,
+    "height": 2.77
+   },
+   "nodes": [
+    "garage block"
+   ],
+   "note": ""
+  },
+  {
+   "name": "garden shed",
+   "category": "buildings",
+   "file": "buildings/garden_shed.glb",
+   "triangles": 152,
+   "size_m": {
+    "width": 2.64,
+    "length": 2.04,
+    "height": 2.35
+   },
+   "nodes": [
+    "garden shed"
+   ],
+   "note": ""
+  },
+  {
+   "name": "greenhouse",
+   "category": "buildings",
+   "file": "buildings/greenhouse.glb",
+   "triangles": 356,
+   "size_m": {
+    "width": 2.6,
+    "length": 3.66,
+    "height": 2.48
+   },
+   "nodes": [
+    "greenhouse"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bus depot",
+   "category": "buildings",
+   "file": "buildings/bus_depot.glb",
+   "triangles": 1148,
+   "size_m": {
+    "width": 32.3,
+    "length": 22.4,
+    "height": 9.82
+   },
+   "nodes": [
+    "bus depot"
+   ],
+   "note": ""
+  },
+  {
+   "name": "barn",
+   "category": "buildings",
+   "file": "buildings/barn.glb",
+   "triangles": 152,
+   "size_m": {
+    "width": 15.6,
+    "length": 9.8,
+    "height": 8.72
+   },
+   "nodes": [
+    "barn"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lighthouse",
+   "category": "buildings",
+   "file": "buildings/lighthouse.glb",
+   "triangles": 1060,
+   "size_m": {
+    "width": 13.515,
+    "length": 7.45,
+    "height": 25.1
+   },
+   "nodes": [
+    "lighthouse"
+   ],
+   "note": "with keeper's cottage"
+  },
+  {
+   "name": "beach hut row",
+   "category": "buildings",
+   "file": "buildings/beach_hut_row.glb",
+   "triangles": 1200,
+   "size_m": {
+    "width": 14.84,
+    "length": 4.1,
+    "height": 3.29
+   },
+   "nodes": [
+    "beach hut row"
+   ],
+   "note": ""
+  },
+  {
+   "name": "castle keep ruin",
+   "category": "buildings",
+   "file": "buildings/castle_keep_ruin.glb",
+   "triangles": 596,
+   "size_m": {
+    "width": 19.0,
+    "length": 18.0,
+    "height": 16.4
+   },
+   "nodes": [
+    "castle keep ruin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "brick garden wall",
+   "category": "buildings",
+   "file": "buildings/brick_garden_wall.glb",
+   "triangles": 72,
+   "size_m": {
+    "width": 4.42,
+    "length": 0.42,
+    "height": 1.98
+   },
+   "nodes": [
+    "brick garden wall"
+   ],
+   "note": "4 m section with piers"
+  },
+  {
+   "name": "wooden fence panel",
+   "category": "buildings",
+   "file": "buildings/wooden_fence_panel.glb",
+   "triangles": 192,
+   "size_m": {
+    "width": 2.02,
+    "length": 0.1,
+    "height": 1.95
+   },
+   "nodes": [
+    "wooden fence panel"
+   ],
+   "note": "1.83 m panel with concrete posts"
+  },
+  {
+   "name": "iron railings",
+   "category": "buildings",
+   "file": "buildings/iron_railings.glb",
+   "triangles": 636,
+   "size_m": {
+    "width": 3.104,
+    "length": 0.3,
+    "height": 1.71
+   },
+   "nodes": [
+    "iron railings"
+   ],
+   "note": "3 m section on a stone plinth"
+  },
+  {
+   "name": "farm gate",
+   "category": "buildings",
+   "file": "buildings/farm_gate.glb",
+   "triangles": 144,
+   "size_m": {
+    "width": 4.0,
+    "length": 0.2,
+    "height": 1.5
+   },
+   "nodes": [
+    "farm gate"
+   ],
+   "note": ""
+  },
+  {
+   "name": "garden gate",
+   "category": "buildings",
+   "file": "buildings/garden_gate.glb",
+   "triangles": 156,
+   "size_m": {
+    "width": 1.5,
+    "length": 0.4,
+    "height": 1.37
+   },
+   "nodes": [
+    "garden gate"
+   ],
+   "note": ""
+  },
+  {
+   "name": "english oak a",
+   "category": "nature",
+   "file": "nature/english_oak_a.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 11.655,
+    "length": 10.985,
+    "height": 12.736
+   },
+   "nodes": [
+    "english oak a"
+   ],
+   "note": "Quercus robur, broad crown"
+  },
+  {
+   "name": "english oak b",
+   "category": "nature",
+   "file": "nature/english_oak_b.glb",
+   "triangles": 632,
+   "size_m": {
+    "width": 12.153,
+    "length": 12.243,
+    "height": 15.34
+   },
+   "nodes": [
+    "english oak b"
+   ],
+   "note": ""
+  },
+  {
+   "name": "english oak c",
+   "category": "nature",
+   "file": "nature/english_oak_c.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 9.12,
+    "length": 9.693,
+    "height": 10.233
+   },
+   "nodes": [
+    "english oak c"
+   ],
+   "note": ""
+  },
+  {
+   "name": "autumn oak",
+   "category": "nature",
+   "file": "nature/autumn_oak.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 11.655,
+    "length": 10.985,
+    "height": 12.736
+   },
+   "nodes": [
+    "autumn oak"
+   ],
+   "note": ""
+  },
+  {
+   "name": "silver birch a",
+   "category": "nature",
+   "file": "nature/silver_birch_a.glb",
+   "triangles": 488,
+   "size_m": {
+    "width": 5.302,
+    "length": 4.521,
+    "height": 11.126
+   },
+   "nodes": [
+    "silver birch a"
+   ],
+   "note": ""
+  },
+  {
+   "name": "silver birch b",
+   "category": "nature",
+   "file": "nature/silver_birch_b.glb",
+   "triangles": 416,
+   "size_m": {
+    "width": 3.766,
+    "length": 4.112,
+    "height": 8.91
+   },
+   "nodes": [
+    "silver birch b"
+   ],
+   "note": ""
+  },
+  {
+   "name": "london plane",
+   "category": "nature",
+   "file": "nature/london_plane.glb",
+   "triangles": 632,
+   "size_m": {
+    "width": 11.663,
+    "length": 12.045,
+    "height": 17.714
+   },
+   "nodes": [
+    "london plane"
+   ],
+   "note": ""
+  },
+  {
+   "name": "horse chestnut",
+   "category": "nature",
+   "file": "nature/horse_chestnut.glb",
+   "triangles": 728,
+   "size_m": {
+    "width": 10.869,
+    "length": 10.461,
+    "height": 14.398
+   },
+   "nodes": [
+    "horse chestnut"
+   ],
+   "note": "with spring candles"
+  },
+  {
+   "name": "beech",
+   "category": "nature",
+   "file": "nature/beech.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 10.721,
+    "length": 11.845,
+    "height": 16.227
+   },
+   "nodes": [
+    "beech"
+   ],
+   "note": ""
+  },
+  {
+   "name": "autumn beech",
+   "category": "nature",
+   "file": "nature/autumn_beech.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 10.721,
+    "length": 11.845,
+    "height": 16.227
+   },
+   "nodes": [
+    "autumn beech"
+   ],
+   "note": ""
+  },
+  {
+   "name": "ash",
+   "category": "nature",
+   "file": "nature/ash.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 8.61,
+    "length": 8.366,
+    "height": 14.987
+   },
+   "nodes": [
+    "ash"
+   ],
+   "note": ""
+  },
+  {
+   "name": "weeping willow",
+   "category": "nature",
+   "file": "nature/weeping_willow.glb",
+   "triangles": 372,
+   "size_m": {
+    "width": 8.312,
+    "length": 8.074,
+    "height": 8.749
+   },
+   "nodes": [
+    "weeping willow"
+   ],
+   "note": ""
+  },
+  {
+   "name": "scots pine",
+   "category": "nature",
+   "file": "nature/scots_pine.glb",
+   "triangles": 324,
+   "size_m": {
+    "width": 7.231,
+    "length": 5.455,
+    "height": 12.682
+   },
+   "nodes": [
+    "scots pine"
+   ],
+   "note": ""
+  },
+  {
+   "name": "yew",
+   "category": "nature",
+   "file": "nature/yew.glb",
+   "triangles": 308,
+   "size_m": {
+    "width": 8.172,
+    "length": 6.557,
+    "height": 7.7
+   },
+   "nodes": [
+    "yew"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lombardy poplar",
+   "category": "nature",
+   "file": "nature/lombardy_poplar.glb",
+   "triangles": 104,
+   "size_m": {
+    "width": 3.2,
+    "length": 3.2,
+    "height": 20.0
+   },
+   "nodes": [
+    "lombardy poplar"
+   ],
+   "note": ""
+  },
+  {
+   "name": "leyland cypress",
+   "category": "nature",
+   "file": "nature/leyland_cypress.glb",
+   "triangles": 104,
+   "size_m": {
+    "width": 3.4,
+    "length": 3.4,
+    "height": 9.0
+   },
+   "nodes": [
+    "leyland cypress"
+   ],
+   "note": ""
+  },
+  {
+   "name": "norway spruce",
+   "category": "nature",
+   "file": "nature/norway_spruce.glb",
+   "triangles": 132,
+   "size_m": {
+    "width": 5.6,
+    "length": 5.6,
+    "height": 12.0
+   },
+   "nodes": [
+    "norway spruce"
+   ],
+   "note": ""
+  },
+  {
+   "name": "apple tree",
+   "category": "nature",
+   "file": "nature/apple_tree.glb",
+   "triangles": 632,
+   "size_m": {
+    "width": 4.61,
+    "length": 4.096,
+    "height": 4.801
+   },
+   "nodes": [
+    "apple tree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cherry blossom",
+   "category": "nature",
+   "file": "nature/cherry_blossom.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 5.453,
+    "length": 5.471,
+    "height": 6.688
+   },
+   "nodes": [
+    "cherry blossom"
+   ],
+   "note": ""
+  },
+  {
+   "name": "winter tree",
+   "category": "nature",
+   "file": "nature/winter_tree.glb",
+   "triangles": 472,
+   "size_m": {
+    "width": 8.557,
+    "length": 7.177,
+    "height": 12.023
+   },
+   "nodes": [
+    "winter tree"
+   ],
+   "note": "bare branches"
+  },
+  {
+   "name": "street tree staked",
+   "category": "nature",
+   "file": "nature/street_tree_staked.glb",
+   "triangles": 340,
+   "size_m": {
+    "width": 1.691,
+    "length": 1.627,
+    "height": 4.38
+   },
+   "nodes": [
+    "street tree staked"
+   ],
+   "note": "young tree with stakes, guard and grille"
+  },
+  {
+   "name": "dead tree",
+   "category": "nature",
+   "file": "nature/dead_tree.glb",
+   "triangles": 100,
+   "size_m": {
+    "width": 3.928,
+    "length": 1.947,
+    "height": 7.038
+   },
+   "nodes": [
+    "dead tree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "tree stump",
+   "category": "nature",
+   "file": "nature/tree_stump.glb",
+   "triangles": 112,
+   "size_m": {
+    "width": 1.294,
+    "length": 1.433,
+    "height": 0.509
+   },
+   "nodes": [
+    "tree stump"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fallen log",
+   "category": "nature",
+   "file": "nature/fallen_log.glb",
+   "triangles": 128,
+   "size_m": {
+    "width": 3.21,
+    "length": 0.818,
+    "height": 0.946
+   },
+   "nodes": [
+    "fallen log"
+   ],
+   "note": ""
+  },
+  {
+   "name": "privet hedge",
+   "category": "nature",
+   "file": "nature/privet_hedge.glb",
+   "triangles": 24,
+   "size_m": {
+    "width": 2.0,
+    "length": 0.7,
+    "height": 1.5
+   },
+   "nodes": [
+    "privet hedge"
+   ],
+   "note": "2 m clipped section"
+  },
+  {
+   "name": "hawthorn hedge",
+   "category": "nature",
+   "file": "nature/hawthorn_hedge.glb",
+   "triangles": 680,
+   "size_m": {
+    "width": 2.479,
+    "length": 0.994,
+    "height": 1.973
+   },
+   "nodes": [
+    "hawthorn hedge"
+   ],
+   "note": "2 m section, tileable along x"
+  },
+  {
+   "name": "box topiary ball",
+   "category": "nature",
+   "file": "nature/box_topiary_ball.glb",
+   "triangles": 124,
+   "size_m": {
+    "width": 0.8,
+    "length": 0.8,
+    "height": 1.25
+   },
+   "nodes": [
+    "box topiary ball"
+   ],
+   "note": ""
+  },
+  {
+   "name": "box topiary cone",
+   "category": "nature",
+   "file": "nature/box_topiary_cone.glb",
+   "triangles": 56,
+   "size_m": {
+    "width": 0.7,
+    "length": 0.7,
+    "height": 1.6
+   },
+   "nodes": [
+    "box topiary cone"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rhododendron",
+   "category": "nature",
+   "file": "nature/rhododendron.glb",
+   "triangles": 780,
+   "size_m": {
+    "width": 3.472,
+    "length": 3.196,
+    "height": 1.864
+   },
+   "nodes": [
+    "rhododendron"
+   ],
+   "note": ""
+  },
+  {
+   "name": "gorse",
+   "category": "nature",
+   "file": "nature/gorse.glb",
+   "triangles": 624,
+   "size_m": {
+    "width": 2.302,
+    "length": 2.271,
+    "height": 1.194
+   },
+   "nodes": [
+    "gorse"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bramble",
+   "category": "nature",
+   "file": "nature/bramble.glb",
+   "triangles": 780,
+   "size_m": {
+    "width": 2.584,
+    "length": 2.484,
+    "height": 0.884
+   },
+   "nodes": [
+    "bramble"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rose bush",
+   "category": "nature",
+   "file": "nature/rose_bush.glb",
+   "triangles": 468,
+   "size_m": {
+    "width": 1.352,
+    "length": 1.325,
+    "height": 1.063
+   },
+   "nodes": [
+    "rose bush"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lavender",
+   "category": "nature",
+   "file": "nature/lavender.glb",
+   "triangles": 280,
+   "size_m": {
+    "width": 0.552,
+    "length": 0.572,
+    "height": 0.554
+   },
+   "nodes": [
+    "lavender"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fern clump",
+   "category": "nature",
+   "file": "nature/fern_clump.glb",
+   "triangles": 160,
+   "size_m": {
+    "width": 1.495,
+    "length": 1.495,
+    "height": 0.604
+   },
+   "nodes": [
+    "fern clump"
+   ],
+   "note": ""
+  },
+  {
+   "name": "long grass tuft",
+   "category": "nature",
+   "file": "nature/long_grass_tuft.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 0.622,
+    "length": 0.453,
+    "height": 0.636
+   },
+   "nodes": [
+    "long grass tuft"
+   ],
+   "note": ""
+  },
+  {
+   "name": "reeds",
+   "category": "nature",
+   "file": "nature/reeds.glb",
+   "triangles": 180,
+   "size_m": {
+    "width": 1.299,
+    "length": 1.094,
+    "height": 1.849
+   },
+   "nodes": [
+    "reeds"
+   ],
+   "note": ""
+  },
+  {
+   "name": "daffodil patch",
+   "category": "nature",
+   "file": "nature/daffodil_patch.glb",
+   "triangles": 432,
+   "size_m": {
+    "width": 0.999,
+    "length": 0.893,
+    "height": 0.417
+   },
+   "nodes": [
+    "daffodil patch"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bluebell patch",
+   "category": "nature",
+   "file": "nature/bluebell_patch.glb",
+   "triangles": 576,
+   "size_m": {
+    "width": 1.224,
+    "length": 1.27,
+    "height": 0.304
+   },
+   "nodes": [
+    "bluebell patch"
+   ],
+   "note": ""
+  },
+  {
+   "name": "flower bed",
+   "category": "nature",
+   "file": "nature/flower_bed.glb",
+   "triangles": 844,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 0.409
+   },
+   "nodes": [
+    "flower bed"
+   ],
+   "note": ""
+  },
+  {
+   "name": "hanging basket",
+   "category": "nature",
+   "file": "nature/hanging_basket.glb",
+   "triangles": 312,
+   "size_m": {
+    "width": 0.565,
+    "length": 0.778,
+    "height": 0.65
+   },
+   "nodes": [
+    "hanging basket"
+   ],
+   "note": "wall bracket at y=0, basket hangs towards -y"
+  },
+  {
+   "name": "dry stone wall",
+   "category": "nature",
+   "file": "nature/dry_stone_wall.glb",
+   "triangles": 456,
+   "size_m": {
+    "width": 2.0,
+    "length": 0.628,
+    "height": 1.348
+   },
+   "nodes": [
+    "dry stone wall"
+   ],
+   "note": "2 m section"
+  },
+  {
+   "name": "five bar gate",
+   "category": "nature",
+   "file": "nature/five_bar_gate.glb",
+   "triangles": 144,
+   "size_m": {
+    "width": 3.98,
+    "length": 0.18,
+    "height": 1.45
+   },
+   "nodes": [
+    "five bar gate"
+   ],
+   "note": ""
+  },
+  {
+   "name": "post and rail fence",
+   "category": "nature",
+   "file": "nature/post_and_rail_fence.glb",
+   "triangles": 72,
+   "size_m": {
+    "width": 2.6,
+    "length": 0.15,
+    "height": 1.2
+   },
+   "nodes": [
+    "post and rail fence"
+   ],
+   "note": "2.4 m section"
+  },
+  {
+   "name": "stile",
+   "category": "nature",
+   "file": "nature/stile.glb",
+   "triangles": 156,
+   "size_m": {
+    "width": 2.6,
+    "length": 1.2,
+    "height": 1.7
+   },
+   "nodes": [
+    "stile"
+   ],
+   "note": ""
+  },
+  {
+   "name": "round hay bale",
+   "category": "nature",
+   "file": "nature/round_hay_bale.glb",
+   "triangles": 116,
+   "size_m": {
+    "width": 1.23,
+    "length": 1.3,
+    "height": 1.3
+   },
+   "nodes": [
+    "round hay bale"
+   ],
+   "note": ""
+  },
+  {
+   "name": "square bale stack",
+   "category": "nature",
+   "file": "nature/square_bale_stack.glb",
+   "triangles": 360,
+   "size_m": {
+    "width": 1.826,
+    "length": 1.396,
+    "height": 1.47
+   },
+   "nodes": [
+    "square bale stack"
+   ],
+   "note": ""
+  },
+  {
+   "name": "water trough",
+   "category": "nature",
+   "file": "nature/water_trough.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 2.0,
+    "length": 0.6,
+    "height": 0.6
+   },
+   "nodes": [
+    "water trough"
+   ],
+   "note": ""
+  },
+  {
+   "name": "scarecrow",
+   "category": "nature",
+   "file": "nature/scarecrow.glb",
+   "triangles": 248,
+   "size_m": {
+    "width": 1.66,
+    "length": 0.582,
+    "height": 1.92
+   },
+   "nodes": [
+    "scarecrow"
+   ],
+   "note": ""
+  },
+  {
+   "name": "footpath fingerpost",
+   "category": "nature",
+   "file": "nature/footpath_fingerpost.glb",
+   "triangles": 948,
+   "size_m": {
+    "width": 1.74,
+    "length": 0.1,
+    "height": 2.38
+   },
+   "nodes": [
+    "footpath fingerpost"
+   ],
+   "note": ""
+  },
+  {
+   "name": "trig point",
+   "category": "nature",
+   "file": "nature/trig_point.glb",
+   "triangles": 44,
+   "size_m": {
+    "width": 0.7,
+    "length": 0.7,
+    "height": 1.215
+   },
+   "nodes": [
+    "trig point"
+   ],
+   "note": ""
+  },
+  {
+   "name": "boulder small",
+   "category": "nature",
+   "file": "nature/boulder_small.glb",
+   "triangles": 66,
+   "size_m": {
+    "width": 0.884,
+    "length": 0.72,
+    "height": 0.56
+   },
+   "nodes": [
+    "boulder small"
+   ],
+   "note": ""
+  },
+  {
+   "name": "boulder medium",
+   "category": "nature",
+   "file": "nature/boulder_medium.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 1.768,
+    "length": 1.52,
+    "height": 1.12
+   },
+   "nodes": [
+    "boulder medium"
+   ],
+   "note": ""
+  },
+  {
+   "name": "boulder large",
+   "category": "nature",
+   "file": "nature/boulder_large.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 3.094,
+    "length": 2.66,
+    "height": 1.96
+   },
+   "nodes": [
+    "boulder large"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rock outcrop",
+   "category": "nature",
+   "file": "nature/rock_outcrop.glb",
+   "triangles": 148,
+   "size_m": {
+    "width": 5.173,
+    "length": 5.686,
+    "height": 3.152
+   },
+   "nodes": [
+    "rock outcrop"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pond",
+   "category": "nature",
+   "file": "nature/pond.glb",
+   "triangles": 512,
+   "size_m": {
+    "width": 6.319,
+    "length": 6.416,
+    "height": 1.39
+   },
+   "nodes": [
+    "pond"
+   ],
+   "note": "with lily pads and reeds"
+  },
+  {
+   "name": "stone bridge",
+   "category": "nature",
+   "file": "nature/stone_bridge.glb",
+   "triangles": 172,
+   "size_m": {
+    "width": 7.4,
+    "length": 4.4,
+    "height": 2.35
+   },
+   "nodes": [
+    "stone bridge"
+   ],
+   "note": "single-arch packhorse bridge, deck along x"
+  },
+  {
+   "name": "swing set",
+   "category": "nature",
+   "file": "nature/swing_set.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 3.3,
+    "length": 1.859,
+    "height": 2.347
+   },
+   "nodes": [
+    "swing set"
+   ],
+   "note": ""
+  },
+  {
+   "name": "playground slide",
+   "category": "nature",
+   "file": "nature/playground_slide.glb",
+   "triangles": 200,
+   "size_m": {
+    "width": 0.59,
+    "length": 4.628,
+    "height": 2.511
+   },
+   "nodes": [
+    "playground slide"
+   ],
+   "note": ""
+  },
+  {
+   "name": "playground roundabout",
+   "category": "nature",
+   "file": "nature/playground_roundabout.glb",
+   "triangles": 188,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 1.0
+   },
+   "nodes": [
+    "playground roundabout"
+   ],
+   "note": ""
+  },
+  {
+   "name": "see saw",
+   "category": "nature",
+   "file": "nature/see_saw.glb",
+   "triangles": 44,
+   "size_m": {
+    "width": 3.159,
+    "length": 0.3,
+    "height": 0.975
+   },
+   "nodes": [
+    "see saw"
+   ],
+   "note": ""
+  },
+  {
+   "name": "picnic table",
+   "category": "nature",
+   "file": "nature/picnic_table.glb",
+   "triangles": 144,
+   "size_m": {
+    "width": 1.8,
+    "length": 1.76,
+    "height": 0.777
+   },
+   "nodes": [
+    "picnic table"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bandstand",
+   "category": "nature",
+   "file": "nature/bandstand.glb",
+   "triangles": 676,
+   "size_m": {
+    "width": 7.8,
+    "length": 8.15,
+    "height": 6.0
+   },
+   "nodes": [
+    "bandstand"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bird table",
+   "category": "nature",
+   "file": "nature/bird_table.glb",
+   "triangles": 108,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.5,
+    "height": 1.85
+   },
+   "nodes": [
+    "bird table"
+   ],
+   "note": ""
+  },
+  {
+   "name": "garden gnome",
+   "category": "nature",
+   "file": "nature/garden_gnome.glb",
+   "triangles": 172,
+   "size_m": {
+    "width": 0.278,
+    "length": 0.205,
+    "height": 0.62
+   },
+   "nodes": [
+    "garden gnome"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rotary washing line",
+   "category": "nature",
+   "file": "nature/rotary_washing_line.glb",
+   "triangles": 144,
+   "size_m": {
+    "width": 1.722,
+    "length": 1.722,
+    "height": 2.0
+   },
+   "nodes": [
+    "rotary washing line"
+   ],
+   "note": ""
+  },
+  {
+   "name": "allotment shed",
+   "category": "nature",
+   "file": "nature/allotment_shed.glb",
+   "triangles": 844,
+   "size_m": {
+    "width": 5.0,
+    "length": 2.4,
+    "height": 2.5
+   },
+   "nodes": [
+    "allotment shed"
+   ],
+   "note": "shed with two raised beds"
+  },
+  {
+   "name": "compost bin",
+   "category": "nature",
+   "file": "nature/compost_bin.glb",
+   "triangles": 324,
+   "size_m": {
+    "width": 1.0,
+    "length": 1.0,
+    "height": 0.95
+   },
+   "nodes": [
+    "compost bin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "football goal",
+   "category": "nature",
+   "file": "nature/football_goal.glb",
+   "triangles": 192,
+   "size_m": {
+    "width": 7.44,
+    "length": 1.88,
+    "height": 2.504
+   },
+   "nodes": [
+    "football goal"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cricket stumps",
+   "category": "nature",
+   "file": "nature/cricket_stumps.glb",
+   "triangles": 92,
+   "size_m": {
+    "width": 0.213,
+    "length": 0.038,
+    "height": 0.733
+   },
+   "nodes": [
+    "cricket stumps"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sheep",
+   "category": "nature",
+   "file": "nature/sheep.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.571,
+    "length": 1.379,
+    "height": 0.815
+   },
+   "nodes": [
+    "sheep"
+   ],
+   "note": ""
+  },
+  {
+   "name": "black faced sheep",
+   "category": "nature",
+   "file": "nature/black_faced_sheep.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.571,
+    "length": 1.379,
+    "height": 0.815
+   },
+   "nodes": [
+    "black faced sheep"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lamb",
+   "category": "nature",
+   "file": "nature/lamb.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.285,
+    "length": 0.773,
+    "height": 0.474
+   },
+   "nodes": [
+    "lamb"
+   ],
+   "note": ""
+  },
+  {
+   "name": "friesian cow",
+   "category": "nature",
+   "file": "nature/friesian_cow.glb",
+   "triangles": 456,
+   "size_m": {
+    "width": 0.768,
+    "length": 2.865,
+    "height": 1.471
+   },
+   "nodes": [
+    "friesian cow"
+   ],
+   "note": ""
+  },
+  {
+   "name": "brown cow",
+   "category": "nature",
+   "file": "nature/brown_cow.glb",
+   "triangles": 276,
+   "size_m": {
+    "width": 0.761,
+    "length": 2.865,
+    "height": 1.42
+   },
+   "nodes": [
+    "brown cow"
+   ],
+   "note": ""
+  },
+  {
+   "name": "horse",
+   "category": "nature",
+   "file": "nature/horse.glb",
+   "triangles": 256,
+   "size_m": {
+    "width": 0.59,
+    "length": 2.962,
+    "height": 2.228
+   },
+   "nodes": [
+    "horse"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pig",
+   "category": "nature",
+   "file": "nature/pig.glb",
+   "triangles": 276,
+   "size_m": {
+    "width": 0.523,
+    "length": 1.756,
+    "height": 0.756
+   },
+   "nodes": [
+    "pig"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fox",
+   "category": "nature",
+   "file": "nature/fox.glb",
+   "triangles": 276,
+   "size_m": {
+    "width": 0.228,
+    "length": 1.384,
+    "height": 0.514
+   },
+   "nodes": [
+    "fox"
+   ],
+   "note": ""
+  },
+  {
+   "name": "chicken",
+   "category": "nature",
+   "file": "nature/chicken.glb",
+   "triangles": 224,
+   "size_m": {
+    "width": 0.184,
+    "length": 0.554,
+    "height": 0.421
+   },
+   "nodes": [
+    "chicken"
+   ],
+   "note": ""
+  },
+  {
+   "name": "mallard duck",
+   "category": "nature",
+   "file": "nature/mallard_duck.glb",
+   "triangles": 284,
+   "size_m": {
+    "width": 0.245,
+    "length": 0.633,
+    "height": 0.356
+   },
+   "nodes": [
+    "mallard duck"
+   ],
+   "note": ""
+  },
+  {
+   "name": "swan",
+   "category": "nature",
+   "file": "nature/swan.glb",
+   "triangles": 236,
+   "size_m": {
+    "width": 0.642,
+    "length": 1.745,
+    "height": 1.21
+   },
+   "nodes": [
+    "swan"
+   ],
+   "note": "swimming pose"
+  },
+  {
+   "name": "pigeon",
+   "category": "nature",
+   "file": "nature/pigeon.glb",
+   "triangles": 284,
+   "size_m": {
+    "width": 0.175,
+    "length": 0.447,
+    "height": 0.227
+   },
+   "nodes": [
+    "pigeon"
+   ],
+   "note": ""
+  },
+  {
+   "name": "seagull",
+   "category": "nature",
+   "file": "nature/seagull.glb",
+   "triangles": 284,
+   "size_m": {
+    "width": 0.292,
+    "length": 0.743,
+    "height": 0.385
+   },
+   "nodes": [
+    "seagull"
+   ],
+   "note": ""
+  },
+  {
+   "name": "hedgehog",
+   "category": "nature",
+   "file": "nature/hedgehog.glb",
+   "triangles": 200,
+   "size_m": {
+    "width": 0.184,
+    "length": 0.296,
+    "height": 0.17
+   },
+   "nodes": [
+    "hedgehog"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rabbit",
+   "category": "nature",
+   "file": "nature/rabbit.glb",
+   "triangles": 168,
+   "size_m": {
+    "width": 0.158,
+    "length": 0.405,
+    "height": 0.372
+   },
+   "nodes": [
+    "rabbit"
+   ],
+   "note": ""
+  },
+  {
+   "name": "red squirrel",
+   "category": "nature",
+   "file": "nature/red_squirrel.glb",
+   "triangles": 188,
+   "size_m": {
+    "width": 0.096,
+    "length": 0.283,
+    "height": 0.303
+   },
+   "nodes": [
+    "red squirrel"
+   ],
+   "note": ""
+  },
+  {
+   "name": "paramedic",
+   "category": "people2",
+   "file": "people2/paramedic.glb",
+   "triangles": 432,
+   "size_m": {
+    "width": 0.568,
+    "length": 0.33,
+    "height": 1.731
+   },
+   "nodes": [
+    "paramedic",
+    "paramedic torso",
+    "paramedic head",
+    "paramedic upper arm l",
+    "paramedic lower arm l",
+    "paramedic upper leg l",
+    "paramedic lower leg l",
+    "paramedic upper arm r",
+    "paramedic lower arm r",
+    "paramedic upper leg r",
+    "paramedic lower leg r"
+   ],
+   "note": "green uniform, kit bag"
+  },
+  {
+   "name": "firefighter",
+   "category": "people2",
+   "file": "people2/firefighter.glb",
+   "triangles": 520,
+   "size_m": {
+    "width": 0.652,
+    "length": 0.402,
+    "height": 1.916
+   },
+   "nodes": [
+    "firefighter",
+    "firefighter torso",
+    "firefighter head",
+    "firefighter upper arm l",
+    "firefighter lower arm l",
+    "firefighter upper leg l",
+    "firefighter lower leg l",
+    "firefighter upper arm r",
+    "firefighter lower arm r",
+    "firefighter upper leg r",
+    "firefighter lower leg r"
+   ],
+   "note": "tan fire kit, yellow helmet"
+  },
+  {
+   "name": "postal worker",
+   "category": "people2",
+   "file": "people2/postal_worker.glb",
+   "triangles": 312,
+   "size_m": {
+    "width": 0.59,
+    "length": 0.31,
+    "height": 1.785
+   },
+   "nodes": [
+    "postal worker",
+    "postal worker torso",
+    "postal worker head",
+    "postal worker upper arm l",
+    "postal worker lower arm l",
+    "postal worker upper leg l",
+    "postal worker lower leg l",
+    "postal worker upper arm r",
+    "postal worker lower arm r",
+    "postal worker upper leg r",
+    "postal worker lower leg r"
+   ],
+   "note": "red polo, shorts, red delivery bag"
+  },
+  {
+   "name": "nurse",
+   "category": "people2",
+   "file": "people2/nurse.glb",
+   "triangles": 392,
+   "size_m": {
+    "width": 0.551,
+    "length": 0.275,
+    "height": 1.795
+   },
+   "nodes": [
+    "nurse",
+    "nurse torso",
+    "nurse head",
+    "nurse upper arm l",
+    "nurse lower arm l",
+    "nurse upper leg l",
+    "nurse lower leg l",
+    "nurse upper arm r",
+    "nurse lower arm r",
+    "nurse upper leg r",
+    "nurse lower leg r"
+   ],
+   "note": "blue tunic"
+  },
+  {
+   "name": "doctor",
+   "category": "people2",
+   "file": "people2/doctor.glb",
+   "triangles": 540,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.322,
+    "height": 1.872
+   },
+   "nodes": [
+    "doctor",
+    "doctor torso",
+    "doctor head",
+    "doctor upper arm l",
+    "doctor lower arm l",
+    "doctor upper leg l",
+    "doctor lower leg l",
+    "doctor upper arm r",
+    "doctor lower arm r",
+    "doctor upper leg r",
+    "doctor lower leg r"
+   ],
+   "note": "white coat, stethoscope, turban"
+  },
+  {
+   "name": "chef",
+   "category": "people2",
+   "file": "people2/chef.glb",
+   "triangles": 468,
+   "size_m": {
+    "width": 0.684,
+    "length": 0.333,
+    "height": 2.008
+   },
+   "nodes": [
+    "chef",
+    "chef torso",
+    "chef head",
+    "chef upper arm l",
+    "chef lower arm l",
+    "chef upper leg l",
+    "chef lower leg l",
+    "chef upper arm r",
+    "chef lower arm r",
+    "chef upper leg r",
+    "chef lower leg r"
+   ],
+   "note": "chef whites and hat"
+  },
+  {
+   "name": "waiter",
+   "category": "people2",
+   "file": "people2/waiter.glb",
+   "triangles": 396,
+   "size_m": {
+    "width": 0.574,
+    "length": 0.282,
+    "height": 1.767
+   },
+   "nodes": [
+    "waiter",
+    "waiter torso",
+    "waiter head",
+    "waiter upper arm l",
+    "waiter lower arm l",
+    "waiter upper leg l",
+    "waiter lower leg l",
+    "waiter upper arm r",
+    "waiter lower arm r",
+    "waiter upper leg r",
+    "waiter lower leg r"
+   ],
+   "note": "white shirt, black apron, carries a pint"
+  },
+  {
+   "name": "bus driver",
+   "category": "people2",
+   "file": "people2/bus_driver.glb",
+   "triangles": 324,
+   "size_m": {
+    "width": 0.667,
+    "length": 0.334,
+    "height": 1.785
+   },
+   "nodes": [
+    "bus driver",
+    "bus driver torso",
+    "bus driver head",
+    "bus driver upper arm l",
+    "bus driver lower arm l",
+    "bus driver upper leg l",
+    "bus driver lower leg l",
+    "bus driver upper arm r",
+    "bus driver lower arm r",
+    "bus driver upper leg r",
+    "bus driver lower leg r"
+   ],
+   "note": "blue shirt, navy waistcoat"
+  },
+  {
+   "name": "taxi driver",
+   "category": "people2",
+   "file": "people2/taxi_driver.glb",
+   "triangles": 348,
+   "size_m": {
+    "width": 0.638,
+    "length": 0.308,
+    "height": 1.8
+   },
+   "nodes": [
+    "taxi driver",
+    "taxi driver torso",
+    "taxi driver head",
+    "taxi driver upper arm l",
+    "taxi driver lower arm l",
+    "taxi driver upper leg l",
+    "taxi driver lower leg l",
+    "taxi driver upper arm r",
+    "taxi driver lower arm r",
+    "taxi driver upper leg r",
+    "taxi driver lower leg r"
+   ],
+   "note": "cabbie in a short jacket"
+  },
+  {
+   "name": "traffic warden",
+   "category": "people2",
+   "file": "people2/traffic_warden.glb",
+   "triangles": 552,
+   "size_m": {
+    "width": 0.557,
+    "length": 0.307,
+    "height": 1.757
+   },
+   "nodes": [
+    "traffic warden",
+    "traffic warden torso",
+    "traffic warden head",
+    "traffic warden upper arm l",
+    "traffic warden lower arm l",
+    "traffic warden upper leg l",
+    "traffic warden lower leg l",
+    "traffic warden upper arm r",
+    "traffic warden lower arm r",
+    "traffic warden upper leg r",
+    "traffic warden lower leg r"
+   ],
+   "note": "civil enforcement officer with ticket pad"
+  },
+  {
+   "name": "lollipop patrol",
+   "category": "people2",
+   "file": "people2/lollipop_patrol.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 0.758,
+    "length": 0.304,
+    "height": 2.318
+   },
+   "nodes": [
+    "lollipop patrol",
+    "lollipop patrol torso",
+    "lollipop patrol head",
+    "lollipop patrol upper arm l",
+    "lollipop patrol lower arm l",
+    "lollipop patrol upper leg l",
+    "lollipop patrol lower leg l",
+    "lollipop patrol upper arm r",
+    "lollipop patrol lower arm r",
+    "lollipop patrol upper leg r",
+    "lollipop patrol lower leg r"
+   ],
+   "note": "school crossing patrol with STOP sign"
+  },
+  {
+   "name": "police officer cap",
+   "category": "people2",
+   "file": "people2/police_officer_cap.glb",
+   "triangles": 516,
+   "size_m": {
+    "width": 0.597,
+    "length": 0.33,
+    "height": 1.885
+   },
+   "nodes": [
+    "police officer cap",
+    "police officer cap torso",
+    "police officer cap head",
+    "police officer cap upper arm l",
+    "police officer cap lower arm l",
+    "police officer cap upper leg l",
+    "police officer cap lower leg l",
+    "police officer cap upper arm r",
+    "police officer cap lower arm r",
+    "police officer cap upper leg r",
+    "police officer cap lower leg r"
+   ],
+   "note": "flat cap, stab vest"
+  },
+  {
+   "name": "pcso",
+   "category": "people2",
+   "file": "people2/pcso.glb",
+   "triangles": 528,
+   "size_m": {
+    "width": 0.563,
+    "length": 0.344,
+    "height": 1.775
+   },
+   "nodes": [
+    "pcso",
+    "pcso torso",
+    "pcso head",
+    "pcso upper arm l",
+    "pcso lower arm l",
+    "pcso upper leg l",
+    "pcso lower leg l",
+    "pcso upper arm r",
+    "pcso lower arm r",
+    "pcso upper leg r",
+    "pcso lower leg r"
+   ],
+   "note": "community support officer, blue band on hi-vis"
+  },
+  {
+   "name": "royal guard",
+   "category": "people2",
+   "file": "people2/royal_guard.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 0.609,
+    "length": 0.325,
+    "height": 2.199
+   },
+   "nodes": [
+    "royal guard",
+    "royal guard torso",
+    "royal guard head",
+    "royal guard upper arm l",
+    "royal guard lower arm l",
+    "royal guard upper leg l",
+    "royal guard lower leg l",
+    "royal guard upper arm r",
+    "royal guard lower arm r",
+    "royal guard upper leg r",
+    "royal guard lower leg r"
+   ],
+   "note": "red tunic, bearskin"
+  },
+  {
+   "name": "city gent",
+   "category": "people2",
+   "file": "people2/city_gent.glb",
+   "triangles": 576,
+   "size_m": {
+    "width": 0.583,
+    "length": 0.4,
+    "height": 1.881
+   },
+   "nodes": [
+    "city gent",
+    "city gent torso",
+    "city gent head",
+    "city gent upper arm l",
+    "city gent lower arm l",
+    "city gent upper leg l",
+    "city gent lower leg l",
+    "city gent upper arm r",
+    "city gent lower arm r",
+    "city gent upper leg r",
+    "city gent lower leg r"
+   ],
+   "note": "bowler hat, umbrella, pinstripe suit"
+  },
+  {
+   "name": "businesswoman",
+   "category": "people2",
+   "file": "people2/businesswoman.glb",
+   "triangles": 444,
+   "size_m": {
+    "width": 0.56,
+    "length": 0.419,
+    "height": 1.83
+   },
+   "nodes": [
+    "businesswoman",
+    "businesswoman torso",
+    "businesswoman head",
+    "businesswoman upper arm l",
+    "businesswoman lower arm l",
+    "businesswoman upper leg l",
+    "businesswoman lower leg l",
+    "businesswoman upper arm r",
+    "businesswoman lower arm r",
+    "businesswoman upper leg r",
+    "businesswoman lower leg r"
+   ],
+   "note": "navy skirt suit, briefcase"
+  },
+  {
+   "name": "barrister",
+   "category": "people2",
+   "file": "people2/barrister.glb",
+   "triangles": 528,
+   "size_m": {
+    "width": 0.583,
+    "length": 0.4,
+    "height": 1.785
+   },
+   "nodes": [
+    "barrister",
+    "barrister torso",
+    "barrister head",
+    "barrister upper arm l",
+    "barrister lower arm l",
+    "barrister upper leg l",
+    "barrister lower leg l",
+    "barrister upper arm r",
+    "barrister lower arm r",
+    "barrister upper leg r",
+    "barrister lower leg r"
+   ],
+   "note": "wig, gown and bands"
+  },
+  {
+   "name": "vicar",
+   "category": "people2",
+   "file": "people2/vicar.glb",
+   "triangles": 336,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.285,
+    "height": 1.785
+   },
+   "nodes": [
+    "vicar",
+    "vicar torso",
+    "vicar head",
+    "vicar upper arm l",
+    "vicar lower arm l",
+    "vicar upper leg l",
+    "vicar lower leg l",
+    "vicar upper arm r",
+    "vicar lower arm r",
+    "vicar upper leg r",
+    "vicar lower leg r"
+   ],
+   "note": "clerical collar"
+  },
+  {
+   "name": "woman hijab shopper",
+   "category": "people2",
+   "file": "people2/woman_hijab_shopper.glb",
+   "triangles": 420,
+   "size_m": {
+    "width": 0.545,
+    "length": 0.291,
+    "height": 1.692
+   },
+   "nodes": [
+    "woman hijab shopper",
+    "woman hijab shopper torso",
+    "woman hijab shopper head",
+    "woman hijab shopper upper arm l",
+    "woman hijab shopper lower arm l",
+    "woman hijab shopper upper leg l",
+    "woman hijab shopper lower leg l",
+    "woman hijab shopper upper arm r",
+    "woman hijab shopper lower arm r",
+    "woman hijab shopper upper leg r",
+    "woman hijab shopper lower leg r"
+   ],
+   "note": "shopping bags"
+  },
+  {
+   "name": "shopper dad",
+   "category": "people2",
+   "file": "people2/shopper_dad.glb",
+   "triangles": 348,
+   "size_m": {
+    "width": 0.609,
+    "length": 0.318,
+    "height": 1.785
+   },
+   "nodes": [
+    "shopper dad",
+    "shopper dad torso",
+    "shopper dad head",
+    "shopper dad upper arm l",
+    "shopper dad lower arm l",
+    "shopper dad upper leg l",
+    "shopper dad lower leg l",
+    "shopper dad upper arm r",
+    "shopper dad lower arm r",
+    "shopper dad upper leg r",
+    "shopper dad lower leg r"
+   ],
+   "note": "jumper and jeans, bag and phone"
+  },
+  {
+   "name": "tourist sun hat",
+   "category": "people2",
+   "file": "people2/tourist_sun_hat.glb",
+   "triangles": 588,
+   "size_m": {
+    "width": 0.551,
+    "length": 0.423,
+    "height": 1.757
+   },
+   "nodes": [
+    "tourist sun hat",
+    "tourist sun hat torso",
+    "tourist sun hat head",
+    "tourist sun hat upper arm l",
+    "tourist sun hat lower arm l",
+    "tourist sun hat upper leg l",
+    "tourist sun hat lower leg l",
+    "tourist sun hat upper arm r",
+    "tourist sun hat lower arm r",
+    "tourist sun hat upper leg r",
+    "tourist sun hat lower leg r"
+   ],
+   "note": "camera and sun hat"
+  },
+  {
+   "name": "tourist cap",
+   "category": "people2",
+   "file": "people2/tourist_cap.glb",
+   "triangles": 488,
+   "size_m": {
+    "width": 0.696,
+    "length": 0.429,
+    "height": 1.821
+   },
+   "nodes": [
+    "tourist cap",
+    "tourist cap torso",
+    "tourist cap head",
+    "tourist cap upper arm l",
+    "tourist cap lower arm l",
+    "tourist cap upper leg l",
+    "tourist cap lower leg l",
+    "tourist cap upper arm r",
+    "tourist cap lower arm r",
+    "tourist cap upper leg r",
+    "tourist cap lower leg r"
+   ],
+   "note": "cap, camera, phone"
+  },
+  {
+   "name": "woman sari",
+   "category": "people2",
+   "file": "people2/woman_sari.glb",
+   "triangles": 368,
+   "size_m": {
+    "width": 0.539,
+    "length": 0.484,
+    "height": 1.758
+   },
+   "nodes": [
+    "woman sari",
+    "woman sari torso",
+    "woman sari head",
+    "woman sari upper arm l",
+    "woman sari lower arm l",
+    "woman sari upper leg l",
+    "woman sari lower leg l",
+    "woman sari upper arm r",
+    "woman sari lower arm r",
+    "woman sari upper leg r",
+    "woman sari lower leg r"
+   ],
+   "note": "pink sari with gold sash"
+  },
+  {
+   "name": "big man tracksuit",
+   "category": "people2",
+   "file": "people2/big_man_tracksuit.glb",
+   "triangles": 288,
+   "size_m": {
+    "width": 0.781,
+    "length": 0.375,
+    "height": 1.795
+   },
+   "nodes": [
+    "big man tracksuit",
+    "big man tracksuit torso",
+    "big man tracksuit head",
+    "big man tracksuit upper arm l",
+    "big man tracksuit lower arm l",
+    "big man tracksuit upper leg l",
+    "big man tracksuit lower leg l",
+    "big man tracksuit upper arm r",
+    "big man tracksuit lower arm r",
+    "big man tracksuit upper leg r",
+    "big man tracksuit lower leg r"
+   ],
+   "note": "heavy build, tracksuit"
+  },
+  {
+   "name": "school boy",
+   "category": "people2",
+   "file": "people2/school_boy.glb",
+   "triangles": 324,
+   "size_m": {
+    "width": 0.429,
+    "length": 0.296,
+    "height": 1.336
+   },
+   "nodes": [
+    "school boy",
+    "school boy torso",
+    "school boy head",
+    "school boy upper arm l",
+    "school boy lower arm l",
+    "school boy upper leg l",
+    "school boy lower leg l",
+    "school boy upper arm r",
+    "school boy lower arm r",
+    "school boy upper leg r",
+    "school boy lower leg r"
+   ],
+   "note": "green blazer, shorts, child proportions"
+  },
+  {
+   "name": "school girl",
+   "category": "people2",
+   "file": "people2/school_girl.glb",
+   "triangles": 440,
+   "size_m": {
+    "width": 0.429,
+    "length": 0.327,
+    "height": 1.336
+   },
+   "nodes": [
+    "school girl",
+    "school girl torso",
+    "school girl head",
+    "school girl upper arm l",
+    "school girl lower arm l",
+    "school girl upper leg l",
+    "school girl lower leg l",
+    "school girl upper arm r",
+    "school girl lower arm r",
+    "school girl upper leg r",
+    "school girl lower leg r"
+   ],
+   "note": "maroon blazer, skirt, child proportions"
+  },
+  {
+   "name": "toddler",
+   "category": "people2",
+   "file": "people2/toddler.glb",
+   "triangles": 428,
+   "size_m": {
+    "width": 0.36,
+    "length": 0.207,
+    "height": 1.078
+   },
+   "nodes": [
+    "toddler",
+    "toddler torso",
+    "toddler head",
+    "toddler upper arm l",
+    "toddler lower arm l",
+    "toddler upper leg l",
+    "toddler lower leg l",
+    "toddler upper arm r",
+    "toddler lower arm r",
+    "toddler upper leg r",
+    "toddler lower leg r"
+   ],
+   "note": "small child in bobble hat"
+  },
+  {
+   "name": "teen skater",
+   "category": "people2",
+   "file": "people2/teen_skater.glb",
+   "triangles": 500,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.684,
+    "height": 1.707
+   },
+   "nodes": [
+    "teen skater",
+    "teen skater torso",
+    "teen skater head",
+    "teen skater upper arm l",
+    "teen skater lower arm l",
+    "teen skater upper leg l",
+    "teen skater lower leg l",
+    "teen skater upper arm r",
+    "teen skater lower arm r",
+    "teen skater upper leg r",
+    "teen skater lower leg r"
+   ],
+   "note": "teenager carrying a skateboard"
+  },
+  {
+   "name": "punk",
+   "category": "people2",
+   "file": "people2/punk.glb",
+   "triangles": 372,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.3,
+    "height": 1.95
+   },
+   "nodes": [
+    "punk",
+    "punk torso",
+    "punk head",
+    "punk upper arm l",
+    "punk lower arm l",
+    "punk upper leg l",
+    "punk lower leg l",
+    "punk upper arm r",
+    "punk lower arm r",
+    "punk upper leg r",
+    "punk lower leg r"
+   ],
+   "note": "green mohawk, tartan trousers, boots"
+  },
+  {
+   "name": "goth",
+   "category": "people2",
+   "file": "people2/goth.glb",
+   "triangles": 348,
+   "size_m": {
+    "width": 0.563,
+    "length": 0.276,
+    "height": 1.731
+   },
+   "nodes": [
+    "goth",
+    "goth torso",
+    "goth head",
+    "goth upper arm l",
+    "goth lower arm l",
+    "goth upper leg l",
+    "goth lower leg l",
+    "goth upper arm r",
+    "goth lower arm r",
+    "goth upper leg r",
+    "goth lower leg r"
+   ],
+   "note": "long black coat"
+  },
+  {
+   "name": "football fan red",
+   "category": "people2",
+   "file": "people2/football_fan_red.glb",
+   "triangles": 464,
+   "size_m": {
+    "width": 0.667,
+    "length": 0.327,
+    "height": 1.785
+   },
+   "nodes": [
+    "football fan red",
+    "football fan red torso",
+    "football fan red head",
+    "football fan red upper arm l",
+    "football fan red lower arm l",
+    "football fan red upper leg l",
+    "football fan red lower leg l",
+    "football fan red upper arm r",
+    "football fan red lower arm r",
+    "football fan red upper leg r",
+    "football fan red lower leg r"
+   ],
+   "note": "generic red kit, pint"
+  },
+  {
+   "name": "football fan sky",
+   "category": "people2",
+   "file": "people2/football_fan_sky.glb",
+   "triangles": 516,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.294,
+    "height": 1.9
+   },
+   "nodes": [
+    "football fan sky",
+    "football fan sky torso",
+    "football fan sky head",
+    "football fan sky upper arm l",
+    "football fan sky lower arm l",
+    "football fan sky upper leg l",
+    "football fan sky lower leg l",
+    "football fan sky upper arm r",
+    "football fan sky lower arm r",
+    "football fan sky upper leg r",
+    "football fan sky lower leg r"
+   ],
+   "note": "generic sky blue kit, scarf, bobble hat"
+  },
+  {
+   "name": "cyclist lycra",
+   "category": "people2",
+   "file": "people2/cyclist_lycra.glb",
+   "triangles": 508,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.341,
+    "height": 1.856
+   },
+   "nodes": [
+    "cyclist lycra",
+    "cyclist lycra torso",
+    "cyclist lycra head",
+    "cyclist lycra upper arm l",
+    "cyclist lycra lower arm l",
+    "cyclist lycra upper leg l",
+    "cyclist lycra lower leg l",
+    "cyclist lycra upper arm r",
+    "cyclist lycra lower arm r",
+    "cyclist lycra upper leg r",
+    "cyclist lycra lower leg r"
+   ],
+   "note": "helmet and lycra"
+  },
+  {
+   "name": "runner woman",
+   "category": "people2",
+   "file": "people2/runner_woman.glb",
+   "triangles": 312,
+   "size_m": {
+    "width": 0.559,
+    "length": 0.326,
+    "height": 1.714
+   },
+   "nodes": [
+    "runner woman",
+    "runner woman torso",
+    "runner woman head",
+    "runner woman upper arm l",
+    "runner woman lower arm l",
+    "runner woman upper leg l",
+    "runner woman lower leg l",
+    "runner woman upper arm r",
+    "runner woman lower arm r",
+    "runner woman upper leg r",
+    "runner woman lower leg r"
+   ],
+   "note": "running kit, sports watch"
+  },
+  {
+   "name": "dog walker",
+   "category": "people2",
+   "file": "people2/dog_walker.glb",
+   "triangles": 512,
+   "size_m": {
+    "width": 0.551,
+    "length": 0.503,
+    "height": 1.805
+   },
+   "nodes": [
+    "dog walker",
+    "dog walker torso",
+    "dog walker head",
+    "dog walker upper arm l",
+    "dog walker lower arm l",
+    "dog walker upper leg l",
+    "dog walker lower leg l",
+    "dog walker upper arm r",
+    "dog walker lower arm r",
+    "dog walker upper leg r",
+    "dog walker lower leg r"
+   ],
+   "note": "wax jacket, wellies, dog lead"
+  },
+  {
+   "name": "pensioner trolley",
+   "category": "people2",
+   "file": "people2/pensioner_trolley.glb",
+   "triangles": 548,
+   "size_m": {
+    "width": 0.796,
+    "length": 0.481,
+    "height": 1.701
+   },
+   "nodes": [
+    "pensioner trolley",
+    "pensioner trolley torso",
+    "pensioner trolley head",
+    "pensioner trolley upper arm l",
+    "pensioner trolley lower arm l",
+    "pensioner trolley upper leg l",
+    "pensioner trolley lower leg l",
+    "pensioner trolley upper arm r",
+    "pensioner trolley lower arm r",
+    "pensioner trolley upper leg r",
+    "pensioner trolley lower leg r"
+   ],
+   "note": "older woman with tartan shopping trolley"
+  },
+  {
+   "name": "man walking stick",
+   "category": "people2",
+   "file": "people2/man_walking_stick.glb",
+   "triangles": 392,
+   "size_m": {
+    "width": 0.545,
+    "length": 0.277,
+    "height": 1.692
+   },
+   "nodes": [
+    "man walking stick",
+    "man walking stick torso",
+    "man walking stick head",
+    "man walking stick upper arm l",
+    "man walking stick lower arm l",
+    "man walking stick upper leg l",
+    "man walking stick lower leg l",
+    "man walking stick upper arm r",
+    "man walking stick lower arm r",
+    "man walking stick upper leg r",
+    "man walking stick lower leg r"
+   ],
+   "note": "older man with a walking stick"
+  },
+  {
+   "name": "wheelchair user",
+   "category": "people2",
+   "file": "people2/wheelchair_user.glb",
+   "triangles": 740,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.92,
+    "height": 1.422
+   },
+   "nodes": [
+    "wheelchair user",
+    "wheelchair user torso",
+    "wheelchair user head",
+    "wheelchair user upper arm l",
+    "wheelchair user lower arm l",
+    "wheelchair user upper leg l",
+    "wheelchair user lower leg l",
+    "wheelchair user upper arm r",
+    "wheelchair user lower arm r",
+    "wheelchair user upper leg r",
+    "wheelchair user lower leg r"
+   ],
+   "note": "static seated pose in a manual wheelchair (same rig, joints rotated)"
+  },
+  {
+   "name": "delivery rider",
+   "category": "people2",
+   "file": "people2/delivery_rider.glb",
+   "triangles": 484,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.652,
+    "height": 1.856
+   },
+   "nodes": [
+    "delivery rider",
+    "delivery rider torso",
+    "delivery rider head",
+    "delivery rider upper arm l",
+    "delivery rider lower arm l",
+    "delivery rider upper leg l",
+    "delivery rider lower leg l",
+    "delivery rider upper arm r",
+    "delivery rider lower arm r",
+    "delivery rider upper leg r",
+    "delivery rider lower leg r"
+   ],
+   "note": "food courier with thermal backpack"
+  },
+  {
+   "name": "builder orange",
+   "category": "people2",
+   "file": "people2/builder_orange.glb",
+   "triangles": 460,
+   "size_m": {
+    "width": 0.65,
+    "length": 0.333,
+    "height": 1.844
+   },
+   "nodes": [
+    "builder orange",
+    "builder orange torso",
+    "builder orange head",
+    "builder orange upper arm l",
+    "builder orange lower arm l",
+    "builder orange upper leg l",
+    "builder orange lower leg l",
+    "builder orange upper arm r",
+    "builder orange lower arm r",
+    "builder orange upper leg r",
+    "builder orange lower leg r"
+   ],
+   "note": "white hard hat, orange vest"
+  },
+  {
+   "name": "builder woman",
+   "category": "people2",
+   "file": "people2/builder_woman.glb",
+   "triangles": 460,
+   "size_m": {
+    "width": 0.557,
+    "length": 0.346,
+    "height": 1.77
+   },
+   "nodes": [
+    "builder woman",
+    "builder woman torso",
+    "builder woman head",
+    "builder woman upper arm l",
+    "builder woman lower arm l",
+    "builder woman upper leg l",
+    "builder woman lower leg l",
+    "builder woman upper arm r",
+    "builder woman lower arm r",
+    "builder woman upper leg r",
+    "builder woman lower leg r"
+   ],
+   "note": "site engineer, blue hard hat"
+  },
+  {
+   "name": "road worker",
+   "category": "people2",
+   "file": "people2/road_worker.glb",
+   "triangles": 508,
+   "size_m": {
+    "width": 0.586,
+    "length": 0.321,
+    "height": 1.844
+   },
+   "nodes": [
+    "road worker",
+    "road worker torso",
+    "road worker head",
+    "road worker upper arm l",
+    "road worker lower arm l",
+    "road worker upper leg l",
+    "road worker lower leg l",
+    "road worker upper arm r",
+    "road worker lower arm r",
+    "road worker upper leg r",
+    "road worker lower leg r"
+   ],
+   "note": "orange hi-vis suit"
+  },
+  {
+   "name": "farmer",
+   "category": "people2",
+   "file": "people2/farmer.glb",
+   "triangles": 380,
+   "size_m": {
+    "width": 0.65,
+    "length": 0.326,
+    "height": 1.8
+   },
+   "nodes": [
+    "farmer",
+    "farmer torso",
+    "farmer head",
+    "farmer upper arm l",
+    "farmer lower arm l",
+    "farmer upper leg l",
+    "farmer lower leg l",
+    "farmer upper arm r",
+    "farmer lower arm r",
+    "farmer upper leg r",
+    "farmer lower leg r"
+   ],
+   "note": "flat cap, gilet, green wellies"
+  },
+  {
+   "name": "fisherman",
+   "category": "people2",
+   "file": "people2/fisherman.glb",
+   "triangles": 584,
+   "size_m": {
+    "width": 0.722,
+    "length": 0.397,
+    "height": 2.3
+   },
+   "nodes": [
+    "fisherman",
+    "fisherman torso",
+    "fisherman head",
+    "fisherman upper arm l",
+    "fisherman lower arm l",
+    "fisherman upper leg l",
+    "fisherman lower leg l",
+    "fisherman upper arm r",
+    "fisherman lower arm r",
+    "fisherman upper leg r",
+    "fisherman lower leg r"
+   ],
+   "note": "yellow oilskins, rod and bucket"
+  },
+  {
+   "name": "market trader",
+   "category": "people2",
+   "file": "people2/market_trader.glb",
+   "triangles": 448,
+   "size_m": {
+    "width": 0.696,
+    "length": 0.354,
+    "height": 1.821
+   },
+   "nodes": [
+    "market trader",
+    "market trader torso",
+    "market trader head",
+    "market trader upper arm l",
+    "market trader lower arm l",
+    "market trader upper leg l",
+    "market trader lower leg l",
+    "market trader upper arm r",
+    "market trader lower arm r",
+    "market trader upper leg r",
+    "market trader lower leg r"
+   ],
+   "note": "green apron, paper bag"
+  },
+  {
+   "name": "busker",
+   "category": "people2",
+   "file": "people2/busker.glb",
+   "triangles": 624,
+   "size_m": {
+    "width": 0.99,
+    "length": 0.706,
+    "height": 1.9
+   },
+   "nodes": [
+    "busker",
+    "busker torso",
+    "busker head",
+    "busker upper arm l",
+    "busker lower arm l",
+    "busker upper leg l",
+    "busker lower leg l",
+    "busker upper arm r",
+    "busker lower arm r",
+    "busker upper leg r",
+    "busker lower leg r"
+   ],
+   "note": "acoustic guitar"
+  },
+  {
+   "name": "bride",
+   "category": "people2",
+   "file": "people2/bride.glb",
+   "triangles": 488,
+   "size_m": {
+    "width": 0.587,
+    "length": 0.507,
+    "height": 1.795
+   },
+   "nodes": [
+    "bride",
+    "bride torso",
+    "bride head",
+    "bride upper arm l",
+    "bride lower arm l",
+    "bride upper leg l",
+    "bride lower leg l",
+    "bride upper arm r",
+    "bride lower arm r",
+    "bride upper leg r",
+    "bride lower leg r"
+   ],
+   "note": "white gown, veil, bouquet"
+  },
+  {
+   "name": "groom",
+   "category": "people2",
+   "file": "people2/groom.glb",
+   "triangles": 504,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.33,
+    "height": 1.97
+   },
+   "nodes": [
+    "groom",
+    "groom torso",
+    "groom head",
+    "groom upper arm l",
+    "groom lower arm l",
+    "groom upper leg l",
+    "groom lower leg l",
+    "groom upper arm r",
+    "groom lower arm r",
+    "groom upper leg r",
+    "groom lower leg r"
+   ],
+   "note": "morning suit, top hat"
+  },
+  {
+   "name": "santa",
+   "category": "people2",
+   "file": "people2/santa.glb",
+   "triangles": 548,
+   "size_m": {
+    "width": 0.754,
+    "length": 0.373,
+    "height": 2.065
+   },
+   "nodes": [
+    "santa",
+    "santa torso",
+    "santa head",
+    "santa upper arm l",
+    "santa lower arm l",
+    "santa upper leg l",
+    "santa lower leg l",
+    "santa upper arm r",
+    "santa lower arm r",
+    "santa upper leg r",
+    "santa lower leg r"
+   ],
+   "note": "red suit, white beard, sack"
+  },
+  {
+   "name": "dog labrador",
+   "category": "people2",
+   "file": "people2/dog_labrador.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.207,
+    "length": 1.233,
+    "height": 0.667
+   },
+   "nodes": [
+    "dog labrador",
+    "dog labrador head",
+    "dog labrador tail",
+    "dog labrador leg fl",
+    "dog labrador leg fr",
+    "dog labrador leg rl",
+    "dog labrador leg rr"
+   ],
+   "note": "yellow labrador, jointed legs, head and tail"
+  },
+  {
+   "name": "dog terrier",
+   "category": "people2",
+   "file": "people2/dog_terrier.glb",
+   "triangles": 232,
+   "size_m": {
+    "width": 0.134,
+    "length": 0.632,
+    "height": 0.424
+   },
+   "nodes": [
+    "dog terrier",
+    "dog terrier head",
+    "dog terrier tail",
+    "dog terrier leg fl",
+    "dog terrier leg fr",
+    "dog terrier leg rl",
+    "dog terrier leg rr"
+   ],
+   "note": "small white and tan terrier"
+  },
+  {
+   "name": "dog sausage",
+   "category": "people2",
+   "file": "people2/dog_sausage.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.124,
+    "length": 0.893,
+    "height": 0.275
+   },
+   "nodes": [
+    "dog sausage",
+    "dog sausage head",
+    "dog sausage tail",
+    "dog sausage leg fl",
+    "dog sausage leg fr",
+    "dog sausage leg rl",
+    "dog sausage leg rr"
+   ],
+   "note": "dachshund"
+  },
+  {
+   "name": "dog border collie",
+   "category": "people2",
+   "file": "people2/dog_border_collie.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 0.177,
+    "length": 1.124,
+    "height": 0.663
+   },
+   "nodes": [
+    "dog border collie",
+    "dog border collie head",
+    "dog border collie tail",
+    "dog border collie leg fl",
+    "dog border collie leg fr",
+    "dog border collie leg rl",
+    "dog border collie leg rr"
+   ],
+   "note": "black and white collie"
+  },
+  {
+   "name": "dog greyhound",
+   "category": "people2",
+   "file": "people2/dog_greyhound.glb",
+   "triangles": 264,
+   "size_m": {
+    "width": 0.14,
+    "length": 1.207,
+    "height": 0.78
+   },
+   "nodes": [
+    "dog greyhound",
+    "dog greyhound head",
+    "dog greyhound tail",
+    "dog greyhound leg fl",
+    "dog greyhound leg fr",
+    "dog greyhound leg rl",
+    "dog greyhound leg rr"
+   ],
+   "note": "grey greyhound in a red coat"
+  },
+  {
+   "name": "cat ginger",
+   "category": "people2",
+   "file": "people2/cat_ginger.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 0.093,
+    "length": 0.591,
+    "height": 0.406
+   },
+   "nodes": [
+    "cat ginger",
+    "cat ginger head",
+    "cat ginger tail",
+    "cat ginger leg fl",
+    "cat ginger leg fr",
+    "cat ginger leg rl",
+    "cat ginger leg rr"
+   ],
+   "note": "ginger cat"
+  },
+  {
+   "name": "cat black white",
+   "category": "people2",
+   "file": "people2/cat_black_white.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 0.093,
+    "length": 0.535,
+    "height": 0.44
+   },
+   "nodes": [
+    "cat black white",
+    "cat black white head",
+    "cat black white tail",
+    "cat black white leg fl",
+    "cat black white leg fr",
+    "cat black white leg rl",
+    "cat black white leg rr"
+   ],
+   "note": "black and white cat"
+  },
+  {
+   "name": "urban fox",
+   "category": "people2",
+   "file": "people2/urban_fox.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 0.124,
+    "length": 1.085,
+    "height": 0.456
+   },
+   "nodes": [
+    "urban fox",
+    "urban fox head",
+    "urban fox tail",
+    "urban fox leg fl",
+    "urban fox leg fr",
+    "urban fox leg rl",
+    "urban fox leg rr"
+   ],
+   "note": "red fox with white tail tip"
+  },
+  {
+   "name": "police horse",
+   "category": "people2",
+   "file": "people2/police_horse.glb",
+   "triangles": 376,
+   "size_m": {
+    "width": 0.544,
+    "length": 2.633,
+    "height": 2.221
+   },
+   "nodes": [
+    "police horse",
+    "police horse head",
+    "police horse tail",
+    "police horse leg fl",
+    "police horse leg fr",
+    "police horse leg rl",
+    "police horse leg rr"
+   ],
+   "note": "bay horse with saddle and hi-vis police tack, jointed legs/head/tail (no rider)"
+  },
+  {
+   "name": "pigeon",
+   "category": "people2",
+   "file": "people2/pigeon.glb",
+   "triangles": 352,
+   "size_m": {
+    "width": 0.126,
+    "length": 0.418,
+    "height": 0.21
+   },
+   "nodes": [
+    "pigeon"
+   ],
+   "note": "feral pigeon, static"
+  },
+  {
+   "name": "seagull",
+   "category": "people2",
+   "file": "people2/seagull.glb",
+   "triangles": 288,
+   "size_m": {
+    "width": 0.189,
+    "length": 0.683,
+    "height": 0.332
+   },
+   "nodes": [
+    "seagull"
+   ],
+   "note": "herring gull, static"
+  },
+  {
+   "name": "crow",
+   "category": "people2",
+   "file": "people2/crow.glb",
+   "triangles": 288,
+   "size_m": {
+    "width": 0.153,
+    "length": 0.572,
+    "height": 0.262
+   },
+   "nodes": [
+    "crow"
+   ],
+   "note": "carrion crow, static"
+  },
+  {
+   "name": "sign stop",
+   "category": "street2",
+   "file": "street2/sign_stop.glb",
+   "triangles": 296,
+   "size_m": {
+    "width": 0.665,
+    "length": 0.098,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign stop"
+   ],
+   "note": "octagon"
+  },
+  {
+   "name": "sign speed 50",
+   "category": "street2",
+   "file": "street2/sign_speed_50.glb",
+   "triangles": 344,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.103,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign speed 50"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign speed 60",
+   "category": "street2",
+   "file": "street2/sign_speed_60.glb",
+   "triangles": 360,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.103,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign speed 60"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign speed 70",
+   "category": "street2",
+   "file": "street2/sign_speed_70.glb",
+   "triangles": 296,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.103,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign speed 70"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign 20 zone",
+   "category": "street2",
+   "file": "street2/sign_20_zone.glb",
+   "triangles": 532,
+   "size_m": {
+    "width": 0.64,
+    "length": 0.107,
+    "height": 2.65
+   },
+   "nodes": [
+    "sign 20 zone"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign one way",
+   "category": "street2",
+   "file": "street2/sign_one_way.glb",
+   "triangles": 60,
+   "size_m": {
+    "width": 0.76,
+    "length": 0.101,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign one way"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign no parking",
+   "category": "street2",
+   "file": "street2/sign_no_parking.glb",
+   "triangles": 224,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.104,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign no parking"
+   ],
+   "note": "no waiting roundel, single bar"
+  },
+  {
+   "name": "sign no stopping",
+   "category": "street2",
+   "file": "street2/sign_no_stopping.glb",
+   "triangles": 236,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.104,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign no stopping"
+   ],
+   "note": "clearway, crossed bars"
+  },
+  {
+   "name": "sign keep left",
+   "category": "street2",
+   "file": "street2/sign_keep_left.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.101,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign keep left"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign turn left ahead",
+   "category": "street2",
+   "file": "street2/sign_turn_left_ahead.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.101,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign turn left ahead"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign ahead only",
+   "category": "street2",
+   "file": "street2/sign_ahead_only.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.101,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign ahead only"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign pedestrian crossing",
+   "category": "street2",
+   "file": "street2/sign_pedestrian_crossing.glb",
+   "triangles": 132,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign pedestrian crossing"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign school",
+   "category": "street2",
+   "file": "street2/sign_school.glb",
+   "triangles": 540,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign school"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign roadworks",
+   "category": "street2",
+   "file": "street2/sign_roadworks.glb",
+   "triangles": 128,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign roadworks"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign slippery road",
+   "category": "street2",
+   "file": "street2/sign_slippery_road.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign slippery road"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign low bridge",
+   "category": "street2",
+   "file": "street2/sign_low_bridge.glb",
+   "triangles": 856,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign low bridge"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign width restriction",
+   "category": "street2",
+   "file": "street2/sign_width_restriction.glb",
+   "triangles": 496,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.106,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign width restriction"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign motorway direction",
+   "category": "street2",
+   "file": "street2/sign_motorway_direction.glb",
+   "triangles": 1508,
+   "size_m": {
+    "width": 2.8,
+    "length": 0.137,
+    "height": 4.0
+   },
+   "nodes": [
+    "sign motorway direction"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign primary route direction",
+   "category": "street2",
+   "file": "street2/sign_primary_route_direction.glb",
+   "triangles": 1348,
+   "size_m": {
+    "width": 2.4,
+    "length": 0.137,
+    "height": 3.5
+   },
+   "nodes": [
+    "sign primary route direction"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign local direction",
+   "category": "street2",
+   "file": "street2/sign_local_direction.glb",
+   "triangles": 1216,
+   "size_m": {
+    "width": 2.0,
+    "length": 0.133,
+    "height": 3.0
+   },
+   "nodes": [
+    "sign local direction"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign tourist brown",
+   "category": "street2",
+   "file": "street2/sign_tourist_brown.glb",
+   "triangles": 1268,
+   "size_m": {
+    "width": 1.8,
+    "length": 0.133,
+    "height": 2.9
+   },
+   "nodes": [
+    "sign tourist brown"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fingerpost",
+   "category": "street2",
+   "file": "street2/fingerpost.glb",
+   "triangles": 2056,
+   "size_m": {
+    "width": 2.2,
+    "length": 0.16,
+    "height": 2.82
+   },
+   "nodes": [
+    "fingerpost"
+   ],
+   "note": "white local direction fingerpost"
+  },
+  {
+   "name": "village name sign",
+   "category": "street2",
+   "file": "street2/village_name_sign.glb",
+   "triangles": 1504,
+   "size_m": {
+    "width": 1.6,
+    "length": 0.113,
+    "height": 1.9
+   },
+   "nodes": [
+    "village name sign"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign bus lane",
+   "category": "street2",
+   "file": "street2/sign_bus_lane.glb",
+   "triangles": 524,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.101,
+    "height": 2.6
+   },
+   "nodes": [
+    "sign bus lane"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign cycle route",
+   "category": "street2",
+   "file": "street2/sign_cycle_route.glb",
+   "triangles": 332,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.105,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign cycle route"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign parking",
+   "category": "street2",
+   "file": "street2/sign_parking.glb",
+   "triangles": 104,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.098,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign parking"
+   ],
+   "note": ""
+  },
+  {
+   "name": "zebra crossing marking",
+   "category": "street2",
+   "file": "street2/zebra_crossing_marking.glb",
+   "triangles": 72,
+   "size_m": {
+    "width": 2.4,
+    "length": 3.3,
+    "height": 0.01
+   },
+   "nodes": [
+    "zebra crossing marking"
+   ],
+   "note": "2.4 m wide, lay across the road"
+  },
+  {
+   "name": "give way marking",
+   "category": "street2",
+   "file": "street2/give_way_marking.glb",
+   "triangles": 84,
+   "size_m": {
+    "width": 2.2,
+    "length": 2.419,
+    "height": 0.01
+   },
+   "nodes": [
+    "give way marking"
+   ],
+   "note": ""
+  },
+  {
+   "name": "double yellow line",
+   "category": "street2",
+   "file": "street2/double_yellow_line.glb",
+   "triangles": 24,
+   "size_m": {
+    "width": 4.0,
+    "length": 0.28,
+    "height": 0.01
+   },
+   "nodes": [
+    "double yellow line"
+   ],
+   "note": "4 m section"
+  },
+  {
+   "name": "box junction marking",
+   "category": "street2",
+   "file": "street2/box_junction_marking.glb",
+   "triangles": 216,
+   "size_m": {
+    "width": 4.1,
+    "length": 4.1,
+    "height": 0.01
+   },
+   "nodes": [
+    "box junction marking"
+   ],
+   "note": "4 m patch"
+  },
+  {
+   "name": "bus stop cage marking",
+   "category": "street2",
+   "file": "street2/bus_stop_cage_marking.glb",
+   "triangles": 668,
+   "size_m": {
+    "width": 11.1,
+    "length": 2.9,
+    "height": 0.01
+   },
+   "nodes": [
+    "bus stop cage marking"
+   ],
+   "note": ""
+  },
+  {
+   "name": "speed bump",
+   "category": "street2",
+   "file": "street2/speed_bump.glb",
+   "triangles": 36,
+   "size_m": {
+    "width": 3.0,
+    "length": 1.0,
+    "height": 0.074
+   },
+   "nodes": [
+    "speed bump"
+   ],
+   "note": ""
+  },
+  {
+   "name": "mini roundabout dome",
+   "category": "street2",
+   "file": "street2/mini_roundabout_dome.glb",
+   "triangles": 184,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 0.1
+   },
+   "nodes": [
+    "mini roundabout dome"
+   ],
+   "note": ""
+  },
+  {
+   "name": "tactile paving slab",
+   "category": "street2",
+   "file": "street2/tactile_paving_slab.glb",
+   "triangles": 732,
+   "size_m": {
+    "width": 0.4,
+    "length": 0.4,
+    "height": 0.056
+   },
+   "nodes": [
+    "tactile paving slab"
+   ],
+   "note": ""
+  },
+  {
+   "name": "drain grate",
+   "category": "street2",
+   "file": "street2/drain_grate.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 0.44,
+    "length": 0.32,
+    "height": 0.018
+   },
+   "nodes": [
+    "drain grate"
+   ],
+   "note": ""
+  },
+  {
+   "name": "manhole cover",
+   "category": "street2",
+   "file": "street2/manhole_cover.glb",
+   "triangles": 212,
+   "size_m": {
+    "width": 0.64,
+    "length": 0.64,
+    "height": 0.024
+   },
+   "nodes": [
+    "manhole cover"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cats eyes strip",
+   "category": "street2",
+   "file": "street2/cats_eyes_strip.glb",
+   "triangles": 120,
+   "size_m": {
+    "width": 0.1,
+    "length": 8.124,
+    "height": 0.02
+   },
+   "nodes": [
+    "cats eyes strip"
+   ],
+   "note": "5 studs at 2 m spacing"
+  },
+  {
+   "name": "kerb section",
+   "category": "street2",
+   "file": "street2/kerb_section.glb",
+   "triangles": 16,
+   "size_m": {
+    "width": 0.9,
+    "length": 0.15,
+    "height": 0.25
+   },
+   "nodes": [
+    "kerb section"
+   ],
+   "note": ""
+  },
+  {
+   "name": "dropped kerb",
+   "category": "street2",
+   "file": "street2/dropped_kerb.glb",
+   "triangles": 28,
+   "size_m": {
+    "width": 2.7,
+    "length": 0.15,
+    "height": 0.25
+   },
+   "nodes": [
+    "dropped kerb"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pelican crossing signal",
+   "category": "street2",
+   "file": "street2/pelican_crossing_signal.glb",
+   "triangles": 528,
+   "size_m": {
+    "width": 0.3,
+    "length": 0.26,
+    "height": 3.4
+   },
+   "nodes": [
+    "pelican crossing signal"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pedestrian signal",
+   "category": "street2",
+   "file": "street2/pedestrian_signal.glb",
+   "triangles": 192,
+   "size_m": {
+    "width": 0.26,
+    "length": 0.201,
+    "height": 2.5
+   },
+   "nodes": [
+    "pedestrian signal"
+   ],
+   "note": ""
+  },
+  {
+   "name": "speed camera",
+   "category": "street2",
+   "file": "street2/speed_camera.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.92,
+    "height": 3.6
+   },
+   "nodes": [
+    "speed camera"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cctv pole",
+   "category": "street2",
+   "file": "street2/cctv_pole.glb",
+   "triangles": 396,
+   "size_m": {
+    "width": 0.28,
+    "length": 0.86,
+    "height": 6.0
+   },
+   "nodes": [
+    "cctv pole"
+   ],
+   "note": ""
+  },
+  {
+   "name": "height barrier",
+   "category": "street2",
+   "file": "street2/height_barrier.glb",
+   "triangles": 688,
+   "size_m": {
+    "width": 4.53,
+    "length": 0.13,
+    "height": 2.3
+   },
+   "nodes": [
+    "height barrier"
+   ],
+   "note": ""
+  },
+  {
+   "name": "car park barrier",
+   "category": "street2",
+   "file": "street2/car_park_barrier.glb",
+   "triangles": 104,
+   "size_m": {
+    "width": 3.61,
+    "length": 0.42,
+    "height": 1.1
+   },
+   "nodes": [
+    "car park barrier"
+   ],
+   "note": ""
+  },
+  {
+   "name": "telegraph pole",
+   "category": "street2",
+   "file": "street2/telegraph_pole.glb",
+   "triangles": 320,
+   "size_m": {
+    "width": 1.4,
+    "length": 0.8,
+    "height": 8.0
+   },
+   "nodes": [
+    "telegraph pole"
+   ],
+   "note": ""
+  },
+  {
+   "name": "telecom street cabinet",
+   "category": "street2",
+   "file": "street2/telecom_street_cabinet.glb",
+   "triangles": 120,
+   "size_m": {
+    "width": 1.26,
+    "length": 0.42,
+    "height": 1.3
+   },
+   "nodes": [
+    "telecom street cabinet"
+   ],
+   "note": ""
+  },
+  {
+   "name": "electricity substation",
+   "category": "street2",
+   "file": "street2/electricity_substation.glb",
+   "triangles": 636,
+   "size_m": {
+    "width": 2.2,
+    "length": 1.4,
+    "height": 1.98
+   },
+   "nodes": [
+    "electricity substation"
+   ],
+   "note": ""
+  },
+  {
+   "name": "ev charging point",
+   "category": "street2",
+   "file": "street2/ev_charging_point.glb",
+   "triangles": 164,
+   "size_m": {
+    "width": 0.4,
+    "length": 0.265,
+    "height": 1.62
+   },
+   "nodes": [
+    "ev charging point"
+   ],
+   "note": ""
+  },
+  {
+   "name": "wall post box",
+   "category": "street2",
+   "file": "street2/wall_post_box.glb",
+   "triangles": 300,
+   "size_m": {
+    "width": 1.0,
+    "length": 0.19,
+    "height": 1.8
+   },
+   "nodes": [
+    "wall post box"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lamp post box",
+   "category": "street2",
+   "file": "street2/lamp_post_box.glb",
+   "triangles": 108,
+   "size_m": {
+    "width": 0.34,
+    "length": 0.79,
+    "height": 4.5
+   },
+   "nodes": [
+    "lamp post box"
+   ],
+   "note": ""
+  },
+  {
+   "name": "parcel locker",
+   "category": "street2",
+   "file": "street2/parcel_locker.glb",
+   "triangles": 396,
+   "size_m": {
+    "width": 3.1,
+    "length": 0.73,
+    "height": 2.06
+   },
+   "nodes": [
+    "parcel locker"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cash machine",
+   "category": "street2",
+   "file": "street2/cash_machine.glb",
+   "triangles": 320,
+   "size_m": {
+    "width": 1.4,
+    "length": 0.31,
+    "height": 2.2
+   },
+   "nodes": [
+    "cash machine"
+   ],
+   "note": ""
+  },
+  {
+   "name": "public toilet kiosk",
+   "category": "street2",
+   "file": "street2/public_toilet_kiosk.glb",
+   "triangles": 472,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 2.9
+   },
+   "nodes": [
+    "public toilet kiosk"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bike rack",
+   "category": "street2",
+   "file": "street2/bike_rack.glb",
+   "triangles": 252,
+   "size_m": {
+    "width": 3.0,
+    "length": 0.8,
+    "height": 0.825
+   },
+   "nodes": [
+    "bike rack"
+   ],
+   "note": "Sheffield stands"
+  },
+  {
+   "name": "cycle hire dock",
+   "category": "street2",
+   "file": "street2/cycle_hire_dock.glb",
+   "triangles": 772,
+   "size_m": {
+    "width": 4.0,
+    "length": 1.55,
+    "height": 1.8
+   },
+   "nodes": [
+    "cycle hire dock"
+   ],
+   "note": ""
+  },
+  {
+   "name": "advertising totem",
+   "category": "street2",
+   "file": "street2/advertising_totem.glb",
+   "triangles": 952,
+   "size_m": {
+    "width": 1.4,
+    "length": 0.24,
+    "height": 2.4
+   },
+   "nodes": [
+    "advertising totem"
+   ],
+   "note": ""
+  },
+  {
+   "name": "phone kiosk modern",
+   "category": "street2",
+   "file": "street2/phone_kiosk_modern.glb",
+   "triangles": 484,
+   "size_m": {
+    "width": 1.0,
+    "length": 0.905,
+    "height": 2.42
+   },
+   "nodes": [
+    "phone kiosk modern"
+   ],
+   "note": ""
+  },
+  {
+   "name": "defibrillator cabinet",
+   "category": "street2",
+   "file": "street2/defibrillator_cabinet.glb",
+   "triangles": 752,
+   "size_m": {
+    "width": 1.0,
+    "length": 0.273,
+    "height": 1.9
+   },
+   "nodes": [
+    "defibrillator cabinet"
+   ],
+   "note": ""
+  },
+  {
+   "name": "salt spreader",
+   "category": "street2",
+   "file": "street2/salt_spreader.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.66,
+    "length": 0.998,
+    "height": 1.073
+   },
+   "nodes": [
+    "salt spreader"
+   ],
+   "note": ""
+  },
+  {
+   "name": "market stall red",
+   "category": "street2",
+   "file": "street2/market_stall_red.glb",
+   "triangles": 408,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.1,
+    "height": 2.4
+   },
+   "nodes": [
+    "market stall red"
+   ],
+   "note": ""
+  },
+  {
+   "name": "market stall blue",
+   "category": "street2",
+   "file": "street2/market_stall_blue.glb",
+   "triangles": 408,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.1,
+    "height": 2.4
+   },
+   "nodes": [
+    "market stall blue"
+   ],
+   "note": ""
+  },
+  {
+   "name": "market stall green",
+   "category": "street2",
+   "file": "street2/market_stall_green.glb",
+   "triangles": 408,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.1,
+    "height": 2.4
+   },
+   "nodes": [
+    "market stall green"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fruit and veg stall",
+   "category": "street2",
+   "file": "street2/fruit_and_veg_stall.glb",
+   "triangles": 2568,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.1,
+    "height": 2.4
+   },
+   "nodes": [
+    "fruit and veg stall"
+   ],
+   "note": ""
+  },
+  {
+   "name": "flower stall",
+   "category": "street2",
+   "file": "street2/flower_stall.glb",
+   "triangles": 3464,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.31,
+    "height": 2.4
+   },
+   "nodes": [
+    "flower stall"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cafe table set",
+   "category": "street2",
+   "file": "street2/cafe_table_set.glb",
+   "triangles": 300,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 2.35
+   },
+   "nodes": [
+    "cafe table set"
+   ],
+   "note": ""
+  },
+  {
+   "name": "a board sign",
+   "category": "street2",
+   "file": "street2/a_board_sign.glb",
+   "triangles": 1816,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.561,
+    "height": 0.978
+   },
+   "nodes": [
+    "a board sign"
+   ],
+   "note": ""
+  },
+  {
+   "name": "newspaper stand",
+   "category": "street2",
+   "file": "street2/newspaper_stand.glb",
+   "triangles": 476,
+   "size_m": {
+    "width": 0.9,
+    "length": 0.5,
+    "height": 1.3
+   },
+   "nodes": [
+    "newspaper stand"
+   ],
+   "note": ""
+  },
+  {
+   "name": "war memorial cross",
+   "category": "street2",
+   "file": "street2/war_memorial_cross.glb",
+   "triangles": 804,
+   "size_m": {
+    "width": 3.2,
+    "length": 3.2,
+    "height": 4.2
+   },
+   "nodes": [
+    "war memorial cross"
+   ],
+   "note": ""
+  },
+  {
+   "name": "statue on plinth",
+   "category": "street2",
+   "file": "street2/statue_on_plinth.glb",
+   "triangles": 392,
+   "size_m": {
+    "width": 1.6,
+    "length": 1.6,
+    "height": 3.88
+   },
+   "nodes": [
+    "statue on plinth"
+   ],
+   "note": ""
+  },
+  {
+   "name": "town clock tower",
+   "category": "street2",
+   "file": "street2/town_clock_tower.glb",
+   "triangles": 1648,
+   "size_m": {
+    "width": 3.0,
+    "length": 3.0,
+    "height": 12.3
+   },
+   "nodes": [
+    "town clock tower"
+   ],
+   "note": ""
+  },
+  {
+   "name": "drinking fountain",
+   "category": "street2",
+   "file": "street2/drinking_fountain.glb",
+   "triangles": 152,
+   "size_m": {
+    "width": 0.9,
+    "length": 0.9,
+    "height": 1.165
+   },
+   "nodes": [
+    "drinking fountain"
+   ],
+   "note": ""
+  },
+  {
+   "name": "large fountain",
+   "category": "street2",
+   "file": "street2/large_fountain.glb",
+   "triangles": 676,
+   "size_m": {
+    "width": 6.1,
+    "length": 6.1,
+    "height": 3.6
+   },
+   "nodes": [
+    "large fountain"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bandstand",
+   "category": "street2",
+   "file": "street2/bandstand.glb",
+   "triangles": 2828,
+   "size_m": {
+    "width": 7.2,
+    "length": 7.2,
+    "height": 6.04
+   },
+   "nodes": [
+    "bandstand"
+   ],
+   "note": ""
+  },
+  {
+   "name": "christmas tree",
+   "category": "street2",
+   "file": "street2/christmas_tree.glb",
+   "triangles": 1400,
+   "size_m": {
+    "width": 3.804,
+    "length": 4.0,
+    "height": 7.47
+   },
+   "nodes": [
+    "christmas tree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bunting",
+   "category": "street2",
+   "file": "street2/bunting.glb",
+   "triangles": 748,
+   "size_m": {
+    "width": 6.4,
+    "length": 0.4,
+    "height": 3.69
+   },
+   "nodes": [
+    "bunting"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lamp post with bin",
+   "category": "street2",
+   "file": "street2/lamp_post_with_bin.glb",
+   "triangles": 508,
+   "size_m": {
+    "width": 0.96,
+    "length": 0.67,
+    "height": 5.0
+   },
+   "nodes": [
+    "lamp post with bin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "clothing bank",
+   "category": "street2",
+   "file": "street2/clothing_bank.glb",
+   "triangles": 900,
+   "size_m": {
+    "width": 1.6,
+    "length": 1.2,
+    "height": 1.95
+   },
+   "nodes": [
+    "clothing bank"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bottle bank",
+   "category": "street2",
+   "file": "street2/bottle_bank.glb",
+   "triangles": 872,
+   "size_m": {
+    "width": 1.6,
+    "length": 1.2,
+    "height": 1.95
+   },
+   "nodes": [
+    "bottle bank"
+   ],
+   "note": ""
+  },
+  {
+   "name": "railway track",
+   "category": "street2",
+   "file": "street2/railway_track.glb",
+   "triangles": 204,
+   "size_m": {
+    "width": 3.2,
+    "length": 6.0,
+    "height": 0.43
+   },
+   "nodes": [
+    "railway track"
+   ],
+   "note": "6 m straight"
+  },
+  {
+   "name": "level crossing barrier",
+   "category": "street2",
+   "file": "street2/level_crossing_barrier.glb",
+   "triangles": 524,
+   "size_m": {
+    "width": 5.934,
+    "length": 0.5,
+    "height": 4.155
+   },
+   "nodes": [
+    "level crossing barrier"
+   ],
+   "note": ""
+  },
+  {
+   "name": "station name sign",
+   "category": "street2",
+   "file": "street2/station_name_sign.glb",
+   "triangles": 764,
+   "size_m": {
+    "width": 2.7,
+    "length": 0.082,
+    "height": 2.3
+   },
+   "nodes": [
+    "station name sign"
+   ],
+   "note": ""
+  },
+  {
+   "name": "platform section",
+   "category": "street2",
+   "file": "street2/platform_section.glb",
+   "triangles": 72,
+   "size_m": {
+    "width": 8.0,
+    "length": 3.05,
+    "height": 0.925
+   },
+   "nodes": [
+    "platform section"
+   ],
+   "note": "8 m, track side is +y"
+  },
+  {
+   "name": "platform shelter",
+   "category": "street2",
+   "file": "street2/platform_shelter.glb",
+   "triangles": 204,
+   "size_m": {
+    "width": 4.6,
+    "length": 1.9,
+    "height": 2.63
+   },
+   "nodes": [
+    "platform shelter"
+   ],
+   "note": ""
+  },
+  {
+   "name": "railway signal",
+   "category": "street2",
+   "file": "street2/railway_signal.glb",
+   "triangles": 452,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.62,
+    "height": 4.5
+   },
+   "nodes": [
+    "railway signal"
+   ],
+   "note": ""
+  },
+  {
+   "name": "railway footbridge",
+   "category": "street2",
+   "file": "street2/railway_footbridge.glb",
+   "triangles": 864,
+   "size_m": {
+    "width": 18.66,
+    "length": 2.0,
+    "height": 6.5
+   },
+   "nodes": [
+    "railway footbridge"
+   ],
+   "note": ""
+  },
+  {
+   "name": "skip",
+   "category": "street2",
+   "file": "street2/skip.glb",
+   "triangles": 532,
+   "size_m": {
+    "width": 3.9,
+    "length": 1.86,
+    "height": 1.5
+   },
+   "nodes": [
+    "skip"
+   ],
+   "note": ""
+  },
+  {
+   "name": "scaffolding bay",
+   "category": "street2",
+   "file": "street2/scaffolding_bay.glb",
+   "triangles": 612,
+   "size_m": {
+    "width": 2.64,
+    "length": 1.44,
+    "height": 6.217
+   },
+   "nodes": [
+    "scaffolding bay"
+   ],
+   "note": ""
+  },
+  {
+   "name": "heras fence panel",
+   "category": "street2",
+   "file": "street2/heras_fence_panel.glb",
+   "triangles": 1080,
+   "size_m": {
+    "width": 3.64,
+    "length": 0.7,
+    "height": 2.017
+   },
+   "nodes": [
+    "heras fence panel"
+   ],
+   "note": ""
+  },
+  {
+   "name": "portable toilet",
+   "category": "street2",
+   "file": "street2/portable_toilet.glb",
+   "triangles": 208,
+   "size_m": {
+    "width": 1.2,
+    "length": 1.2,
+    "height": 2.5
+   },
+   "nodes": [
+    "portable toilet"
+   ],
+   "note": ""
+  },
+  {
+   "name": "site cabin",
+   "category": "street2",
+   "file": "street2/site_cabin.glb",
+   "triangles": 1040,
+   "size_m": {
+    "width": 6.1,
+    "length": 2.85,
+    "height": 2.78
+   },
+   "nodes": [
+    "site cabin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "digger",
+   "category": "street2",
+   "file": "street2/digger.glb",
+   "triangles": 728,
+   "size_m": {
+    "width": 2.3,
+    "length": 6.8,
+    "height": 3.759
+   },
+   "nodes": [
+    "digger"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sports car",
+   "category": "vehicles2",
+   "file": "vehicles2/sports_car.glb",
+   "triangles": 904,
+   "size_m": {
+    "width": 2.13,
+    "length": 4.472,
+    "height": 1.22
+   },
+   "nodes": [
+    "sports car",
+    "sports car wheel fl",
+    "sports car wheel fr",
+    "sports car wheel rl",
+    "sports car wheel rr"
+   ],
+   "note": "low two-seat sports coupe with spoiler"
+  },
+  {
+   "name": "convertible",
+   "category": "vehicles2",
+   "file": "vehicles2/convertible.glb",
+   "triangles": 856,
+   "size_m": {
+    "width": 2.03,
+    "length": 4.272,
+    "height": 1.22
+   },
+   "nodes": [
+    "convertible",
+    "convertible wheel fl",
+    "convertible wheel fr",
+    "convertible wheel rl",
+    "convertible wheel rr"
+   ],
+   "note": "open-top roadster, hood down"
+  },
+  {
+   "name": "classic city car",
+   "category": "vehicles2",
+   "file": "vehicles2/classic_city_car.glb",
+   "triangles": 868,
+   "size_m": {
+    "width": 1.69,
+    "length": 3.122,
+    "height": 1.35
+   },
+   "nodes": [
+    "classic city car",
+    "classic city car wheel fl",
+    "classic city car wheel fr",
+    "classic city car wheel rl",
+    "classic city car wheel rr"
+   ],
+   "note": "1960s-style small two-door city car, generic"
+  },
+  {
+   "name": "minicab",
+   "category": "vehicles2",
+   "file": "vehicles2/minicab.glb",
+   "triangles": 2352,
+   "size_m": {
+    "width": 2.1,
+    "length": 4.772,
+    "height": 1.61
+   },
+   "nodes": [
+    "minicab",
+    "minicab wheel fl",
+    "minicab wheel fr",
+    "minicab wheel rl",
+    "minicab wheel rr"
+   ],
+   "note": "private-hire saloon with roof sign"
+  },
+  {
+   "name": "learner car",
+   "category": "vehicles2",
+   "file": "vehicles2/learner_car.glb",
+   "triangles": 2248,
+   "size_m": {
+    "width": 1.98,
+    "length": 4.022,
+    "height": 1.62
+   },
+   "nodes": [
+    "learner car",
+    "learner car wheel fl",
+    "learner car wheel fr",
+    "learner car wheel rl",
+    "learner car wheel rr"
+   ],
+   "note": "driving school hatchback"
+  },
+  {
+   "name": "pickup truck",
+   "category": "vehicles2",
+   "file": "vehicles2/pickup_truck.glb",
+   "triangles": 928,
+   "size_m": {
+    "width": 2.14,
+    "length": 5.372,
+    "height": 1.8
+   },
+   "nodes": [
+    "pickup truck",
+    "pickup truck wheel fl",
+    "pickup truck wheel fr",
+    "pickup truck wheel rl",
+    "pickup truck wheel rr"
+   ],
+   "note": "double-cab pickup with open load bed"
+  },
+  {
+   "name": "minibus",
+   "category": "vehicles2",
+   "file": "vehicles2/minibus.glb",
+   "triangles": 2932,
+   "size_m": {
+    "width": 2.28,
+    "length": 6.072,
+    "height": 2.5
+   },
+   "nodes": [
+    "minibus",
+    "minibus wheel fl",
+    "minibus wheel fr",
+    "minibus wheel rl",
+    "minibus wheel rr"
+   ],
+   "note": "16-seat minibus"
+  },
+  {
+   "name": "police van",
+   "category": "vehicles2",
+   "file": "vehicles2/police_van.glb",
+   "triangles": 1924,
+   "size_m": {
+    "width": 2.28,
+    "length": 5.672,
+    "height": 2.62
+   },
+   "nodes": [
+    "police van",
+    "police van wheel fl",
+    "police van wheel fr",
+    "police van wheel rl",
+    "police van wheel rr"
+   ],
+   "note": "police personnel carrier with battenburg and light bar"
+  },
+  {
+   "name": "ice cream van",
+   "category": "vehicles2",
+   "file": "vehicles2/ice_cream_van.glb",
+   "triangles": 1544,
+   "size_m": {
+    "width": 2.64,
+    "length": 5.472,
+    "height": 3.62
+   },
+   "nodes": [
+    "ice cream van",
+    "ice cream van wheel fl",
+    "ice cream van wheel fr",
+    "ice cream van wheel rl",
+    "ice cream van wheel rr"
+   ],
+   "note": "ice cream van, serving hatch on the nearside, cone on the roof"
+  },
+  {
+   "name": "camper van",
+   "category": "vehicles2",
+   "file": "vehicles2/camper_van.glb",
+   "triangles": 1096,
+   "size_m": {
+    "width": 2.0,
+    "length": 4.696,
+    "height": 2.17
+   },
+   "nodes": [
+    "camper van",
+    "camper van wheel fl",
+    "camper van wheel fr",
+    "camper van wheel rl",
+    "camper van wheel rr"
+   ],
+   "note": "1960s-style forward-control camper, two-tone with spare wheel on the nose"
+  },
+  {
+   "name": "box lorry",
+   "category": "vehicles2",
+   "file": "vehicles2/box_lorry.glb",
+   "triangles": 1708,
+   "size_m": {
+    "width": 2.9,
+    "length": 8.062,
+    "height": 3.5
+   },
+   "nodes": [
+    "box lorry",
+    "box lorry wheel fl",
+    "box lorry wheel fr",
+    "box lorry wheel rl",
+    "box lorry wheel rr"
+   ],
+   "note": "7.5 t box lorry"
+  },
+  {
+   "name": "flatbed truck",
+   "category": "vehicles2",
+   "file": "vehicles2/flatbed_truck.glb",
+   "triangles": 892,
+   "size_m": {
+    "width": 2.9,
+    "length": 8.062,
+    "height": 2.6
+   },
+   "nodes": [
+    "flatbed truck",
+    "flatbed truck wheel fl",
+    "flatbed truck wheel fr",
+    "flatbed truck wheel rl",
+    "flatbed truck wheel rr"
+   ],
+   "note": "flatbed with dropsides and a load"
+  },
+  {
+   "name": "bin lorry",
+   "category": "vehicles2",
+   "file": "vehicles2/bin_lorry.glb",
+   "triangles": 1976,
+   "size_m": {
+    "width": 2.9,
+    "length": 8.562,
+    "height": 3.5
+   },
+   "nodes": [
+    "bin lorry",
+    "bin lorry wheel fl",
+    "bin lorry wheel fr",
+    "bin lorry wheel rl",
+    "bin lorry wheel rr",
+    "bin lorry wheel r2l",
+    "bin lorry wheel r2r"
+   ],
+   "note": "refuse truck with rear hopper"
+  },
+  {
+   "name": "fire engine",
+   "category": "vehicles2",
+   "file": "vehicles2/fire_engine.glb",
+   "triangles": 1952,
+   "size_m": {
+    "width": 2.9,
+    "length": 8.246,
+    "height": 3.18
+   },
+   "nodes": [
+    "fire engine",
+    "fire engine wheel fl",
+    "fire engine wheel fr",
+    "fire engine wheel rl",
+    "fire engine wheel rr"
+   ],
+   "note": "fire appliance, crew cab, ladder, blue lights"
+  },
+  {
+   "name": "skip lorry",
+   "category": "vehicles2",
+   "file": "vehicles2/skip_lorry.glb",
+   "triangles": 1004,
+   "size_m": {
+    "width": 2.9,
+    "length": 6.862,
+    "height": 3.41
+   },
+   "nodes": [
+    "skip lorry",
+    "skip lorry wheel fl",
+    "skip lorry wheel fr",
+    "skip lorry wheel rl",
+    "skip lorry wheel rr"
+   ],
+   "note": "skip loader carrying a skip"
+  },
+  {
+   "name": "road sweeper",
+   "category": "vehicles2",
+   "file": "vehicles2/road_sweeper.glb",
+   "triangles": 1008,
+   "size_m": {
+    "width": 2.34,
+    "length": 4.666,
+    "height": 2.32
+   },
+   "nodes": [
+    "road sweeper",
+    "road sweeper wheel fl",
+    "road sweeper wheel fr",
+    "road sweeper wheel rl",
+    "road sweeper wheel rr"
+   ],
+   "note": "compact street sweeper with brushes"
+  },
+  {
+   "name": "articulated lorry",
+   "category": "vehicles2",
+   "file": "vehicles2/articulated_lorry.glb",
+   "triangles": 2808,
+   "size_m": {
+    "width": 2.9,
+    "length": 16.462,
+    "height": 4.0
+   },
+   "nodes": [
+    "articulated lorry",
+    "articulated lorry wheel fl",
+    "articulated lorry wheel fr",
+    "articulated lorry wheel rl",
+    "articulated lorry wheel rr",
+    "articulated lorry wheel r2l",
+    "articulated lorry wheel r2r",
+    "articulated lorry trailer",
+    "articulated lorry wheel t1l",
+    "articulated lorry wheel t1r",
+    "articulated lorry wheel t2l",
+    "articulated lorry wheel t2r",
+    "articulated lorry wheel t3l",
+    "articulated lorry wheel t3r"
+   ],
+   "note": "tractor unit 4.5 m plus tri-axle 13.6 m box trailer; trailer is a child node pivoting on the fifth wheel"
+  },
+  {
+   "name": "coach",
+   "category": "vehicles2",
+   "file": "vehicles2/coach.glb",
+   "triangles": 2424,
+   "size_m": {
+    "width": 3.05,
+    "length": 12.056,
+    "height": 3.5
+   },
+   "nodes": [
+    "coach",
+    "coach wheel fl",
+    "coach wheel fr",
+    "coach wheel rl",
+    "coach wheel rr",
+    "coach wheel r2l",
+    "coach wheel r2r"
+   ],
+   "note": "12 m three-axle touring coach, door on the nearside"
+  },
+  {
+   "name": "milk float",
+   "category": "vehicles2",
+   "file": "vehicles2/milk_float.glb",
+   "triangles": 1116,
+   "size_m": {
+    "width": 1.612,
+    "length": 3.63,
+    "height": 2.08
+   },
+   "nodes": [
+    "milk float",
+    "milk float wheel fl",
+    "milk float wheel fr",
+    "milk float wheel rl",
+    "milk float wheel rr"
+   ],
+   "note": "electric milk float with open crate deck"
+  },
+  {
+   "name": "tractor",
+   "category": "vehicles2",
+   "file": "vehicles2/tractor.glb",
+   "triangles": 828,
+   "size_m": {
+    "width": 2.42,
+    "length": 4.03,
+    "height": 2.92
+   },
+   "nodes": [
+    "tractor",
+    "tractor wheel fl",
+    "tractor wheel rl",
+    "tractor wheel fr",
+    "tractor wheel rr"
+   ],
+   "note": "farm tractor with cab, big rear wheels"
+  },
+  {
+   "name": "tractor trailer",
+   "category": "vehicles2",
+   "file": "vehicles2/tractor_trailer.glb",
+   "triangles": 480,
+   "size_m": {
+    "width": 2.36,
+    "length": 6.16,
+    "height": 2.2
+   },
+   "nodes": [
+    "tractor trailer",
+    "tractor trailer wheel rl",
+    "tractor trailer wheel rr"
+   ],
+   "note": "single-axle farm trailer with hay bales, drawbar at +y"
+  },
+  {
+   "name": "caravan",
+   "category": "vehicles2",
+   "file": "vehicles2/caravan.glb",
+   "triangles": 584,
+   "size_m": {
+    "width": 2.216,
+    "length": 6.13,
+    "height": 2.6
+   },
+   "nodes": [
+    "caravan",
+    "caravan wheel rl",
+    "caravan wheel rr"
+   ],
+   "note": "touring caravan, door on the nearside, towbar at +y"
+  },
+  {
+   "name": "motorbike",
+   "category": "vehicles2",
+   "file": "vehicles2/motorbike.glb",
+   "triangles": 552,
+   "size_m": {
+    "width": 0.64,
+    "length": 2.05,
+    "height": 1.3
+   },
+   "nodes": [
+    "motorbike",
+    "motorbike wheel f",
+    "motorbike wheel r"
+   ],
+   "note": "sports motorbike 2.05 m long"
+  },
+  {
+   "name": "moped with l plate",
+   "category": "vehicles2",
+   "file": "vehicles2/moped_with_l_plate.glb",
+   "triangles": 468,
+   "size_m": {
+    "width": 0.6,
+    "length": 1.891,
+    "height": 1.15
+   },
+   "nodes": [
+    "moped with l plate",
+    "moped with l plate wheel f",
+    "moped with l plate wheel r"
+   ],
+   "note": "learner scooter with L plates and top box"
+  },
+  {
+   "name": "bicycle",
+   "category": "vehicles2",
+   "file": "vehicles2/bicycle.glb",
+   "triangles": 528,
+   "size_m": {
+    "width": 0.54,
+    "length": 1.73,
+    "height": 1.04
+   },
+   "nodes": [
+    "bicycle",
+    "bicycle wheel f",
+    "bicycle wheel r"
+   ],
+   "note": "pedal cycle, 1.75 m long"
+  },
+  {
+   "name": "delivery cargo bike",
+   "category": "vehicles2",
+   "file": "vehicles2/delivery_cargo_bike.glb",
+   "triangles": 944,
+   "size_m": {
+    "width": 0.662,
+    "length": 2.79,
+    "height": 1.1
+   },
+   "nodes": [
+    "delivery cargo bike",
+    "delivery cargo bike wheel f",
+    "delivery cargo bike wheel r"
+   ],
+   "note": "long-john cargo bike with delivery box"
+  },
+  {
+   "name": "mobility scooter",
+   "category": "vehicles2",
+   "file": "vehicles2/mobility_scooter.glb",
+   "triangles": 692,
+   "size_m": {
+    "width": 0.62,
+    "length": 1.32,
+    "height": 1.0
+   },
+   "nodes": [
+    "mobility scooter",
+    "mobility scooter wheel fl",
+    "mobility scooter wheel fr",
+    "mobility scooter wheel rl",
+    "mobility scooter wheel rr"
+   ],
+   "note": "four-wheel mobility scooter, 1.3 m long"
+  },
+  {
+   "name": "pushchair",
+   "category": "vehicles2",
+   "file": "vehicles2/pushchair.glb",
+   "triangles": 728,
+   "size_m": {
+    "width": 0.54,
+    "length": 0.906,
+    "height": 1.036
+   },
+   "nodes": [
+    "pushchair",
+    "pushchair wheel fl",
+    "pushchair wheel fr",
+    "pushchair wheel rl",
+    "pushchair wheel rr"
+   ],
+   "note": "child's pushchair"
+  },
+  {
+   "name": "shopping trolley",
+   "category": "vehicles2",
+   "file": "vehicles2/shopping_trolley.glb",
+   "triangles": 1040,
+   "size_m": {
+    "width": 0.56,
+    "length": 0.958,
+    "height": 1.038
+   },
+   "nodes": [
+    "shopping trolley",
+    "shopping trolley wheel fl",
+    "shopping trolley wheel fr",
+    "shopping trolley wheel rl",
+    "shopping trolley wheel rr"
+   ],
+   "note": "supermarket trolley"
+  },
+  {
+   "name": "builders skip",
+   "category": "vehicles2",
+   "file": "vehicles2/builders_skip.glb",
+   "triangles": 60,
+   "size_m": {
+    "width": 1.86,
+    "length": 3.5,
+    "height": 1.38
+   },
+   "nodes": [
+    "builders skip"
+   ],
+   "note": "yellow 8-yard builder's skip with rubble"
+  },
+  {
+   "name": "narrowboat",
+   "category": "vehicles2",
+   "file": "vehicles2/narrowboat.glb",
+   "triangles": 2172,
+   "size_m": {
+    "width": 2.08,
+    "length": 15.2,
+    "height": 2.5
+   },
+   "nodes": [
+    "narrowboat"
+   ],
+   "note": "canal narrowboat 15.2 m x 2.06 m; hull bottom at z=0, waterline about z=0.55"
+  },
+  {
+   "name": "rowing boat",
+   "category": "vehicles2",
+   "file": "vehicles2/rowing_boat.glb",
+   "triangles": 248,
+   "size_m": {
+    "width": 3.4,
+    "length": 3.44,
+    "height": 0.6
+   },
+   "nodes": [
+    "rowing boat"
+   ],
+   "note": "small clinker-style rowing boat with oars, 3.4 m; hull bottom at z=0"
   }
  ]
 }

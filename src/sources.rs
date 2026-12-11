@@ -223,19 +223,67 @@ impl Sources {
         Ok(image::load_from_memory(&data)?.to_rgba8())
     }
 
-    /// Elevation as the data has it.
+    /// Elevation as the data has it. A zoom 14 tile in England is put
+    /// together from its four zoom 15 children (twice the samples a side,
+    /// from 2 m LIDAR: see england.rs); everywhere else, and whenever a child
+    /// is missing, it is the tile itself.
     pub fn elev_raw(&self, id: TileId) -> Result<Arc<ElevTile>> {
         if let Some(t) = self.raw.lock().get(id) {
             return Ok(t);
         }
+        let fine = if id.z == DATA_ZOOM && crate::england::ELEV_ZOOM == DATA_ZOOM + 1 && crate::england::covers(id) { self.elev_children(id) } else { None };
+        let t = match fine {
+            Some(t) => t,
+            None => {
+                let (h, n) = self.elev_png(id)?;
+                ElevTile { h, n, pad: 0 }
+            }
+        };
+        let t = Arc::new(t);
+        self.raw.lock().put(id, t.clone());
+        Ok(t)
+    }
+
+    /// One Terrarium tile's heights in metres, row by row, and its side.
+    fn elev_png(&self, id: TileId) -> Result<(Vec<f32>, usize)> {
         let url = format!("https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{}/{}/{}.png", id.z, id.x, id.y);
         let data = self.fetch.get_cached(&format!("elev/{}/{}/{}.png", id.z, id.x, id.y), &url)?;
         let img = image::load_from_memory(&data)?.to_rgb8();
+        if img.width() != img.height() {
+            return Err(anyhow!("unexpected elevation tile size"));
+        }
         let n = img.width() as usize;
-        let h = img.pixels().map(|p| p[0] as f32 * 256.0 + p[1] as f32 + p[2] as f32 / 256.0 - 32768.0).collect();
-        let t = Arc::new(ElevTile { h, n, pad: 0 });
-        self.raw.lock().put(id, t.clone());
-        Ok(t)
+        Ok((img.pixels().map(|p| p[0] as f32 * 256.0 + p[1] as f32 + p[2] as f32 / 256.0 - 32768.0).collect(), n))
+    }
+
+    /// A tile made of its four children, or None when one is not to be had
+    /// (offline and not cached, say) or they are not all the same size.
+    fn elev_children(&self, id: TileId) -> Option<ElevTile> {
+        let mut parts = Vec::with_capacity(4);
+        for c in id.children() {
+            match self.elev_png(c) {
+                Ok(p) => parts.push(p),
+                Err(e) => {
+                    log::debug!("fine elevation {c:?}: {e}");
+                    return None;
+                }
+            }
+        }
+        let n = parts[0].1;
+        if parts.iter().any(|p| p.1 != n) {
+            return None;
+        }
+        Some(ElevTile { h: crate::england::stitch([&parts[0].0, &parts[1].0, &parts[2].0, &parts[3].0], n), n: 2 * n, pad: 0 })
+    }
+
+    /// A neighbour's raw elevation with `n` samples a side, whatever it has:
+    /// tiles on the two sides of England's outline differ by a factor of two.
+    fn elev_raw_n(&self, id: TileId, n: usize) -> Option<Arc<ElevTile>> {
+        let t = self.elev_raw(id).ok()?;
+        if t.n == n {
+            return Some(t);
+        }
+        resample(&t, n).map(Arc::new)
     }
 
     fn vec_template(&self) -> Result<String> {
@@ -543,7 +591,7 @@ impl Sources {
                     continue;
                 }
                 let nid = TileId::new(id.z, x as u32, y as u32);
-                let e = if nid == id { None } else { self.elev_raw(nid).ok() };
+                let e = if nid == id { None } else { self.elev_raw_n(nid, n) };
                 let e: &ElevTile = match &e { Some(e) if e.n == n => e, _ if nid == id => raw, _ => continue };
                 for j in 0..n {
                     h[(ty * n + j) * m + tx * n..(ty * n + j) * m + tx * n + n].copy_from_slice(&e.h[j * n..(j + 1) * n]);
@@ -707,7 +755,7 @@ impl Sources {
             if y < 0 || y >= size {
                 return None;
             }
-            self.elev_raw(TileId::new(id.z, x as u32, y as u32)).ok().filter(|t| t.n == n)
+            self.elev_raw_n(TileId::new(id.z, x as u32, y as u32), n)
         };
         let tiles: Vec<Option<Arc<ElevTile>>> = (-1..=1i64).flat_map(|dy| (-1..=1i64).map(move |dx| (dx, dy))).map(|(dx, dy)| if dx == 0 && dy == 0 { None } else { nb(dx, dy) }).collect();
         for j in 0..w {
@@ -729,6 +777,40 @@ impl Sources {
         }
         ElevTile { h: out, n, pad: 1 }
     }
+}
+
+/// An unpadded elevation tile at another power-of-two size: samples repeated
+/// to grow it, averaged to shrink it. None when the sizes are not a whole
+/// multiple of each other.
+pub fn resample(t: &ElevTile, n: usize) -> Option<ElevTile> {
+    if t.pad != 0 || n == 0 || t.n == 0 {
+        return None;
+    }
+    let mut h = vec![0f32; n * n];
+    if n >= t.n && n % t.n == 0 {
+        let k = n / t.n;
+        for j in 0..n {
+            for i in 0..n {
+                h[j * n + i] = t.h[(j / k) * t.n + i / k];
+            }
+        }
+    } else if t.n % n == 0 {
+        let k = t.n / n;
+        for j in 0..n {
+            for i in 0..n {
+                let mut sum = 0.0;
+                for dj in 0..k {
+                    for di in 0..k {
+                        sum += t.h[(j * k + dj) * t.n + i * k + di];
+                    }
+                }
+                h[j * n + i] = sum / (k * k) as f32;
+            }
+        }
+    } else {
+        return None;
+    }
+    Some(ElevTile { h, n, pad: 0 })
 }
 
 /// Visit every pixel of an n x n raster within `hw` pixels of a polyline
@@ -1492,5 +1574,69 @@ mod surface_tests {
         let src = Sources::new(Fetcher::new(std::env::temp_dir(), true), String::new());
         let id = TileId::new(DATA_ZOOM - 1, 0, 0);
         assert!(src.landcover(id).is_err());
+    }
+}
+
+#[cfg(test)]
+mod england_elev_tests {
+    use super::*;
+
+    fn flat(n: usize, f: impl Fn(usize, usize) -> f32) -> ElevTile {
+        ElevTile { h: (0..n * n).map(|k| f(k % n, k / n)).collect(), n, pad: 0 }
+    }
+
+    #[test]
+    fn resample_grows_by_repeating_and_shrinks_by_averaging() {
+        let t = flat(2, |i, j| (j * 2 + i) as f32);
+        let up = resample(&t, 4).unwrap();
+        assert_eq!(up.n, 4);
+        #[rustfmt::skip]
+        assert_eq!(up.h, vec![
+            0.0, 0.0, 1.0, 1.0,
+            0.0, 0.0, 1.0, 1.0,
+            2.0, 2.0, 3.0, 3.0,
+            2.0, 2.0, 3.0, 3.0,
+        ]);
+        let down = resample(&up, 2).unwrap();
+        assert_eq!(down.h, t.h);
+        assert_eq!(resample(&flat(4, |_, _| 8.0), 1).unwrap().h, vec![8.0]);
+        assert!(resample(&flat(3, |_, _| 0.0), 2).is_none());
+    }
+
+    #[test]
+    fn a_fine_tile_samples_like_a_coarse_one() {
+        // the same slope at both resolutions reads the same in tile units
+        let coarse = flat(4, |i, _| (i as f32 + 0.5) / 4.0 * 100.0);
+        let fine = flat(8, |i, _| (i as f32 + 0.5) / 8.0 * 100.0);
+        for u in [0.2, 0.5, 0.8] {
+            assert!((coarse.sample(u, 0.5) - fine.sample(u, 0.5)).abs() < 0.01, "u = {u}");
+        }
+    }
+
+    /// The real data: `cargo test england_fine_elevation -- --ignored --nocapture`.
+    /// A zoom 14 tile over London comes back at twice the samples a side and
+    /// agrees with the plain zoom 14 tile once averaged back down.
+    #[test]
+    #[ignore]
+    fn england_fine_elevation() {
+        let cache = std::env::temp_dir().join("gtw-england-elev-test");
+        let src = Sources::new(crate::fetch::Fetcher::new(cache, false), String::new());
+        for (name, lat, lon, inside) in [("Tower Bridge", 51.5055f64, -0.0754f64, true), ("Durham", 54.7732, -1.5763, true), ("Edinburgh", 55.9533, -3.1883, false)] {
+            let id = TileId::at(lat.to_radians(), lon.to_radians(), DATA_ZOOM);
+            let t = src.elev_raw(id).unwrap();
+            let (plain, pn) = src.elev_png(id).unwrap();
+            println!("{name}: {} samples a side ({:.2} m each), plain tile {pn}", t.n, id.width_m() / t.n as f64);
+            assert_eq!(t.n, if inside { 2 * pn } else { pn }, "{name}");
+            let back = resample(&t, pn).unwrap();
+            let (mut sum, mut worst) = (0.0f64, 0.0f32);
+            for (a, b) in back.h.iter().zip(&plain) {
+                sum += (a - b).abs() as f64;
+                worst = worst.max((a - b).abs());
+            }
+            println!("{name}: mean difference {:.3} m, worst {:.2} m", sum / plain.len() as f64, worst);
+            assert!(sum / (plain.len() as f64) < 1.0, "{name}");
+            // and the padded tile the terrain is built from keeps the size
+            assert_eq!(src.padded(id, &t).n, t.n);
+        }
     }
 }

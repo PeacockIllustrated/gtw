@@ -33,6 +33,7 @@ mod fsr4;
 mod fgmodel;
 mod fluid;
 mod dynamic;
+mod england;
 mod gputime;
 mod geo;
 mod globeclouds;
@@ -650,13 +651,14 @@ fn parse_args() -> Args {
 
 fn parse_args_from(v: &[String]) -> Result<Args, String> {
     let mut a = Args {
-        lat: 37.8085,
-        lon: -122.4650,
+        // Tower Bridge, from the west: England is the home region (england.rs)
+        lat: 51.5055,
+        lon: -0.0900,
         alt: None,
         agl: None,
         heading: 95.0,
         place: None,
-        max_zoom: 17,
+        max_zoom: 0,
         hour: 16.6,
         clouds: 0.5,
         storms: None,
@@ -2013,7 +2015,8 @@ impl Game {
         if let Some(spec) = &args.damage {
             plane.dmg.apply_spec(spec);
         }
-        let mut world = world::World::new(sources::Loader::new(src.clone(), 14), args.max_zoom);
+        let mut world = world::World::new(sources::Loader::new(src.clone(), 14), if args.max_zoom == 0 { england::default_max_zoom(lat, lon) } else { args.max_zoom });
+        world.auto_zoom = args.max_zoom == 0;
         if args.flat {
             world.flat = Some(0.0);
         }

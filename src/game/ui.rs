@@ -596,7 +596,7 @@ impl Game {
                 // cities next to the start marker give way to its label.
                 let pick_at = self.menu.pick.and_then(|(la, lo)| project(la, lo));
                 for (name, lat, lon, tier) in menu::CITIES {
-                    if *tier > 1 && alt > 7.0e6 {
+                    if (*tier > 1 && alt > 7.0e6) || (*tier > 2 && alt > 1.2e6) {
                         continue;
                     }
                     let clear = |p: &egui::Pos2| pick_at.is_none_or(|k| (*p - k).length() > 70.0) && mp_at.iter().all(|m| (m.y - p.y).abs() > 16.0 || (m.x - p.x).abs() > 90.0);

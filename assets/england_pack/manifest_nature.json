@@ -1,0 +1,1284 @@
+{
+ "units": "metres",
+ "up": "+Y",
+ "forward": "-Z (vehicle nose, sign and person face)",
+ "origin": "ground, centre",
+ "count": 85,
+ "assets": [
+  {
+   "name": "english oak a",
+   "category": "nature",
+   "file": "nature/english_oak_a.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 11.655,
+    "length": 10.985,
+    "height": 12.736
+   },
+   "nodes": [
+    "english oak a"
+   ],
+   "note": "Quercus robur, broad crown"
+  },
+  {
+   "name": "english oak b",
+   "category": "nature",
+   "file": "nature/english_oak_b.glb",
+   "triangles": 632,
+   "size_m": {
+    "width": 12.153,
+    "length": 12.243,
+    "height": 15.34
+   },
+   "nodes": [
+    "english oak b"
+   ],
+   "note": ""
+  },
+  {
+   "name": "english oak c",
+   "category": "nature",
+   "file": "nature/english_oak_c.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 9.12,
+    "length": 9.693,
+    "height": 10.233
+   },
+   "nodes": [
+    "english oak c"
+   ],
+   "note": ""
+  },
+  {
+   "name": "autumn oak",
+   "category": "nature",
+   "file": "nature/autumn_oak.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 11.655,
+    "length": 10.985,
+    "height": 12.736
+   },
+   "nodes": [
+    "autumn oak"
+   ],
+   "note": ""
+  },
+  {
+   "name": "silver birch a",
+   "category": "nature",
+   "file": "nature/silver_birch_a.glb",
+   "triangles": 488,
+   "size_m": {
+    "width": 5.302,
+    "length": 4.521,
+    "height": 11.126
+   },
+   "nodes": [
+    "silver birch a"
+   ],
+   "note": ""
+  },
+  {
+   "name": "silver birch b",
+   "category": "nature",
+   "file": "nature/silver_birch_b.glb",
+   "triangles": 416,
+   "size_m": {
+    "width": 3.766,
+    "length": 4.112,
+    "height": 8.91
+   },
+   "nodes": [
+    "silver birch b"
+   ],
+   "note": ""
+  },
+  {
+   "name": "london plane",
+   "category": "nature",
+   "file": "nature/london_plane.glb",
+   "triangles": 632,
+   "size_m": {
+    "width": 11.663,
+    "length": 12.045,
+    "height": 17.714
+   },
+   "nodes": [
+    "london plane"
+   ],
+   "note": ""
+  },
+  {
+   "name": "horse chestnut",
+   "category": "nature",
+   "file": "nature/horse_chestnut.glb",
+   "triangles": 728,
+   "size_m": {
+    "width": 10.869,
+    "length": 10.461,
+    "height": 14.398
+   },
+   "nodes": [
+    "horse chestnut"
+   ],
+   "note": "with spring candles"
+  },
+  {
+   "name": "beech",
+   "category": "nature",
+   "file": "nature/beech.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 10.721,
+    "length": 11.845,
+    "height": 16.227
+   },
+   "nodes": [
+    "beech"
+   ],
+   "note": ""
+  },
+  {
+   "name": "autumn beech",
+   "category": "nature",
+   "file": "nature/autumn_beech.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 10.721,
+    "length": 11.845,
+    "height": 16.227
+   },
+   "nodes": [
+    "autumn beech"
+   ],
+   "note": ""
+  },
+  {
+   "name": "ash",
+   "category": "nature",
+   "file": "nature/ash.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 8.61,
+    "length": 8.366,
+    "height": 14.987
+   },
+   "nodes": [
+    "ash"
+   ],
+   "note": ""
+  },
+  {
+   "name": "weeping willow",
+   "category": "nature",
+   "file": "nature/weeping_willow.glb",
+   "triangles": 372,
+   "size_m": {
+    "width": 8.312,
+    "length": 8.074,
+    "height": 8.749
+   },
+   "nodes": [
+    "weeping willow"
+   ],
+   "note": ""
+  },
+  {
+   "name": "scots pine",
+   "category": "nature",
+   "file": "nature/scots_pine.glb",
+   "triangles": 324,
+   "size_m": {
+    "width": 7.231,
+    "length": 5.455,
+    "height": 12.682
+   },
+   "nodes": [
+    "scots pine"
+   ],
+   "note": ""
+  },
+  {
+   "name": "yew",
+   "category": "nature",
+   "file": "nature/yew.glb",
+   "triangles": 308,
+   "size_m": {
+    "width": 8.172,
+    "length": 6.557,
+    "height": 7.7
+   },
+   "nodes": [
+    "yew"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lombardy poplar",
+   "category": "nature",
+   "file": "nature/lombardy_poplar.glb",
+   "triangles": 104,
+   "size_m": {
+    "width": 3.2,
+    "length": 3.2,
+    "height": 20.0
+   },
+   "nodes": [
+    "lombardy poplar"
+   ],
+   "note": ""
+  },
+  {
+   "name": "leyland cypress",
+   "category": "nature",
+   "file": "nature/leyland_cypress.glb",
+   "triangles": 104,
+   "size_m": {
+    "width": 3.4,
+    "length": 3.4,
+    "height": 9.0
+   },
+   "nodes": [
+    "leyland cypress"
+   ],
+   "note": ""
+  },
+  {
+   "name": "norway spruce",
+   "category": "nature",
+   "file": "nature/norway_spruce.glb",
+   "triangles": 132,
+   "size_m": {
+    "width": 5.6,
+    "length": 5.6,
+    "height": 12.0
+   },
+   "nodes": [
+    "norway spruce"
+   ],
+   "note": ""
+  },
+  {
+   "name": "apple tree",
+   "category": "nature",
+   "file": "nature/apple_tree.glb",
+   "triangles": 632,
+   "size_m": {
+    "width": 4.61,
+    "length": 4.096,
+    "height": 4.801
+   },
+   "nodes": [
+    "apple tree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cherry blossom",
+   "category": "nature",
+   "file": "nature/cherry_blossom.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 5.453,
+    "length": 5.471,
+    "height": 6.688
+   },
+   "nodes": [
+    "cherry blossom"
+   ],
+   "note": ""
+  },
+  {
+   "name": "winter tree",
+   "category": "nature",
+   "file": "nature/winter_tree.glb",
+   "triangles": 472,
+   "size_m": {
+    "width": 8.557,
+    "length": 7.177,
+    "height": 12.023
+   },
+   "nodes": [
+    "winter tree"
+   ],
+   "note": "bare branches"
+  },
+  {
+   "name": "street tree staked",
+   "category": "nature",
+   "file": "nature/street_tree_staked.glb",
+   "triangles": 340,
+   "size_m": {
+    "width": 1.691,
+    "length": 1.627,
+    "height": 4.38
+   },
+   "nodes": [
+    "street tree staked"
+   ],
+   "note": "young tree with stakes, guard and grille"
+  },
+  {
+   "name": "dead tree",
+   "category": "nature",
+   "file": "nature/dead_tree.glb",
+   "triangles": 100,
+   "size_m": {
+    "width": 3.928,
+    "length": 1.947,
+    "height": 7.038
+   },
+   "nodes": [
+    "dead tree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "tree stump",
+   "category": "nature",
+   "file": "nature/tree_stump.glb",
+   "triangles": 112,
+   "size_m": {
+    "width": 1.294,
+    "length": 1.433,
+    "height": 0.509
+   },
+   "nodes": [
+    "tree stump"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fallen log",
+   "category": "nature",
+   "file": "nature/fallen_log.glb",
+   "triangles": 128,
+   "size_m": {
+    "width": 3.21,
+    "length": 0.818,
+    "height": 0.946
+   },
+   "nodes": [
+    "fallen log"
+   ],
+   "note": ""
+  },
+  {
+   "name": "privet hedge",
+   "category": "nature",
+   "file": "nature/privet_hedge.glb",
+   "triangles": 24,
+   "size_m": {
+    "width": 2.0,
+    "length": 0.7,
+    "height": 1.5
+   },
+   "nodes": [
+    "privet hedge"
+   ],
+   "note": "2 m clipped section"
+  },
+  {
+   "name": "hawthorn hedge",
+   "category": "nature",
+   "file": "nature/hawthorn_hedge.glb",
+   "triangles": 680,
+   "size_m": {
+    "width": 2.479,
+    "length": 0.994,
+    "height": 1.973
+   },
+   "nodes": [
+    "hawthorn hedge"
+   ],
+   "note": "2 m section, tileable along x"
+  },
+  {
+   "name": "box topiary ball",
+   "category": "nature",
+   "file": "nature/box_topiary_ball.glb",
+   "triangles": 124,
+   "size_m": {
+    "width": 0.8,
+    "length": 0.8,
+    "height": 1.25
+   },
+   "nodes": [
+    "box topiary ball"
+   ],
+   "note": ""
+  },
+  {
+   "name": "box topiary cone",
+   "category": "nature",
+   "file": "nature/box_topiary_cone.glb",
+   "triangles": 56,
+   "size_m": {
+    "width": 0.7,
+    "length": 0.7,
+    "height": 1.6
+   },
+   "nodes": [
+    "box topiary cone"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rhododendron",
+   "category": "nature",
+   "file": "nature/rhododendron.glb",
+   "triangles": 780,
+   "size_m": {
+    "width": 3.472,
+    "length": 3.196,
+    "height": 1.864
+   },
+   "nodes": [
+    "rhododendron"
+   ],
+   "note": ""
+  },
+  {
+   "name": "gorse",
+   "category": "nature",
+   "file": "nature/gorse.glb",
+   "triangles": 624,
+   "size_m": {
+    "width": 2.302,
+    "length": 2.271,
+    "height": 1.194
+   },
+   "nodes": [
+    "gorse"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bramble",
+   "category": "nature",
+   "file": "nature/bramble.glb",
+   "triangles": 780,
+   "size_m": {
+    "width": 2.584,
+    "length": 2.484,
+    "height": 0.884
+   },
+   "nodes": [
+    "bramble"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rose bush",
+   "category": "nature",
+   "file": "nature/rose_bush.glb",
+   "triangles": 468,
+   "size_m": {
+    "width": 1.352,
+    "length": 1.325,
+    "height": 1.063
+   },
+   "nodes": [
+    "rose bush"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lavender",
+   "category": "nature",
+   "file": "nature/lavender.glb",
+   "triangles": 280,
+   "size_m": {
+    "width": 0.552,
+    "length": 0.572,
+    "height": 0.554
+   },
+   "nodes": [
+    "lavender"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fern clump",
+   "category": "nature",
+   "file": "nature/fern_clump.glb",
+   "triangles": 160,
+   "size_m": {
+    "width": 1.495,
+    "length": 1.495,
+    "height": 0.604
+   },
+   "nodes": [
+    "fern clump"
+   ],
+   "note": ""
+  },
+  {
+   "name": "long grass tuft",
+   "category": "nature",
+   "file": "nature/long_grass_tuft.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 0.622,
+    "length": 0.453,
+    "height": 0.636
+   },
+   "nodes": [
+    "long grass tuft"
+   ],
+   "note": ""
+  },
+  {
+   "name": "reeds",
+   "category": "nature",
+   "file": "nature/reeds.glb",
+   "triangles": 180,
+   "size_m": {
+    "width": 1.299,
+    "length": 1.094,
+    "height": 1.849
+   },
+   "nodes": [
+    "reeds"
+   ],
+   "note": ""
+  },
+  {
+   "name": "daffodil patch",
+   "category": "nature",
+   "file": "nature/daffodil_patch.glb",
+   "triangles": 432,
+   "size_m": {
+    "width": 0.999,
+    "length": 0.893,
+    "height": 0.417
+   },
+   "nodes": [
+    "daffodil patch"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bluebell patch",
+   "category": "nature",
+   "file": "nature/bluebell_patch.glb",
+   "triangles": 576,
+   "size_m": {
+    "width": 1.224,
+    "length": 1.27,
+    "height": 0.304
+   },
+   "nodes": [
+    "bluebell patch"
+   ],
+   "note": ""
+  },
+  {
+   "name": "flower bed",
+   "category": "nature",
+   "file": "nature/flower_bed.glb",
+   "triangles": 844,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 0.409
+   },
+   "nodes": [
+    "flower bed"
+   ],
+   "note": ""
+  },
+  {
+   "name": "hanging basket",
+   "category": "nature",
+   "file": "nature/hanging_basket.glb",
+   "triangles": 312,
+   "size_m": {
+    "width": 0.565,
+    "length": 0.778,
+    "height": 0.65
+   },
+   "nodes": [
+    "hanging basket"
+   ],
+   "note": "wall bracket at y=0, basket hangs towards -y"
+  },
+  {
+   "name": "dry stone wall",
+   "category": "nature",
+   "file": "nature/dry_stone_wall.glb",
+   "triangles": 456,
+   "size_m": {
+    "width": 2.0,
+    "length": 0.628,
+    "height": 1.348
+   },
+   "nodes": [
+    "dry stone wall"
+   ],
+   "note": "2 m section"
+  },
+  {
+   "name": "five bar gate",
+   "category": "nature",
+   "file": "nature/five_bar_gate.glb",
+   "triangles": 144,
+   "size_m": {
+    "width": 3.98,
+    "length": 0.18,
+    "height": 1.45
+   },
+   "nodes": [
+    "five bar gate"
+   ],
+   "note": ""
+  },
+  {
+   "name": "post and rail fence",
+   "category": "nature",
+   "file": "nature/post_and_rail_fence.glb",
+   "triangles": 72,
+   "size_m": {
+    "width": 2.6,
+    "length": 0.15,
+    "height": 1.2
+   },
+   "nodes": [
+    "post and rail fence"
+   ],
+   "note": "2.4 m section"
+  },
+  {
+   "name": "stile",
+   "category": "nature",
+   "file": "nature/stile.glb",
+   "triangles": 156,
+   "size_m": {
+    "width": 2.6,
+    "length": 1.2,
+    "height": 1.7
+   },
+   "nodes": [
+    "stile"
+   ],
+   "note": ""
+  },
+  {
+   "name": "round hay bale",
+   "category": "nature",
+   "file": "nature/round_hay_bale.glb",
+   "triangles": 116,
+   "size_m": {
+    "width": 1.23,
+    "length": 1.3,
+    "height": 1.3
+   },
+   "nodes": [
+    "round hay bale"
+   ],
+   "note": ""
+  },
+  {
+   "name": "square bale stack",
+   "category": "nature",
+   "file": "nature/square_bale_stack.glb",
+   "triangles": 360,
+   "size_m": {
+    "width": 1.826,
+    "length": 1.396,
+    "height": 1.47
+   },
+   "nodes": [
+    "square bale stack"
+   ],
+   "note": ""
+  },
+  {
+   "name": "water trough",
+   "category": "nature",
+   "file": "nature/water_trough.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 2.0,
+    "length": 0.6,
+    "height": 0.6
+   },
+   "nodes": [
+    "water trough"
+   ],
+   "note": ""
+  },
+  {
+   "name": "scarecrow",
+   "category": "nature",
+   "file": "nature/scarecrow.glb",
+   "triangles": 248,
+   "size_m": {
+    "width": 1.66,
+    "length": 0.582,
+    "height": 1.92
+   },
+   "nodes": [
+    "scarecrow"
+   ],
+   "note": ""
+  },
+  {
+   "name": "footpath fingerpost",
+   "category": "nature",
+   "file": "nature/footpath_fingerpost.glb",
+   "triangles": 948,
+   "size_m": {
+    "width": 1.74,
+    "length": 0.1,
+    "height": 2.38
+   },
+   "nodes": [
+    "footpath fingerpost"
+   ],
+   "note": ""
+  },
+  {
+   "name": "trig point",
+   "category": "nature",
+   "file": "nature/trig_point.glb",
+   "triangles": 44,
+   "size_m": {
+    "width": 0.7,
+    "length": 0.7,
+    "height": 1.215
+   },
+   "nodes": [
+    "trig point"
+   ],
+   "note": ""
+  },
+  {
+   "name": "boulder small",
+   "category": "nature",
+   "file": "nature/boulder_small.glb",
+   "triangles": 66,
+   "size_m": {
+    "width": 0.884,
+    "length": 0.72,
+    "height": 0.56
+   },
+   "nodes": [
+    "boulder small"
+   ],
+   "note": ""
+  },
+  {
+   "name": "boulder medium",
+   "category": "nature",
+   "file": "nature/boulder_medium.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 1.768,
+    "length": 1.52,
+    "height": 1.12
+   },
+   "nodes": [
+    "boulder medium"
+   ],
+   "note": ""
+  },
+  {
+   "name": "boulder large",
+   "category": "nature",
+   "file": "nature/boulder_large.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 3.094,
+    "length": 2.66,
+    "height": 1.96
+   },
+   "nodes": [
+    "boulder large"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rock outcrop",
+   "category": "nature",
+   "file": "nature/rock_outcrop.glb",
+   "triangles": 148,
+   "size_m": {
+    "width": 5.173,
+    "length": 5.686,
+    "height": 3.152
+   },
+   "nodes": [
+    "rock outcrop"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pond",
+   "category": "nature",
+   "file": "nature/pond.glb",
+   "triangles": 512,
+   "size_m": {
+    "width": 6.319,
+    "length": 6.416,
+    "height": 1.39
+   },
+   "nodes": [
+    "pond"
+   ],
+   "note": "with lily pads and reeds"
+  },
+  {
+   "name": "stone bridge",
+   "category": "nature",
+   "file": "nature/stone_bridge.glb",
+   "triangles": 172,
+   "size_m": {
+    "width": 7.4,
+    "length": 4.4,
+    "height": 2.35
+   },
+   "nodes": [
+    "stone bridge"
+   ],
+   "note": "single-arch packhorse bridge, deck along x"
+  },
+  {
+   "name": "swing set",
+   "category": "nature",
+   "file": "nature/swing_set.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 3.3,
+    "length": 1.859,
+    "height": 2.347
+   },
+   "nodes": [
+    "swing set"
+   ],
+   "note": ""
+  },
+  {
+   "name": "playground slide",
+   "category": "nature",
+   "file": "nature/playground_slide.glb",
+   "triangles": 200,
+   "size_m": {
+    "width": 0.59,
+    "length": 4.628,
+    "height": 2.511
+   },
+   "nodes": [
+    "playground slide"
+   ],
+   "note": ""
+  },
+  {
+   "name": "playground roundabout",
+   "category": "nature",
+   "file": "nature/playground_roundabout.glb",
+   "triangles": 188,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 1.0
+   },
+   "nodes": [
+    "playground roundabout"
+   ],
+   "note": ""
+  },
+  {
+   "name": "see saw",
+   "category": "nature",
+   "file": "nature/see_saw.glb",
+   "triangles": 44,
+   "size_m": {
+    "width": 3.159,
+    "length": 0.3,
+    "height": 0.975
+   },
+   "nodes": [
+    "see saw"
+   ],
+   "note": ""
+  },
+  {
+   "name": "picnic table",
+   "category": "nature",
+   "file": "nature/picnic_table.glb",
+   "triangles": 144,
+   "size_m": {
+    "width": 1.8,
+    "length": 1.76,
+    "height": 0.777
+   },
+   "nodes": [
+    "picnic table"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bandstand",
+   "category": "nature",
+   "file": "nature/bandstand.glb",
+   "triangles": 676,
+   "size_m": {
+    "width": 7.8,
+    "length": 8.15,
+    "height": 6.0
+   },
+   "nodes": [
+    "bandstand"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bird table",
+   "category": "nature",
+   "file": "nature/bird_table.glb",
+   "triangles": 108,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.5,
+    "height": 1.85
+   },
+   "nodes": [
+    "bird table"
+   ],
+   "note": ""
+  },
+  {
+   "name": "garden gnome",
+   "category": "nature",
+   "file": "nature/garden_gnome.glb",
+   "triangles": 172,
+   "size_m": {
+    "width": 0.278,
+    "length": 0.205,
+    "height": 0.62
+   },
+   "nodes": [
+    "garden gnome"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rotary washing line",
+   "category": "nature",
+   "file": "nature/rotary_washing_line.glb",
+   "triangles": 144,
+   "size_m": {
+    "width": 1.722,
+    "length": 1.722,
+    "height": 2.0
+   },
+   "nodes": [
+    "rotary washing line"
+   ],
+   "note": ""
+  },
+  {
+   "name": "allotment shed",
+   "category": "nature",
+   "file": "nature/allotment_shed.glb",
+   "triangles": 844,
+   "size_m": {
+    "width": 5.0,
+    "length": 2.4,
+    "height": 2.5
+   },
+   "nodes": [
+    "allotment shed"
+   ],
+   "note": "shed with two raised beds"
+  },
+  {
+   "name": "compost bin",
+   "category": "nature",
+   "file": "nature/compost_bin.glb",
+   "triangles": 324,
+   "size_m": {
+    "width": 1.0,
+    "length": 1.0,
+    "height": 0.95
+   },
+   "nodes": [
+    "compost bin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "football goal",
+   "category": "nature",
+   "file": "nature/football_goal.glb",
+   "triangles": 192,
+   "size_m": {
+    "width": 7.44,
+    "length": 1.88,
+    "height": 2.504
+   },
+   "nodes": [
+    "football goal"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cricket stumps",
+   "category": "nature",
+   "file": "nature/cricket_stumps.glb",
+   "triangles": 92,
+   "size_m": {
+    "width": 0.213,
+    "length": 0.038,
+    "height": 0.733
+   },
+   "nodes": [
+    "cricket stumps"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sheep",
+   "category": "nature",
+   "file": "nature/sheep.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.571,
+    "length": 1.379,
+    "height": 0.815
+   },
+   "nodes": [
+    "sheep"
+   ],
+   "note": ""
+  },
+  {
+   "name": "black faced sheep",
+   "category": "nature",
+   "file": "nature/black_faced_sheep.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.571,
+    "length": 1.379,
+    "height": 0.815
+   },
+   "nodes": [
+    "black faced sheep"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lamb",
+   "category": "nature",
+   "file": "nature/lamb.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.285,
+    "length": 0.773,
+    "height": 0.474
+   },
+   "nodes": [
+    "lamb"
+   ],
+   "note": ""
+  },
+  {
+   "name": "friesian cow",
+   "category": "nature",
+   "file": "nature/friesian_cow.glb",
+   "triangles": 456,
+   "size_m": {
+    "width": 0.768,
+    "length": 2.865,
+    "height": 1.471
+   },
+   "nodes": [
+    "friesian cow"
+   ],
+   "note": ""
+  },
+  {
+   "name": "brown cow",
+   "category": "nature",
+   "file": "nature/brown_cow.glb",
+   "triangles": 276,
+   "size_m": {
+    "width": 0.761,
+    "length": 2.865,
+    "height": 1.42
+   },
+   "nodes": [
+    "brown cow"
+   ],
+   "note": ""
+  },
+  {
+   "name": "horse",
+   "category": "nature",
+   "file": "nature/horse.glb",
+   "triangles": 256,
+   "size_m": {
+    "width": 0.59,
+    "length": 2.962,
+    "height": 2.228
+   },
+   "nodes": [
+    "horse"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pig",
+   "category": "nature",
+   "file": "nature/pig.glb",
+   "triangles": 276,
+   "size_m": {
+    "width": 0.523,
+    "length": 1.756,
+    "height": 0.756
+   },
+   "nodes": [
+    "pig"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fox",
+   "category": "nature",
+   "file": "nature/fox.glb",
+   "triangles": 276,
+   "size_m": {
+    "width": 0.228,
+    "length": 1.384,
+    "height": 0.514
+   },
+   "nodes": [
+    "fox"
+   ],
+   "note": ""
+  },
+  {
+   "name": "chicken",
+   "category": "nature",
+   "file": "nature/chicken.glb",
+   "triangles": 224,
+   "size_m": {
+    "width": 0.184,
+    "length": 0.554,
+    "height": 0.421
+   },
+   "nodes": [
+    "chicken"
+   ],
+   "note": ""
+  },
+  {
+   "name": "mallard duck",
+   "category": "nature",
+   "file": "nature/mallard_duck.glb",
+   "triangles": 284,
+   "size_m": {
+    "width": 0.245,
+    "length": 0.633,
+    "height": 0.356
+   },
+   "nodes": [
+    "mallard duck"
+   ],
+   "note": ""
+  },
+  {
+   "name": "swan",
+   "category": "nature",
+   "file": "nature/swan.glb",
+   "triangles": 236,
+   "size_m": {
+    "width": 0.642,
+    "length": 1.745,
+    "height": 1.21
+   },
+   "nodes": [
+    "swan"
+   ],
+   "note": "swimming pose"
+  },
+  {
+   "name": "pigeon",
+   "category": "nature",
+   "file": "nature/pigeon.glb",
+   "triangles": 284,
+   "size_m": {
+    "width": 0.175,
+    "length": 0.447,
+    "height": 0.227
+   },
+   "nodes": [
+    "pigeon"
+   ],
+   "note": ""
+  },
+  {
+   "name": "seagull",
+   "category": "nature",
+   "file": "nature/seagull.glb",
+   "triangles": 284,
+   "size_m": {
+    "width": 0.292,
+    "length": 0.743,
+    "height": 0.385
+   },
+   "nodes": [
+    "seagull"
+   ],
+   "note": ""
+  },
+  {
+   "name": "hedgehog",
+   "category": "nature",
+   "file": "nature/hedgehog.glb",
+   "triangles": 200,
+   "size_m": {
+    "width": 0.184,
+    "length": 0.296,
+    "height": 0.17
+   },
+   "nodes": [
+    "hedgehog"
+   ],
+   "note": ""
+  },
+  {
+   "name": "rabbit",
+   "category": "nature",
+   "file": "nature/rabbit.glb",
+   "triangles": 168,
+   "size_m": {
+    "width": 0.158,
+    "length": 0.405,
+    "height": 0.372
+   },
+   "nodes": [
+    "rabbit"
+   ],
+   "note": ""
+  },
+  {
+   "name": "red squirrel",
+   "category": "nature",
+   "file": "nature/red_squirrel.glb",
+   "triangles": 188,
+   "size_m": {
+    "width": 0.096,
+    "length": 0.283,
+    "height": 0.303
+   },
+   "nodes": [
+    "red squirrel"
+   ],
+   "note": ""
+  }
+ ]
+}

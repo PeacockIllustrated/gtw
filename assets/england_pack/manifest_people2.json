@@ -1,0 +1,1468 @@
+{
+ "units": "metres",
+ "up": "+Y",
+ "forward": "-Z (vehicle nose, sign and person face)",
+ "origin": "ground, centre",
+ "count": 61,
+ "assets": [
+  {
+   "name": "paramedic",
+   "category": "people2",
+   "file": "people2/paramedic.glb",
+   "triangles": 432,
+   "size_m": {
+    "width": 0.568,
+    "length": 0.33,
+    "height": 1.731
+   },
+   "nodes": [
+    "paramedic",
+    "paramedic torso",
+    "paramedic head",
+    "paramedic upper arm l",
+    "paramedic lower arm l",
+    "paramedic upper leg l",
+    "paramedic lower leg l",
+    "paramedic upper arm r",
+    "paramedic lower arm r",
+    "paramedic upper leg r",
+    "paramedic lower leg r"
+   ],
+   "note": "green uniform, kit bag"
+  },
+  {
+   "name": "firefighter",
+   "category": "people2",
+   "file": "people2/firefighter.glb",
+   "triangles": 520,
+   "size_m": {
+    "width": 0.652,
+    "length": 0.402,
+    "height": 1.916
+   },
+   "nodes": [
+    "firefighter",
+    "firefighter torso",
+    "firefighter head",
+    "firefighter upper arm l",
+    "firefighter lower arm l",
+    "firefighter upper leg l",
+    "firefighter lower leg l",
+    "firefighter upper arm r",
+    "firefighter lower arm r",
+    "firefighter upper leg r",
+    "firefighter lower leg r"
+   ],
+   "note": "tan fire kit, yellow helmet"
+  },
+  {
+   "name": "postal worker",
+   "category": "people2",
+   "file": "people2/postal_worker.glb",
+   "triangles": 312,
+   "size_m": {
+    "width": 0.59,
+    "length": 0.31,
+    "height": 1.785
+   },
+   "nodes": [
+    "postal worker",
+    "postal worker torso",
+    "postal worker head",
+    "postal worker upper arm l",
+    "postal worker lower arm l",
+    "postal worker upper leg l",
+    "postal worker lower leg l",
+    "postal worker upper arm r",
+    "postal worker lower arm r",
+    "postal worker upper leg r",
+    "postal worker lower leg r"
+   ],
+   "note": "red polo, shorts, red delivery bag"
+  },
+  {
+   "name": "nurse",
+   "category": "people2",
+   "file": "people2/nurse.glb",
+   "triangles": 392,
+   "size_m": {
+    "width": 0.551,
+    "length": 0.275,
+    "height": 1.795
+   },
+   "nodes": [
+    "nurse",
+    "nurse torso",
+    "nurse head",
+    "nurse upper arm l",
+    "nurse lower arm l",
+    "nurse upper leg l",
+    "nurse lower leg l",
+    "nurse upper arm r",
+    "nurse lower arm r",
+    "nurse upper leg r",
+    "nurse lower leg r"
+   ],
+   "note": "blue tunic"
+  },
+  {
+   "name": "doctor",
+   "category": "people2",
+   "file": "people2/doctor.glb",
+   "triangles": 540,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.322,
+    "height": 1.872
+   },
+   "nodes": [
+    "doctor",
+    "doctor torso",
+    "doctor head",
+    "doctor upper arm l",
+    "doctor lower arm l",
+    "doctor upper leg l",
+    "doctor lower leg l",
+    "doctor upper arm r",
+    "doctor lower arm r",
+    "doctor upper leg r",
+    "doctor lower leg r"
+   ],
+   "note": "white coat, stethoscope, turban"
+  },
+  {
+   "name": "chef",
+   "category": "people2",
+   "file": "people2/chef.glb",
+   "triangles": 468,
+   "size_m": {
+    "width": 0.684,
+    "length": 0.333,
+    "height": 2.008
+   },
+   "nodes": [
+    "chef",
+    "chef torso",
+    "chef head",
+    "chef upper arm l",
+    "chef lower arm l",
+    "chef upper leg l",
+    "chef lower leg l",
+    "chef upper arm r",
+    "chef lower arm r",
+    "chef upper leg r",
+    "chef lower leg r"
+   ],
+   "note": "chef whites and hat"
+  },
+  {
+   "name": "waiter",
+   "category": "people2",
+   "file": "people2/waiter.glb",
+   "triangles": 396,
+   "size_m": {
+    "width": 0.574,
+    "length": 0.282,
+    "height": 1.767
+   },
+   "nodes": [
+    "waiter",
+    "waiter torso",
+    "waiter head",
+    "waiter upper arm l",
+    "waiter lower arm l",
+    "waiter upper leg l",
+    "waiter lower leg l",
+    "waiter upper arm r",
+    "waiter lower arm r",
+    "waiter upper leg r",
+    "waiter lower leg r"
+   ],
+   "note": "white shirt, black apron, carries a pint"
+  },
+  {
+   "name": "bus driver",
+   "category": "people2",
+   "file": "people2/bus_driver.glb",
+   "triangles": 324,
+   "size_m": {
+    "width": 0.667,
+    "length": 0.334,
+    "height": 1.785
+   },
+   "nodes": [
+    "bus driver",
+    "bus driver torso",
+    "bus driver head",
+    "bus driver upper arm l",
+    "bus driver lower arm l",
+    "bus driver upper leg l",
+    "bus driver lower leg l",
+    "bus driver upper arm r",
+    "bus driver lower arm r",
+    "bus driver upper leg r",
+    "bus driver lower leg r"
+   ],
+   "note": "blue shirt, navy waistcoat"
+  },
+  {
+   "name": "taxi driver",
+   "category": "people2",
+   "file": "people2/taxi_driver.glb",
+   "triangles": 348,
+   "size_m": {
+    "width": 0.638,
+    "length": 0.308,
+    "height": 1.8
+   },
+   "nodes": [
+    "taxi driver",
+    "taxi driver torso",
+    "taxi driver head",
+    "taxi driver upper arm l",
+    "taxi driver lower arm l",
+    "taxi driver upper leg l",
+    "taxi driver lower leg l",
+    "taxi driver upper arm r",
+    "taxi driver lower arm r",
+    "taxi driver upper leg r",
+    "taxi driver lower leg r"
+   ],
+   "note": "cabbie in a short jacket"
+  },
+  {
+   "name": "traffic warden",
+   "category": "people2",
+   "file": "people2/traffic_warden.glb",
+   "triangles": 552,
+   "size_m": {
+    "width": 0.557,
+    "length": 0.307,
+    "height": 1.757
+   },
+   "nodes": [
+    "traffic warden",
+    "traffic warden torso",
+    "traffic warden head",
+    "traffic warden upper arm l",
+    "traffic warden lower arm l",
+    "traffic warden upper leg l",
+    "traffic warden lower leg l",
+    "traffic warden upper arm r",
+    "traffic warden lower arm r",
+    "traffic warden upper leg r",
+    "traffic warden lower leg r"
+   ],
+   "note": "civil enforcement officer with ticket pad"
+  },
+  {
+   "name": "lollipop patrol",
+   "category": "people2",
+   "file": "people2/lollipop_patrol.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 0.758,
+    "length": 0.304,
+    "height": 2.318
+   },
+   "nodes": [
+    "lollipop patrol",
+    "lollipop patrol torso",
+    "lollipop patrol head",
+    "lollipop patrol upper arm l",
+    "lollipop patrol lower arm l",
+    "lollipop patrol upper leg l",
+    "lollipop patrol lower leg l",
+    "lollipop patrol upper arm r",
+    "lollipop patrol lower arm r",
+    "lollipop patrol upper leg r",
+    "lollipop patrol lower leg r"
+   ],
+   "note": "school crossing patrol with STOP sign"
+  },
+  {
+   "name": "police officer cap",
+   "category": "people2",
+   "file": "people2/police_officer_cap.glb",
+   "triangles": 516,
+   "size_m": {
+    "width": 0.597,
+    "length": 0.33,
+    "height": 1.885
+   },
+   "nodes": [
+    "police officer cap",
+    "police officer cap torso",
+    "police officer cap head",
+    "police officer cap upper arm l",
+    "police officer cap lower arm l",
+    "police officer cap upper leg l",
+    "police officer cap lower leg l",
+    "police officer cap upper arm r",
+    "police officer cap lower arm r",
+    "police officer cap upper leg r",
+    "police officer cap lower leg r"
+   ],
+   "note": "flat cap, stab vest"
+  },
+  {
+   "name": "pcso",
+   "category": "people2",
+   "file": "people2/pcso.glb",
+   "triangles": 528,
+   "size_m": {
+    "width": 0.563,
+    "length": 0.344,
+    "height": 1.775
+   },
+   "nodes": [
+    "pcso",
+    "pcso torso",
+    "pcso head",
+    "pcso upper arm l",
+    "pcso lower arm l",
+    "pcso upper leg l",
+    "pcso lower leg l",
+    "pcso upper arm r",
+    "pcso lower arm r",
+    "pcso upper leg r",
+    "pcso lower leg r"
+   ],
+   "note": "community support officer, blue band on hi-vis"
+  },
+  {
+   "name": "royal guard",
+   "category": "people2",
+   "file": "people2/royal_guard.glb",
+   "triangles": 560,
+   "size_m": {
+    "width": 0.609,
+    "length": 0.325,
+    "height": 2.199
+   },
+   "nodes": [
+    "royal guard",
+    "royal guard torso",
+    "royal guard head",
+    "royal guard upper arm l",
+    "royal guard lower arm l",
+    "royal guard upper leg l",
+    "royal guard lower leg l",
+    "royal guard upper arm r",
+    "royal guard lower arm r",
+    "royal guard upper leg r",
+    "royal guard lower leg r"
+   ],
+   "note": "red tunic, bearskin"
+  },
+  {
+   "name": "city gent",
+   "category": "people2",
+   "file": "people2/city_gent.glb",
+   "triangles": 576,
+   "size_m": {
+    "width": 0.583,
+    "length": 0.4,
+    "height": 1.881
+   },
+   "nodes": [
+    "city gent",
+    "city gent torso",
+    "city gent head",
+    "city gent upper arm l",
+    "city gent lower arm l",
+    "city gent upper leg l",
+    "city gent lower leg l",
+    "city gent upper arm r",
+    "city gent lower arm r",
+    "city gent upper leg r",
+    "city gent lower leg r"
+   ],
+   "note": "bowler hat, umbrella, pinstripe suit"
+  },
+  {
+   "name": "businesswoman",
+   "category": "people2",
+   "file": "people2/businesswoman.glb",
+   "triangles": 444,
+   "size_m": {
+    "width": 0.56,
+    "length": 0.419,
+    "height": 1.83
+   },
+   "nodes": [
+    "businesswoman",
+    "businesswoman torso",
+    "businesswoman head",
+    "businesswoman upper arm l",
+    "businesswoman lower arm l",
+    "businesswoman upper leg l",
+    "businesswoman lower leg l",
+    "businesswoman upper arm r",
+    "businesswoman lower arm r",
+    "businesswoman upper leg r",
+    "businesswoman lower leg r"
+   ],
+   "note": "navy skirt suit, briefcase"
+  },
+  {
+   "name": "barrister",
+   "category": "people2",
+   "file": "people2/barrister.glb",
+   "triangles": 528,
+   "size_m": {
+    "width": 0.583,
+    "length": 0.4,
+    "height": 1.785
+   },
+   "nodes": [
+    "barrister",
+    "barrister torso",
+    "barrister head",
+    "barrister upper arm l",
+    "barrister lower arm l",
+    "barrister upper leg l",
+    "barrister lower leg l",
+    "barrister upper arm r",
+    "barrister lower arm r",
+    "barrister upper leg r",
+    "barrister lower leg r"
+   ],
+   "note": "wig, gown and bands"
+  },
+  {
+   "name": "vicar",
+   "category": "people2",
+   "file": "people2/vicar.glb",
+   "triangles": 336,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.285,
+    "height": 1.785
+   },
+   "nodes": [
+    "vicar",
+    "vicar torso",
+    "vicar head",
+    "vicar upper arm l",
+    "vicar lower arm l",
+    "vicar upper leg l",
+    "vicar lower leg l",
+    "vicar upper arm r",
+    "vicar lower arm r",
+    "vicar upper leg r",
+    "vicar lower leg r"
+   ],
+   "note": "clerical collar"
+  },
+  {
+   "name": "woman hijab shopper",
+   "category": "people2",
+   "file": "people2/woman_hijab_shopper.glb",
+   "triangles": 420,
+   "size_m": {
+    "width": 0.545,
+    "length": 0.291,
+    "height": 1.692
+   },
+   "nodes": [
+    "woman hijab shopper",
+    "woman hijab shopper torso",
+    "woman hijab shopper head",
+    "woman hijab shopper upper arm l",
+    "woman hijab shopper lower arm l",
+    "woman hijab shopper upper leg l",
+    "woman hijab shopper lower leg l",
+    "woman hijab shopper upper arm r",
+    "woman hijab shopper lower arm r",
+    "woman hijab shopper upper leg r",
+    "woman hijab shopper lower leg r"
+   ],
+   "note": "shopping bags"
+  },
+  {
+   "name": "shopper dad",
+   "category": "people2",
+   "file": "people2/shopper_dad.glb",
+   "triangles": 348,
+   "size_m": {
+    "width": 0.609,
+    "length": 0.318,
+    "height": 1.785
+   },
+   "nodes": [
+    "shopper dad",
+    "shopper dad torso",
+    "shopper dad head",
+    "shopper dad upper arm l",
+    "shopper dad lower arm l",
+    "shopper dad upper leg l",
+    "shopper dad lower leg l",
+    "shopper dad upper arm r",
+    "shopper dad lower arm r",
+    "shopper dad upper leg r",
+    "shopper dad lower leg r"
+   ],
+   "note": "jumper and jeans, bag and phone"
+  },
+  {
+   "name": "tourist sun hat",
+   "category": "people2",
+   "file": "people2/tourist_sun_hat.glb",
+   "triangles": 588,
+   "size_m": {
+    "width": 0.551,
+    "length": 0.423,
+    "height": 1.757
+   },
+   "nodes": [
+    "tourist sun hat",
+    "tourist sun hat torso",
+    "tourist sun hat head",
+    "tourist sun hat upper arm l",
+    "tourist sun hat lower arm l",
+    "tourist sun hat upper leg l",
+    "tourist sun hat lower leg l",
+    "tourist sun hat upper arm r",
+    "tourist sun hat lower arm r",
+    "tourist sun hat upper leg r",
+    "tourist sun hat lower leg r"
+   ],
+   "note": "camera and sun hat"
+  },
+  {
+   "name": "tourist cap",
+   "category": "people2",
+   "file": "people2/tourist_cap.glb",
+   "triangles": 488,
+   "size_m": {
+    "width": 0.696,
+    "length": 0.429,
+    "height": 1.821
+   },
+   "nodes": [
+    "tourist cap",
+    "tourist cap torso",
+    "tourist cap head",
+    "tourist cap upper arm l",
+    "tourist cap lower arm l",
+    "tourist cap upper leg l",
+    "tourist cap lower leg l",
+    "tourist cap upper arm r",
+    "tourist cap lower arm r",
+    "tourist cap upper leg r",
+    "tourist cap lower leg r"
+   ],
+   "note": "cap, camera, phone"
+  },
+  {
+   "name": "woman sari",
+   "category": "people2",
+   "file": "people2/woman_sari.glb",
+   "triangles": 368,
+   "size_m": {
+    "width": 0.539,
+    "length": 0.484,
+    "height": 1.758
+   },
+   "nodes": [
+    "woman sari",
+    "woman sari torso",
+    "woman sari head",
+    "woman sari upper arm l",
+    "woman sari lower arm l",
+    "woman sari upper leg l",
+    "woman sari lower leg l",
+    "woman sari upper arm r",
+    "woman sari lower arm r",
+    "woman sari upper leg r",
+    "woman sari lower leg r"
+   ],
+   "note": "pink sari with gold sash"
+  },
+  {
+   "name": "big man tracksuit",
+   "category": "people2",
+   "file": "people2/big_man_tracksuit.glb",
+   "triangles": 288,
+   "size_m": {
+    "width": 0.781,
+    "length": 0.375,
+    "height": 1.795
+   },
+   "nodes": [
+    "big man tracksuit",
+    "big man tracksuit torso",
+    "big man tracksuit head",
+    "big man tracksuit upper arm l",
+    "big man tracksuit lower arm l",
+    "big man tracksuit upper leg l",
+    "big man tracksuit lower leg l",
+    "big man tracksuit upper arm r",
+    "big man tracksuit lower arm r",
+    "big man tracksuit upper leg r",
+    "big man tracksuit lower leg r"
+   ],
+   "note": "heavy build, tracksuit"
+  },
+  {
+   "name": "school boy",
+   "category": "people2",
+   "file": "people2/school_boy.glb",
+   "triangles": 324,
+   "size_m": {
+    "width": 0.429,
+    "length": 0.296,
+    "height": 1.336
+   },
+   "nodes": [
+    "school boy",
+    "school boy torso",
+    "school boy head",
+    "school boy upper arm l",
+    "school boy lower arm l",
+    "school boy upper leg l",
+    "school boy lower leg l",
+    "school boy upper arm r",
+    "school boy lower arm r",
+    "school boy upper leg r",
+    "school boy lower leg r"
+   ],
+   "note": "green blazer, shorts, child proportions"
+  },
+  {
+   "name": "school girl",
+   "category": "people2",
+   "file": "people2/school_girl.glb",
+   "triangles": 440,
+   "size_m": {
+    "width": 0.429,
+    "length": 0.327,
+    "height": 1.336
+   },
+   "nodes": [
+    "school girl",
+    "school girl torso",
+    "school girl head",
+    "school girl upper arm l",
+    "school girl lower arm l",
+    "school girl upper leg l",
+    "school girl lower leg l",
+    "school girl upper arm r",
+    "school girl lower arm r",
+    "school girl upper leg r",
+    "school girl lower leg r"
+   ],
+   "note": "maroon blazer, skirt, child proportions"
+  },
+  {
+   "name": "toddler",
+   "category": "people2",
+   "file": "people2/toddler.glb",
+   "triangles": 428,
+   "size_m": {
+    "width": 0.36,
+    "length": 0.207,
+    "height": 1.078
+   },
+   "nodes": [
+    "toddler",
+    "toddler torso",
+    "toddler head",
+    "toddler upper arm l",
+    "toddler lower arm l",
+    "toddler upper leg l",
+    "toddler lower leg l",
+    "toddler upper arm r",
+    "toddler lower arm r",
+    "toddler upper leg r",
+    "toddler lower leg r"
+   ],
+   "note": "small child in bobble hat"
+  },
+  {
+   "name": "teen skater",
+   "category": "people2",
+   "file": "people2/teen_skater.glb",
+   "triangles": 500,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.684,
+    "height": 1.707
+   },
+   "nodes": [
+    "teen skater",
+    "teen skater torso",
+    "teen skater head",
+    "teen skater upper arm l",
+    "teen skater lower arm l",
+    "teen skater upper leg l",
+    "teen skater lower leg l",
+    "teen skater upper arm r",
+    "teen skater lower arm r",
+    "teen skater upper leg r",
+    "teen skater lower leg r"
+   ],
+   "note": "teenager carrying a skateboard"
+  },
+  {
+   "name": "punk",
+   "category": "people2",
+   "file": "people2/punk.glb",
+   "triangles": 372,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.3,
+    "height": 1.95
+   },
+   "nodes": [
+    "punk",
+    "punk torso",
+    "punk head",
+    "punk upper arm l",
+    "punk lower arm l",
+    "punk upper leg l",
+    "punk lower leg l",
+    "punk upper arm r",
+    "punk lower arm r",
+    "punk upper leg r",
+    "punk lower leg r"
+   ],
+   "note": "green mohawk, tartan trousers, boots"
+  },
+  {
+   "name": "goth",
+   "category": "people2",
+   "file": "people2/goth.glb",
+   "triangles": 348,
+   "size_m": {
+    "width": 0.563,
+    "length": 0.276,
+    "height": 1.731
+   },
+   "nodes": [
+    "goth",
+    "goth torso",
+    "goth head",
+    "goth upper arm l",
+    "goth lower arm l",
+    "goth upper leg l",
+    "goth lower leg l",
+    "goth upper arm r",
+    "goth lower arm r",
+    "goth upper leg r",
+    "goth lower leg r"
+   ],
+   "note": "long black coat"
+  },
+  {
+   "name": "football fan red",
+   "category": "people2",
+   "file": "people2/football_fan_red.glb",
+   "triangles": 464,
+   "size_m": {
+    "width": 0.667,
+    "length": 0.327,
+    "height": 1.785
+   },
+   "nodes": [
+    "football fan red",
+    "football fan red torso",
+    "football fan red head",
+    "football fan red upper arm l",
+    "football fan red lower arm l",
+    "football fan red upper leg l",
+    "football fan red lower leg l",
+    "football fan red upper arm r",
+    "football fan red lower arm r",
+    "football fan red upper leg r",
+    "football fan red lower leg r"
+   ],
+   "note": "generic red kit, pint"
+  },
+  {
+   "name": "football fan sky",
+   "category": "people2",
+   "file": "people2/football_fan_sky.glb",
+   "triangles": 516,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.294,
+    "height": 1.9
+   },
+   "nodes": [
+    "football fan sky",
+    "football fan sky torso",
+    "football fan sky head",
+    "football fan sky upper arm l",
+    "football fan sky lower arm l",
+    "football fan sky upper leg l",
+    "football fan sky lower leg l",
+    "football fan sky upper arm r",
+    "football fan sky lower arm r",
+    "football fan sky upper leg r",
+    "football fan sky lower leg r"
+   ],
+   "note": "generic sky blue kit, scarf, bobble hat"
+  },
+  {
+   "name": "cyclist lycra",
+   "category": "people2",
+   "file": "people2/cyclist_lycra.glb",
+   "triangles": 508,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.341,
+    "height": 1.856
+   },
+   "nodes": [
+    "cyclist lycra",
+    "cyclist lycra torso",
+    "cyclist lycra head",
+    "cyclist lycra upper arm l",
+    "cyclist lycra lower arm l",
+    "cyclist lycra upper leg l",
+    "cyclist lycra lower leg l",
+    "cyclist lycra upper arm r",
+    "cyclist lycra lower arm r",
+    "cyclist lycra upper leg r",
+    "cyclist lycra lower leg r"
+   ],
+   "note": "helmet and lycra"
+  },
+  {
+   "name": "runner woman",
+   "category": "people2",
+   "file": "people2/runner_woman.glb",
+   "triangles": 312,
+   "size_m": {
+    "width": 0.559,
+    "length": 0.326,
+    "height": 1.714
+   },
+   "nodes": [
+    "runner woman",
+    "runner woman torso",
+    "runner woman head",
+    "runner woman upper arm l",
+    "runner woman lower arm l",
+    "runner woman upper leg l",
+    "runner woman lower leg l",
+    "runner woman upper arm r",
+    "runner woman lower arm r",
+    "runner woman upper leg r",
+    "runner woman lower leg r"
+   ],
+   "note": "running kit, sports watch"
+  },
+  {
+   "name": "dog walker",
+   "category": "people2",
+   "file": "people2/dog_walker.glb",
+   "triangles": 512,
+   "size_m": {
+    "width": 0.551,
+    "length": 0.503,
+    "height": 1.805
+   },
+   "nodes": [
+    "dog walker",
+    "dog walker torso",
+    "dog walker head",
+    "dog walker upper arm l",
+    "dog walker lower arm l",
+    "dog walker upper leg l",
+    "dog walker lower leg l",
+    "dog walker upper arm r",
+    "dog walker lower arm r",
+    "dog walker upper leg r",
+    "dog walker lower leg r"
+   ],
+   "note": "wax jacket, wellies, dog lead"
+  },
+  {
+   "name": "pensioner trolley",
+   "category": "people2",
+   "file": "people2/pensioner_trolley.glb",
+   "triangles": 548,
+   "size_m": {
+    "width": 0.796,
+    "length": 0.481,
+    "height": 1.701
+   },
+   "nodes": [
+    "pensioner trolley",
+    "pensioner trolley torso",
+    "pensioner trolley head",
+    "pensioner trolley upper arm l",
+    "pensioner trolley lower arm l",
+    "pensioner trolley upper leg l",
+    "pensioner trolley lower leg l",
+    "pensioner trolley upper arm r",
+    "pensioner trolley lower arm r",
+    "pensioner trolley upper leg r",
+    "pensioner trolley lower leg r"
+   ],
+   "note": "older woman with tartan shopping trolley"
+  },
+  {
+   "name": "man walking stick",
+   "category": "people2",
+   "file": "people2/man_walking_stick.glb",
+   "triangles": 392,
+   "size_m": {
+    "width": 0.545,
+    "length": 0.277,
+    "height": 1.692
+   },
+   "nodes": [
+    "man walking stick",
+    "man walking stick torso",
+    "man walking stick head",
+    "man walking stick upper arm l",
+    "man walking stick lower arm l",
+    "man walking stick upper leg l",
+    "man walking stick lower leg l",
+    "man walking stick upper arm r",
+    "man walking stick lower arm r",
+    "man walking stick upper leg r",
+    "man walking stick lower leg r"
+   ],
+   "note": "older man with a walking stick"
+  },
+  {
+   "name": "wheelchair user",
+   "category": "people2",
+   "file": "people2/wheelchair_user.glb",
+   "triangles": 740,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.92,
+    "height": 1.422
+   },
+   "nodes": [
+    "wheelchair user",
+    "wheelchair user torso",
+    "wheelchair user head",
+    "wheelchair user upper arm l",
+    "wheelchair user lower arm l",
+    "wheelchair user upper leg l",
+    "wheelchair user lower leg l",
+    "wheelchair user upper arm r",
+    "wheelchair user lower arm r",
+    "wheelchair user upper leg r",
+    "wheelchair user lower leg r"
+   ],
+   "note": "static seated pose in a manual wheelchair (same rig, joints rotated)"
+  },
+  {
+   "name": "delivery rider",
+   "category": "people2",
+   "file": "people2/delivery_rider.glb",
+   "triangles": 484,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.652,
+    "height": 1.856
+   },
+   "nodes": [
+    "delivery rider",
+    "delivery rider torso",
+    "delivery rider head",
+    "delivery rider upper arm l",
+    "delivery rider lower arm l",
+    "delivery rider upper leg l",
+    "delivery rider lower leg l",
+    "delivery rider upper arm r",
+    "delivery rider lower arm r",
+    "delivery rider upper leg r",
+    "delivery rider lower leg r"
+   ],
+   "note": "food courier with thermal backpack"
+  },
+  {
+   "name": "builder orange",
+   "category": "people2",
+   "file": "people2/builder_orange.glb",
+   "triangles": 460,
+   "size_m": {
+    "width": 0.65,
+    "length": 0.333,
+    "height": 1.844
+   },
+   "nodes": [
+    "builder orange",
+    "builder orange torso",
+    "builder orange head",
+    "builder orange upper arm l",
+    "builder orange lower arm l",
+    "builder orange upper leg l",
+    "builder orange lower leg l",
+    "builder orange upper arm r",
+    "builder orange lower arm r",
+    "builder orange upper leg r",
+    "builder orange lower leg r"
+   ],
+   "note": "white hard hat, orange vest"
+  },
+  {
+   "name": "builder woman",
+   "category": "people2",
+   "file": "people2/builder_woman.glb",
+   "triangles": 460,
+   "size_m": {
+    "width": 0.557,
+    "length": 0.346,
+    "height": 1.77
+   },
+   "nodes": [
+    "builder woman",
+    "builder woman torso",
+    "builder woman head",
+    "builder woman upper arm l",
+    "builder woman lower arm l",
+    "builder woman upper leg l",
+    "builder woman lower leg l",
+    "builder woman upper arm r",
+    "builder woman lower arm r",
+    "builder woman upper leg r",
+    "builder woman lower leg r"
+   ],
+   "note": "site engineer, blue hard hat"
+  },
+  {
+   "name": "road worker",
+   "category": "people2",
+   "file": "people2/road_worker.glb",
+   "triangles": 508,
+   "size_m": {
+    "width": 0.586,
+    "length": 0.321,
+    "height": 1.844
+   },
+   "nodes": [
+    "road worker",
+    "road worker torso",
+    "road worker head",
+    "road worker upper arm l",
+    "road worker lower arm l",
+    "road worker upper leg l",
+    "road worker lower leg l",
+    "road worker upper arm r",
+    "road worker lower arm r",
+    "road worker upper leg r",
+    "road worker lower leg r"
+   ],
+   "note": "orange hi-vis suit"
+  },
+  {
+   "name": "farmer",
+   "category": "people2",
+   "file": "people2/farmer.glb",
+   "triangles": 380,
+   "size_m": {
+    "width": 0.65,
+    "length": 0.326,
+    "height": 1.8
+   },
+   "nodes": [
+    "farmer",
+    "farmer torso",
+    "farmer head",
+    "farmer upper arm l",
+    "farmer lower arm l",
+    "farmer upper leg l",
+    "farmer lower leg l",
+    "farmer upper arm r",
+    "farmer lower arm r",
+    "farmer upper leg r",
+    "farmer lower leg r"
+   ],
+   "note": "flat cap, gilet, green wellies"
+  },
+  {
+   "name": "fisherman",
+   "category": "people2",
+   "file": "people2/fisherman.glb",
+   "triangles": 584,
+   "size_m": {
+    "width": 0.722,
+    "length": 0.397,
+    "height": 2.3
+   },
+   "nodes": [
+    "fisherman",
+    "fisherman torso",
+    "fisherman head",
+    "fisherman upper arm l",
+    "fisherman lower arm l",
+    "fisherman upper leg l",
+    "fisherman lower leg l",
+    "fisherman upper arm r",
+    "fisherman lower arm r",
+    "fisherman upper leg r",
+    "fisherman lower leg r"
+   ],
+   "note": "yellow oilskins, rod and bucket"
+  },
+  {
+   "name": "market trader",
+   "category": "people2",
+   "file": "people2/market_trader.glb",
+   "triangles": 448,
+   "size_m": {
+    "width": 0.696,
+    "length": 0.354,
+    "height": 1.821
+   },
+   "nodes": [
+    "market trader",
+    "market trader torso",
+    "market trader head",
+    "market trader upper arm l",
+    "market trader lower arm l",
+    "market trader upper leg l",
+    "market trader lower leg l",
+    "market trader upper arm r",
+    "market trader lower arm r",
+    "market trader upper leg r",
+    "market trader lower leg r"
+   ],
+   "note": "green apron, paper bag"
+  },
+  {
+   "name": "busker",
+   "category": "people2",
+   "file": "people2/busker.glb",
+   "triangles": 624,
+   "size_m": {
+    "width": 0.99,
+    "length": 0.706,
+    "height": 1.9
+   },
+   "nodes": [
+    "busker",
+    "busker torso",
+    "busker head",
+    "busker upper arm l",
+    "busker lower arm l",
+    "busker upper leg l",
+    "busker lower leg l",
+    "busker upper arm r",
+    "busker lower arm r",
+    "busker upper leg r",
+    "busker lower leg r"
+   ],
+   "note": "acoustic guitar"
+  },
+  {
+   "name": "bride",
+   "category": "people2",
+   "file": "people2/bride.glb",
+   "triangles": 488,
+   "size_m": {
+    "width": 0.587,
+    "length": 0.507,
+    "height": 1.795
+   },
+   "nodes": [
+    "bride",
+    "bride torso",
+    "bride head",
+    "bride upper arm l",
+    "bride lower arm l",
+    "bride upper leg l",
+    "bride lower leg l",
+    "bride upper arm r",
+    "bride lower arm r",
+    "bride upper leg r",
+    "bride lower leg r"
+   ],
+   "note": "white gown, veil, bouquet"
+  },
+  {
+   "name": "groom",
+   "category": "people2",
+   "file": "people2/groom.glb",
+   "triangles": 504,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.33,
+    "height": 1.97
+   },
+   "nodes": [
+    "groom",
+    "groom torso",
+    "groom head",
+    "groom upper arm l",
+    "groom lower arm l",
+    "groom upper leg l",
+    "groom lower leg l",
+    "groom upper arm r",
+    "groom lower arm r",
+    "groom upper leg r",
+    "groom lower leg r"
+   ],
+   "note": "morning suit, top hat"
+  },
+  {
+   "name": "santa",
+   "category": "people2",
+   "file": "people2/santa.glb",
+   "triangles": 548,
+   "size_m": {
+    "width": 0.754,
+    "length": 0.373,
+    "height": 2.065
+   },
+   "nodes": [
+    "santa",
+    "santa torso",
+    "santa head",
+    "santa upper arm l",
+    "santa lower arm l",
+    "santa upper leg l",
+    "santa lower leg l",
+    "santa upper arm r",
+    "santa lower arm r",
+    "santa upper leg r",
+    "santa lower leg r"
+   ],
+   "note": "red suit, white beard, sack"
+  },
+  {
+   "name": "dog labrador",
+   "category": "people2",
+   "file": "people2/dog_labrador.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.207,
+    "length": 1.233,
+    "height": 0.667
+   },
+   "nodes": [
+    "dog labrador",
+    "dog labrador head",
+    "dog labrador tail",
+    "dog labrador leg fl",
+    "dog labrador leg fr",
+    "dog labrador leg rl",
+    "dog labrador leg rr"
+   ],
+   "note": "yellow labrador, jointed legs, head and tail"
+  },
+  {
+   "name": "dog terrier",
+   "category": "people2",
+   "file": "people2/dog_terrier.glb",
+   "triangles": 232,
+   "size_m": {
+    "width": 0.134,
+    "length": 0.632,
+    "height": 0.424
+   },
+   "nodes": [
+    "dog terrier",
+    "dog terrier head",
+    "dog terrier tail",
+    "dog terrier leg fl",
+    "dog terrier leg fr",
+    "dog terrier leg rl",
+    "dog terrier leg rr"
+   ],
+   "note": "small white and tan terrier"
+  },
+  {
+   "name": "dog sausage",
+   "category": "people2",
+   "file": "people2/dog_sausage.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.124,
+    "length": 0.893,
+    "height": 0.275
+   },
+   "nodes": [
+    "dog sausage",
+    "dog sausage head",
+    "dog sausage tail",
+    "dog sausage leg fl",
+    "dog sausage leg fr",
+    "dog sausage leg rl",
+    "dog sausage leg rr"
+   ],
+   "note": "dachshund"
+  },
+  {
+   "name": "dog border collie",
+   "category": "people2",
+   "file": "people2/dog_border_collie.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 0.177,
+    "length": 1.124,
+    "height": 0.663
+   },
+   "nodes": [
+    "dog border collie",
+    "dog border collie head",
+    "dog border collie tail",
+    "dog border collie leg fl",
+    "dog border collie leg fr",
+    "dog border collie leg rl",
+    "dog border collie leg rr"
+   ],
+   "note": "black and white collie"
+  },
+  {
+   "name": "dog greyhound",
+   "category": "people2",
+   "file": "people2/dog_greyhound.glb",
+   "triangles": 264,
+   "size_m": {
+    "width": 0.14,
+    "length": 1.207,
+    "height": 0.78
+   },
+   "nodes": [
+    "dog greyhound",
+    "dog greyhound head",
+    "dog greyhound tail",
+    "dog greyhound leg fl",
+    "dog greyhound leg fr",
+    "dog greyhound leg rl",
+    "dog greyhound leg rr"
+   ],
+   "note": "grey greyhound in a red coat"
+  },
+  {
+   "name": "cat ginger",
+   "category": "people2",
+   "file": "people2/cat_ginger.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 0.093,
+    "length": 0.591,
+    "height": 0.406
+   },
+   "nodes": [
+    "cat ginger",
+    "cat ginger head",
+    "cat ginger tail",
+    "cat ginger leg fl",
+    "cat ginger leg fr",
+    "cat ginger leg rl",
+    "cat ginger leg rr"
+   ],
+   "note": "ginger cat"
+  },
+  {
+   "name": "cat black white",
+   "category": "people2",
+   "file": "people2/cat_black_white.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 0.093,
+    "length": 0.535,
+    "height": 0.44
+   },
+   "nodes": [
+    "cat black white",
+    "cat black white head",
+    "cat black white tail",
+    "cat black white leg fl",
+    "cat black white leg fr",
+    "cat black white leg rl",
+    "cat black white leg rr"
+   ],
+   "note": "black and white cat"
+  },
+  {
+   "name": "urban fox",
+   "category": "people2",
+   "file": "people2/urban_fox.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 0.124,
+    "length": 1.085,
+    "height": 0.456
+   },
+   "nodes": [
+    "urban fox",
+    "urban fox head",
+    "urban fox tail",
+    "urban fox leg fl",
+    "urban fox leg fr",
+    "urban fox leg rl",
+    "urban fox leg rr"
+   ],
+   "note": "red fox with white tail tip"
+  },
+  {
+   "name": "police horse",
+   "category": "people2",
+   "file": "people2/police_horse.glb",
+   "triangles": 376,
+   "size_m": {
+    "width": 0.544,
+    "length": 2.633,
+    "height": 2.221
+   },
+   "nodes": [
+    "police horse",
+    "police horse head",
+    "police horse tail",
+    "police horse leg fl",
+    "police horse leg fr",
+    "police horse leg rl",
+    "police horse leg rr"
+   ],
+   "note": "bay horse with saddle and hi-vis police tack, jointed legs/head/tail (no rider)"
+  },
+  {
+   "name": "pigeon",
+   "category": "people2",
+   "file": "people2/pigeon.glb",
+   "triangles": 352,
+   "size_m": {
+    "width": 0.126,
+    "length": 0.418,
+    "height": 0.21
+   },
+   "nodes": [
+    "pigeon"
+   ],
+   "note": "feral pigeon, static"
+  },
+  {
+   "name": "seagull",
+   "category": "people2",
+   "file": "people2/seagull.glb",
+   "triangles": 288,
+   "size_m": {
+    "width": 0.189,
+    "length": 0.683,
+    "height": 0.332
+   },
+   "nodes": [
+    "seagull"
+   ],
+   "note": "herring gull, static"
+  },
+  {
+   "name": "crow",
+   "category": "people2",
+   "file": "people2/crow.glb",
+   "triangles": 288,
+   "size_m": {
+    "width": 0.153,
+    "length": 0.572,
+    "height": 0.262
+   },
+   "nodes": [
+    "crow"
+   ],
+   "note": "carrion crow, static"
+  }
+ ]
+}

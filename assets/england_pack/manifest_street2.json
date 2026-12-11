@@ -1,0 +1,1389 @@
+{
+ "units": "metres",
+ "up": "+Y",
+ "forward": "-Z (vehicle nose, sign and person face)",
+ "origin": "ground, centre",
+ "count": 92,
+ "assets": [
+  {
+   "name": "sign stop",
+   "category": "street2",
+   "file": "street2/sign_stop.glb",
+   "triangles": 296,
+   "size_m": {
+    "width": 0.665,
+    "length": 0.098,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign stop"
+   ],
+   "note": "octagon"
+  },
+  {
+   "name": "sign speed 50",
+   "category": "street2",
+   "file": "street2/sign_speed_50.glb",
+   "triangles": 344,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.103,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign speed 50"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign speed 60",
+   "category": "street2",
+   "file": "street2/sign_speed_60.glb",
+   "triangles": 360,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.103,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign speed 60"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign speed 70",
+   "category": "street2",
+   "file": "street2/sign_speed_70.glb",
+   "triangles": 296,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.103,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign speed 70"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign 20 zone",
+   "category": "street2",
+   "file": "street2/sign_20_zone.glb",
+   "triangles": 532,
+   "size_m": {
+    "width": 0.64,
+    "length": 0.107,
+    "height": 2.65
+   },
+   "nodes": [
+    "sign 20 zone"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign one way",
+   "category": "street2",
+   "file": "street2/sign_one_way.glb",
+   "triangles": 60,
+   "size_m": {
+    "width": 0.76,
+    "length": 0.101,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign one way"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign no parking",
+   "category": "street2",
+   "file": "street2/sign_no_parking.glb",
+   "triangles": 224,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.104,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign no parking"
+   ],
+   "note": "no waiting roundel, single bar"
+  },
+  {
+   "name": "sign no stopping",
+   "category": "street2",
+   "file": "street2/sign_no_stopping.glb",
+   "triangles": 236,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.104,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign no stopping"
+   ],
+   "note": "clearway, crossed bars"
+  },
+  {
+   "name": "sign keep left",
+   "category": "street2",
+   "file": "street2/sign_keep_left.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.101,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign keep left"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign turn left ahead",
+   "category": "street2",
+   "file": "street2/sign_turn_left_ahead.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.101,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign turn left ahead"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign ahead only",
+   "category": "street2",
+   "file": "street2/sign_ahead_only.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.101,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign ahead only"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign pedestrian crossing",
+   "category": "street2",
+   "file": "street2/sign_pedestrian_crossing.glb",
+   "triangles": 132,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign pedestrian crossing"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign school",
+   "category": "street2",
+   "file": "street2/sign_school.glb",
+   "triangles": 540,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign school"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign roadworks",
+   "category": "street2",
+   "file": "street2/sign_roadworks.glb",
+   "triangles": 128,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign roadworks"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign slippery road",
+   "category": "street2",
+   "file": "street2/sign_slippery_road.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign slippery road"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign low bridge",
+   "category": "street2",
+   "file": "street2/sign_low_bridge.glb",
+   "triangles": 856,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.116,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign low bridge"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign width restriction",
+   "category": "street2",
+   "file": "street2/sign_width_restriction.glb",
+   "triangles": 496,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.106,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign width restriction"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign motorway direction",
+   "category": "street2",
+   "file": "street2/sign_motorway_direction.glb",
+   "triangles": 1508,
+   "size_m": {
+    "width": 2.8,
+    "length": 0.137,
+    "height": 4.0
+   },
+   "nodes": [
+    "sign motorway direction"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign primary route direction",
+   "category": "street2",
+   "file": "street2/sign_primary_route_direction.glb",
+   "triangles": 1348,
+   "size_m": {
+    "width": 2.4,
+    "length": 0.137,
+    "height": 3.5
+   },
+   "nodes": [
+    "sign primary route direction"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign local direction",
+   "category": "street2",
+   "file": "street2/sign_local_direction.glb",
+   "triangles": 1216,
+   "size_m": {
+    "width": 2.0,
+    "length": 0.133,
+    "height": 3.0
+   },
+   "nodes": [
+    "sign local direction"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign tourist brown",
+   "category": "street2",
+   "file": "street2/sign_tourist_brown.glb",
+   "triangles": 1268,
+   "size_m": {
+    "width": 1.8,
+    "length": 0.133,
+    "height": 2.9
+   },
+   "nodes": [
+    "sign tourist brown"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fingerpost",
+   "category": "street2",
+   "file": "street2/fingerpost.glb",
+   "triangles": 2056,
+   "size_m": {
+    "width": 2.2,
+    "length": 0.16,
+    "height": 2.82
+   },
+   "nodes": [
+    "fingerpost"
+   ],
+   "note": "white local direction fingerpost"
+  },
+  {
+   "name": "village name sign",
+   "category": "street2",
+   "file": "street2/village_name_sign.glb",
+   "triangles": 1504,
+   "size_m": {
+    "width": 1.6,
+    "length": 0.113,
+    "height": 1.9
+   },
+   "nodes": [
+    "village name sign"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign bus lane",
+   "category": "street2",
+   "file": "street2/sign_bus_lane.glb",
+   "triangles": 524,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.101,
+    "height": 2.6
+   },
+   "nodes": [
+    "sign bus lane"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign cycle route",
+   "category": "street2",
+   "file": "street2/sign_cycle_route.glb",
+   "triangles": 332,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.105,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign cycle route"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign parking",
+   "category": "street2",
+   "file": "street2/sign_parking.glb",
+   "triangles": 104,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.098,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign parking"
+   ],
+   "note": ""
+  },
+  {
+   "name": "zebra crossing marking",
+   "category": "street2",
+   "file": "street2/zebra_crossing_marking.glb",
+   "triangles": 72,
+   "size_m": {
+    "width": 2.4,
+    "length": 3.3,
+    "height": 0.01
+   },
+   "nodes": [
+    "zebra crossing marking"
+   ],
+   "note": "2.4 m wide, lay across the road"
+  },
+  {
+   "name": "give way marking",
+   "category": "street2",
+   "file": "street2/give_way_marking.glb",
+   "triangles": 84,
+   "size_m": {
+    "width": 2.2,
+    "length": 2.419,
+    "height": 0.01
+   },
+   "nodes": [
+    "give way marking"
+   ],
+   "note": ""
+  },
+  {
+   "name": "double yellow line",
+   "category": "street2",
+   "file": "street2/double_yellow_line.glb",
+   "triangles": 24,
+   "size_m": {
+    "width": 4.0,
+    "length": 0.28,
+    "height": 0.01
+   },
+   "nodes": [
+    "double yellow line"
+   ],
+   "note": "4 m section"
+  },
+  {
+   "name": "box junction marking",
+   "category": "street2",
+   "file": "street2/box_junction_marking.glb",
+   "triangles": 216,
+   "size_m": {
+    "width": 4.1,
+    "length": 4.1,
+    "height": 0.01
+   },
+   "nodes": [
+    "box junction marking"
+   ],
+   "note": "4 m patch"
+  },
+  {
+   "name": "bus stop cage marking",
+   "category": "street2",
+   "file": "street2/bus_stop_cage_marking.glb",
+   "triangles": 668,
+   "size_m": {
+    "width": 11.1,
+    "length": 2.9,
+    "height": 0.01
+   },
+   "nodes": [
+    "bus stop cage marking"
+   ],
+   "note": ""
+  },
+  {
+   "name": "speed bump",
+   "category": "street2",
+   "file": "street2/speed_bump.glb",
+   "triangles": 36,
+   "size_m": {
+    "width": 3.0,
+    "length": 1.0,
+    "height": 0.074
+   },
+   "nodes": [
+    "speed bump"
+   ],
+   "note": ""
+  },
+  {
+   "name": "mini roundabout dome",
+   "category": "street2",
+   "file": "street2/mini_roundabout_dome.glb",
+   "triangles": 184,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 0.1
+   },
+   "nodes": [
+    "mini roundabout dome"
+   ],
+   "note": ""
+  },
+  {
+   "name": "tactile paving slab",
+   "category": "street2",
+   "file": "street2/tactile_paving_slab.glb",
+   "triangles": 732,
+   "size_m": {
+    "width": 0.4,
+    "length": 0.4,
+    "height": 0.056
+   },
+   "nodes": [
+    "tactile paving slab"
+   ],
+   "note": ""
+  },
+  {
+   "name": "drain grate",
+   "category": "street2",
+   "file": "street2/drain_grate.glb",
+   "triangles": 96,
+   "size_m": {
+    "width": 0.44,
+    "length": 0.32,
+    "height": 0.018
+   },
+   "nodes": [
+    "drain grate"
+   ],
+   "note": ""
+  },
+  {
+   "name": "manhole cover",
+   "category": "street2",
+   "file": "street2/manhole_cover.glb",
+   "triangles": 212,
+   "size_m": {
+    "width": 0.64,
+    "length": 0.64,
+    "height": 0.024
+   },
+   "nodes": [
+    "manhole cover"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cats eyes strip",
+   "category": "street2",
+   "file": "street2/cats_eyes_strip.glb",
+   "triangles": 120,
+   "size_m": {
+    "width": 0.1,
+    "length": 8.124,
+    "height": 0.02
+   },
+   "nodes": [
+    "cats eyes strip"
+   ],
+   "note": "5 studs at 2 m spacing"
+  },
+  {
+   "name": "kerb section",
+   "category": "street2",
+   "file": "street2/kerb_section.glb",
+   "triangles": 16,
+   "size_m": {
+    "width": 0.9,
+    "length": 0.15,
+    "height": 0.25
+   },
+   "nodes": [
+    "kerb section"
+   ],
+   "note": ""
+  },
+  {
+   "name": "dropped kerb",
+   "category": "street2",
+   "file": "street2/dropped_kerb.glb",
+   "triangles": 28,
+   "size_m": {
+    "width": 2.7,
+    "length": 0.15,
+    "height": 0.25
+   },
+   "nodes": [
+    "dropped kerb"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pelican crossing signal",
+   "category": "street2",
+   "file": "street2/pelican_crossing_signal.glb",
+   "triangles": 528,
+   "size_m": {
+    "width": 0.3,
+    "length": 0.26,
+    "height": 3.4
+   },
+   "nodes": [
+    "pelican crossing signal"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pedestrian signal",
+   "category": "street2",
+   "file": "street2/pedestrian_signal.glb",
+   "triangles": 192,
+   "size_m": {
+    "width": 0.26,
+    "length": 0.201,
+    "height": 2.5
+   },
+   "nodes": [
+    "pedestrian signal"
+   ],
+   "note": ""
+  },
+  {
+   "name": "speed camera",
+   "category": "street2",
+   "file": "street2/speed_camera.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.92,
+    "height": 3.6
+   },
+   "nodes": [
+    "speed camera"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cctv pole",
+   "category": "street2",
+   "file": "street2/cctv_pole.glb",
+   "triangles": 396,
+   "size_m": {
+    "width": 0.28,
+    "length": 0.86,
+    "height": 6.0
+   },
+   "nodes": [
+    "cctv pole"
+   ],
+   "note": ""
+  },
+  {
+   "name": "height barrier",
+   "category": "street2",
+   "file": "street2/height_barrier.glb",
+   "triangles": 688,
+   "size_m": {
+    "width": 4.53,
+    "length": 0.13,
+    "height": 2.3
+   },
+   "nodes": [
+    "height barrier"
+   ],
+   "note": ""
+  },
+  {
+   "name": "car park barrier",
+   "category": "street2",
+   "file": "street2/car_park_barrier.glb",
+   "triangles": 104,
+   "size_m": {
+    "width": 3.61,
+    "length": 0.42,
+    "height": 1.1
+   },
+   "nodes": [
+    "car park barrier"
+   ],
+   "note": ""
+  },
+  {
+   "name": "telegraph pole",
+   "category": "street2",
+   "file": "street2/telegraph_pole.glb",
+   "triangles": 320,
+   "size_m": {
+    "width": 1.4,
+    "length": 0.8,
+    "height": 8.0
+   },
+   "nodes": [
+    "telegraph pole"
+   ],
+   "note": ""
+  },
+  {
+   "name": "telecom street cabinet",
+   "category": "street2",
+   "file": "street2/telecom_street_cabinet.glb",
+   "triangles": 120,
+   "size_m": {
+    "width": 1.26,
+    "length": 0.42,
+    "height": 1.3
+   },
+   "nodes": [
+    "telecom street cabinet"
+   ],
+   "note": ""
+  },
+  {
+   "name": "electricity substation",
+   "category": "street2",
+   "file": "street2/electricity_substation.glb",
+   "triangles": 636,
+   "size_m": {
+    "width": 2.2,
+    "length": 1.4,
+    "height": 1.98
+   },
+   "nodes": [
+    "electricity substation"
+   ],
+   "note": ""
+  },
+  {
+   "name": "ev charging point",
+   "category": "street2",
+   "file": "street2/ev_charging_point.glb",
+   "triangles": 164,
+   "size_m": {
+    "width": 0.4,
+    "length": 0.265,
+    "height": 1.62
+   },
+   "nodes": [
+    "ev charging point"
+   ],
+   "note": ""
+  },
+  {
+   "name": "wall post box",
+   "category": "street2",
+   "file": "street2/wall_post_box.glb",
+   "triangles": 300,
+   "size_m": {
+    "width": 1.0,
+    "length": 0.19,
+    "height": 1.8
+   },
+   "nodes": [
+    "wall post box"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lamp post box",
+   "category": "street2",
+   "file": "street2/lamp_post_box.glb",
+   "triangles": 108,
+   "size_m": {
+    "width": 0.34,
+    "length": 0.79,
+    "height": 4.5
+   },
+   "nodes": [
+    "lamp post box"
+   ],
+   "note": ""
+  },
+  {
+   "name": "parcel locker",
+   "category": "street2",
+   "file": "street2/parcel_locker.glb",
+   "triangles": 396,
+   "size_m": {
+    "width": 3.1,
+    "length": 0.73,
+    "height": 2.06
+   },
+   "nodes": [
+    "parcel locker"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cash machine",
+   "category": "street2",
+   "file": "street2/cash_machine.glb",
+   "triangles": 320,
+   "size_m": {
+    "width": 1.4,
+    "length": 0.31,
+    "height": 2.2
+   },
+   "nodes": [
+    "cash machine"
+   ],
+   "note": ""
+  },
+  {
+   "name": "public toilet kiosk",
+   "category": "street2",
+   "file": "street2/public_toilet_kiosk.glb",
+   "triangles": 472,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 2.9
+   },
+   "nodes": [
+    "public toilet kiosk"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bike rack",
+   "category": "street2",
+   "file": "street2/bike_rack.glb",
+   "triangles": 252,
+   "size_m": {
+    "width": 3.0,
+    "length": 0.8,
+    "height": 0.825
+   },
+   "nodes": [
+    "bike rack"
+   ],
+   "note": "Sheffield stands"
+  },
+  {
+   "name": "cycle hire dock",
+   "category": "street2",
+   "file": "street2/cycle_hire_dock.glb",
+   "triangles": 772,
+   "size_m": {
+    "width": 4.0,
+    "length": 1.55,
+    "height": 1.8
+   },
+   "nodes": [
+    "cycle hire dock"
+   ],
+   "note": ""
+  },
+  {
+   "name": "advertising totem",
+   "category": "street2",
+   "file": "street2/advertising_totem.glb",
+   "triangles": 952,
+   "size_m": {
+    "width": 1.4,
+    "length": 0.24,
+    "height": 2.4
+   },
+   "nodes": [
+    "advertising totem"
+   ],
+   "note": ""
+  },
+  {
+   "name": "phone kiosk modern",
+   "category": "street2",
+   "file": "street2/phone_kiosk_modern.glb",
+   "triangles": 484,
+   "size_m": {
+    "width": 1.0,
+    "length": 0.905,
+    "height": 2.42
+   },
+   "nodes": [
+    "phone kiosk modern"
+   ],
+   "note": ""
+  },
+  {
+   "name": "defibrillator cabinet",
+   "category": "street2",
+   "file": "street2/defibrillator_cabinet.glb",
+   "triangles": 752,
+   "size_m": {
+    "width": 1.0,
+    "length": 0.273,
+    "height": 1.9
+   },
+   "nodes": [
+    "defibrillator cabinet"
+   ],
+   "note": ""
+  },
+  {
+   "name": "salt spreader",
+   "category": "street2",
+   "file": "street2/salt_spreader.glb",
+   "triangles": 140,
+   "size_m": {
+    "width": 0.66,
+    "length": 0.998,
+    "height": 1.073
+   },
+   "nodes": [
+    "salt spreader"
+   ],
+   "note": ""
+  },
+  {
+   "name": "market stall red",
+   "category": "street2",
+   "file": "street2/market_stall_red.glb",
+   "triangles": 408,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.1,
+    "height": 2.4
+   },
+   "nodes": [
+    "market stall red"
+   ],
+   "note": ""
+  },
+  {
+   "name": "market stall blue",
+   "category": "street2",
+   "file": "street2/market_stall_blue.glb",
+   "triangles": 408,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.1,
+    "height": 2.4
+   },
+   "nodes": [
+    "market stall blue"
+   ],
+   "note": ""
+  },
+  {
+   "name": "market stall green",
+   "category": "street2",
+   "file": "street2/market_stall_green.glb",
+   "triangles": 408,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.1,
+    "height": 2.4
+   },
+   "nodes": [
+    "market stall green"
+   ],
+   "note": ""
+  },
+  {
+   "name": "fruit and veg stall",
+   "category": "street2",
+   "file": "street2/fruit_and_veg_stall.glb",
+   "triangles": 2568,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.1,
+    "height": 2.4
+   },
+   "nodes": [
+    "fruit and veg stall"
+   ],
+   "note": ""
+  },
+  {
+   "name": "flower stall",
+   "category": "street2",
+   "file": "street2/flower_stall.glb",
+   "triangles": 3464,
+   "size_m": {
+    "width": 2.9,
+    "length": 2.31,
+    "height": 2.4
+   },
+   "nodes": [
+    "flower stall"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cafe table set",
+   "category": "street2",
+   "file": "street2/cafe_table_set.glb",
+   "triangles": 300,
+   "size_m": {
+    "width": 2.4,
+    "length": 2.4,
+    "height": 2.35
+   },
+   "nodes": [
+    "cafe table set"
+   ],
+   "note": ""
+  },
+  {
+   "name": "a board sign",
+   "category": "street2",
+   "file": "street2/a_board_sign.glb",
+   "triangles": 1816,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.561,
+    "height": 0.978
+   },
+   "nodes": [
+    "a board sign"
+   ],
+   "note": ""
+  },
+  {
+   "name": "newspaper stand",
+   "category": "street2",
+   "file": "street2/newspaper_stand.glb",
+   "triangles": 476,
+   "size_m": {
+    "width": 0.9,
+    "length": 0.5,
+    "height": 1.3
+   },
+   "nodes": [
+    "newspaper stand"
+   ],
+   "note": ""
+  },
+  {
+   "name": "war memorial cross",
+   "category": "street2",
+   "file": "street2/war_memorial_cross.glb",
+   "triangles": 804,
+   "size_m": {
+    "width": 3.2,
+    "length": 3.2,
+    "height": 4.2
+   },
+   "nodes": [
+    "war memorial cross"
+   ],
+   "note": ""
+  },
+  {
+   "name": "statue on plinth",
+   "category": "street2",
+   "file": "street2/statue_on_plinth.glb",
+   "triangles": 392,
+   "size_m": {
+    "width": 1.6,
+    "length": 1.6,
+    "height": 3.88
+   },
+   "nodes": [
+    "statue on plinth"
+   ],
+   "note": ""
+  },
+  {
+   "name": "town clock tower",
+   "category": "street2",
+   "file": "street2/town_clock_tower.glb",
+   "triangles": 1648,
+   "size_m": {
+    "width": 3.0,
+    "length": 3.0,
+    "height": 12.3
+   },
+   "nodes": [
+    "town clock tower"
+   ],
+   "note": ""
+  },
+  {
+   "name": "drinking fountain",
+   "category": "street2",
+   "file": "street2/drinking_fountain.glb",
+   "triangles": 152,
+   "size_m": {
+    "width": 0.9,
+    "length": 0.9,
+    "height": 1.165
+   },
+   "nodes": [
+    "drinking fountain"
+   ],
+   "note": ""
+  },
+  {
+   "name": "large fountain",
+   "category": "street2",
+   "file": "street2/large_fountain.glb",
+   "triangles": 676,
+   "size_m": {
+    "width": 6.1,
+    "length": 6.1,
+    "height": 3.6
+   },
+   "nodes": [
+    "large fountain"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bandstand",
+   "category": "street2",
+   "file": "street2/bandstand.glb",
+   "triangles": 2828,
+   "size_m": {
+    "width": 7.2,
+    "length": 7.2,
+    "height": 6.04
+   },
+   "nodes": [
+    "bandstand"
+   ],
+   "note": ""
+  },
+  {
+   "name": "christmas tree",
+   "category": "street2",
+   "file": "street2/christmas_tree.glb",
+   "triangles": 1400,
+   "size_m": {
+    "width": 3.804,
+    "length": 4.0,
+    "height": 7.47
+   },
+   "nodes": [
+    "christmas tree"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bunting",
+   "category": "street2",
+   "file": "street2/bunting.glb",
+   "triangles": 748,
+   "size_m": {
+    "width": 6.4,
+    "length": 0.4,
+    "height": 3.69
+   },
+   "nodes": [
+    "bunting"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lamp post with bin",
+   "category": "street2",
+   "file": "street2/lamp_post_with_bin.glb",
+   "triangles": 508,
+   "size_m": {
+    "width": 0.96,
+    "length": 0.67,
+    "height": 5.0
+   },
+   "nodes": [
+    "lamp post with bin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "clothing bank",
+   "category": "street2",
+   "file": "street2/clothing_bank.glb",
+   "triangles": 900,
+   "size_m": {
+    "width": 1.6,
+    "length": 1.2,
+    "height": 1.95
+   },
+   "nodes": [
+    "clothing bank"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bottle bank",
+   "category": "street2",
+   "file": "street2/bottle_bank.glb",
+   "triangles": 872,
+   "size_m": {
+    "width": 1.6,
+    "length": 1.2,
+    "height": 1.95
+   },
+   "nodes": [
+    "bottle bank"
+   ],
+   "note": ""
+  },
+  {
+   "name": "railway track",
+   "category": "street2",
+   "file": "street2/railway_track.glb",
+   "triangles": 204,
+   "size_m": {
+    "width": 3.2,
+    "length": 6.0,
+    "height": 0.43
+   },
+   "nodes": [
+    "railway track"
+   ],
+   "note": "6 m straight"
+  },
+  {
+   "name": "level crossing barrier",
+   "category": "street2",
+   "file": "street2/level_crossing_barrier.glb",
+   "triangles": 524,
+   "size_m": {
+    "width": 5.934,
+    "length": 0.5,
+    "height": 4.155
+   },
+   "nodes": [
+    "level crossing barrier"
+   ],
+   "note": ""
+  },
+  {
+   "name": "station name sign",
+   "category": "street2",
+   "file": "street2/station_name_sign.glb",
+   "triangles": 764,
+   "size_m": {
+    "width": 2.7,
+    "length": 0.082,
+    "height": 2.3
+   },
+   "nodes": [
+    "station name sign"
+   ],
+   "note": ""
+  },
+  {
+   "name": "platform section",
+   "category": "street2",
+   "file": "street2/platform_section.glb",
+   "triangles": 72,
+   "size_m": {
+    "width": 8.0,
+    "length": 3.05,
+    "height": 0.925
+   },
+   "nodes": [
+    "platform section"
+   ],
+   "note": "8 m, track side is +y"
+  },
+  {
+   "name": "platform shelter",
+   "category": "street2",
+   "file": "street2/platform_shelter.glb",
+   "triangles": 204,
+   "size_m": {
+    "width": 4.6,
+    "length": 1.9,
+    "height": 2.63
+   },
+   "nodes": [
+    "platform shelter"
+   ],
+   "note": ""
+  },
+  {
+   "name": "railway signal",
+   "category": "street2",
+   "file": "street2/railway_signal.glb",
+   "triangles": 452,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.62,
+    "height": 4.5
+   },
+   "nodes": [
+    "railway signal"
+   ],
+   "note": ""
+  },
+  {
+   "name": "railway footbridge",
+   "category": "street2",
+   "file": "street2/railway_footbridge.glb",
+   "triangles": 864,
+   "size_m": {
+    "width": 18.66,
+    "length": 2.0,
+    "height": 6.5
+   },
+   "nodes": [
+    "railway footbridge"
+   ],
+   "note": ""
+  },
+  {
+   "name": "skip",
+   "category": "street2",
+   "file": "street2/skip.glb",
+   "triangles": 532,
+   "size_m": {
+    "width": 3.9,
+    "length": 1.86,
+    "height": 1.5
+   },
+   "nodes": [
+    "skip"
+   ],
+   "note": ""
+  },
+  {
+   "name": "scaffolding bay",
+   "category": "street2",
+   "file": "street2/scaffolding_bay.glb",
+   "triangles": 612,
+   "size_m": {
+    "width": 2.64,
+    "length": 1.44,
+    "height": 6.217
+   },
+   "nodes": [
+    "scaffolding bay"
+   ],
+   "note": ""
+  },
+  {
+   "name": "heras fence panel",
+   "category": "street2",
+   "file": "street2/heras_fence_panel.glb",
+   "triangles": 1080,
+   "size_m": {
+    "width": 3.64,
+    "length": 0.7,
+    "height": 2.017
+   },
+   "nodes": [
+    "heras fence panel"
+   ],
+   "note": ""
+  },
+  {
+   "name": "portable toilet",
+   "category": "street2",
+   "file": "street2/portable_toilet.glb",
+   "triangles": 208,
+   "size_m": {
+    "width": 1.2,
+    "length": 1.2,
+    "height": 2.5
+   },
+   "nodes": [
+    "portable toilet"
+   ],
+   "note": ""
+  },
+  {
+   "name": "site cabin",
+   "category": "street2",
+   "file": "street2/site_cabin.glb",
+   "triangles": 1040,
+   "size_m": {
+    "width": 6.1,
+    "length": 2.85,
+    "height": 2.78
+   },
+   "nodes": [
+    "site cabin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "digger",
+   "category": "street2",
+   "file": "street2/digger.glb",
+   "triangles": 728,
+   "size_m": {
+    "width": 2.3,
+    "length": 6.8,
+    "height": 3.759
+   },
+   "nodes": [
+    "digger"
+   ],
+   "note": ""
+  }
+ ]
+}

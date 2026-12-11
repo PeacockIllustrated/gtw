@@ -1,0 +1,606 @@
+{
+ "units": "metres",
+ "up": "+Y",
+ "forward": "-Z (vehicle nose, sign and person face)",
+ "origin": "ground, centre",
+ "count": 32,
+ "assets": [
+  {
+   "name": "sports car",
+   "category": "vehicles2",
+   "file": "vehicles2/sports_car.glb",
+   "triangles": 904,
+   "size_m": {
+    "width": 2.13,
+    "length": 4.472,
+    "height": 1.22
+   },
+   "nodes": [
+    "sports car",
+    "sports car wheel fl",
+    "sports car wheel fr",
+    "sports car wheel rl",
+    "sports car wheel rr"
+   ],
+   "note": "low two-seat sports coupe with spoiler"
+  },
+  {
+   "name": "convertible",
+   "category": "vehicles2",
+   "file": "vehicles2/convertible.glb",
+   "triangles": 856,
+   "size_m": {
+    "width": 2.03,
+    "length": 4.272,
+    "height": 1.22
+   },
+   "nodes": [
+    "convertible",
+    "convertible wheel fl",
+    "convertible wheel fr",
+    "convertible wheel rl",
+    "convertible wheel rr"
+   ],
+   "note": "open-top roadster, hood down"
+  },
+  {
+   "name": "classic city car",
+   "category": "vehicles2",
+   "file": "vehicles2/classic_city_car.glb",
+   "triangles": 868,
+   "size_m": {
+    "width": 1.69,
+    "length": 3.122,
+    "height": 1.35
+   },
+   "nodes": [
+    "classic city car",
+    "classic city car wheel fl",
+    "classic city car wheel fr",
+    "classic city car wheel rl",
+    "classic city car wheel rr"
+   ],
+   "note": "1960s-style small two-door city car, generic"
+  },
+  {
+   "name": "minicab",
+   "category": "vehicles2",
+   "file": "vehicles2/minicab.glb",
+   "triangles": 2352,
+   "size_m": {
+    "width": 2.1,
+    "length": 4.772,
+    "height": 1.61
+   },
+   "nodes": [
+    "minicab",
+    "minicab wheel fl",
+    "minicab wheel fr",
+    "minicab wheel rl",
+    "minicab wheel rr"
+   ],
+   "note": "private-hire saloon with roof sign"
+  },
+  {
+   "name": "learner car",
+   "category": "vehicles2",
+   "file": "vehicles2/learner_car.glb",
+   "triangles": 2248,
+   "size_m": {
+    "width": 1.98,
+    "length": 4.022,
+    "height": 1.62
+   },
+   "nodes": [
+    "learner car",
+    "learner car wheel fl",
+    "learner car wheel fr",
+    "learner car wheel rl",
+    "learner car wheel rr"
+   ],
+   "note": "driving school hatchback"
+  },
+  {
+   "name": "pickup truck",
+   "category": "vehicles2",
+   "file": "vehicles2/pickup_truck.glb",
+   "triangles": 928,
+   "size_m": {
+    "width": 2.14,
+    "length": 5.372,
+    "height": 1.8
+   },
+   "nodes": [
+    "pickup truck",
+    "pickup truck wheel fl",
+    "pickup truck wheel fr",
+    "pickup truck wheel rl",
+    "pickup truck wheel rr"
+   ],
+   "note": "double-cab pickup with open load bed"
+  },
+  {
+   "name": "minibus",
+   "category": "vehicles2",
+   "file": "vehicles2/minibus.glb",
+   "triangles": 2932,
+   "size_m": {
+    "width": 2.28,
+    "length": 6.072,
+    "height": 2.5
+   },
+   "nodes": [
+    "minibus",
+    "minibus wheel fl",
+    "minibus wheel fr",
+    "minibus wheel rl",
+    "minibus wheel rr"
+   ],
+   "note": "16-seat minibus"
+  },
+  {
+   "name": "police van",
+   "category": "vehicles2",
+   "file": "vehicles2/police_van.glb",
+   "triangles": 1924,
+   "size_m": {
+    "width": 2.28,
+    "length": 5.672,
+    "height": 2.62
+   },
+   "nodes": [
+    "police van",
+    "police van wheel fl",
+    "police van wheel fr",
+    "police van wheel rl",
+    "police van wheel rr"
+   ],
+   "note": "police personnel carrier with battenburg and light bar"
+  },
+  {
+   "name": "ice cream van",
+   "category": "vehicles2",
+   "file": "vehicles2/ice_cream_van.glb",
+   "triangles": 1544,
+   "size_m": {
+    "width": 2.64,
+    "length": 5.472,
+    "height": 3.62
+   },
+   "nodes": [
+    "ice cream van",
+    "ice cream van wheel fl",
+    "ice cream van wheel fr",
+    "ice cream van wheel rl",
+    "ice cream van wheel rr"
+   ],
+   "note": "ice cream van, serving hatch on the nearside, cone on the roof"
+  },
+  {
+   "name": "camper van",
+   "category": "vehicles2",
+   "file": "vehicles2/camper_van.glb",
+   "triangles": 1096,
+   "size_m": {
+    "width": 2.0,
+    "length": 4.696,
+    "height": 2.17
+   },
+   "nodes": [
+    "camper van",
+    "camper van wheel fl",
+    "camper van wheel fr",
+    "camper van wheel rl",
+    "camper van wheel rr"
+   ],
+   "note": "1960s-style forward-control camper, two-tone with spare wheel on the nose"
+  },
+  {
+   "name": "box lorry",
+   "category": "vehicles2",
+   "file": "vehicles2/box_lorry.glb",
+   "triangles": 1708,
+   "size_m": {
+    "width": 2.9,
+    "length": 8.062,
+    "height": 3.5
+   },
+   "nodes": [
+    "box lorry",
+    "box lorry wheel fl",
+    "box lorry wheel fr",
+    "box lorry wheel rl",
+    "box lorry wheel rr"
+   ],
+   "note": "7.5 t box lorry"
+  },
+  {
+   "name": "flatbed truck",
+   "category": "vehicles2",
+   "file": "vehicles2/flatbed_truck.glb",
+   "triangles": 892,
+   "size_m": {
+    "width": 2.9,
+    "length": 8.062,
+    "height": 2.6
+   },
+   "nodes": [
+    "flatbed truck",
+    "flatbed truck wheel fl",
+    "flatbed truck wheel fr",
+    "flatbed truck wheel rl",
+    "flatbed truck wheel rr"
+   ],
+   "note": "flatbed with dropsides and a load"
+  },
+  {
+   "name": "bin lorry",
+   "category": "vehicles2",
+   "file": "vehicles2/bin_lorry.glb",
+   "triangles": 1976,
+   "size_m": {
+    "width": 2.9,
+    "length": 8.562,
+    "height": 3.5
+   },
+   "nodes": [
+    "bin lorry",
+    "bin lorry wheel fl",
+    "bin lorry wheel fr",
+    "bin lorry wheel rl",
+    "bin lorry wheel rr",
+    "bin lorry wheel r2l",
+    "bin lorry wheel r2r"
+   ],
+   "note": "refuse truck with rear hopper"
+  },
+  {
+   "name": "fire engine",
+   "category": "vehicles2",
+   "file": "vehicles2/fire_engine.glb",
+   "triangles": 1952,
+   "size_m": {
+    "width": 2.9,
+    "length": 8.246,
+    "height": 3.18
+   },
+   "nodes": [
+    "fire engine",
+    "fire engine wheel fl",
+    "fire engine wheel fr",
+    "fire engine wheel rl",
+    "fire engine wheel rr"
+   ],
+   "note": "fire appliance, crew cab, ladder, blue lights"
+  },
+  {
+   "name": "skip lorry",
+   "category": "vehicles2",
+   "file": "vehicles2/skip_lorry.glb",
+   "triangles": 1004,
+   "size_m": {
+    "width": 2.9,
+    "length": 6.862,
+    "height": 3.41
+   },
+   "nodes": [
+    "skip lorry",
+    "skip lorry wheel fl",
+    "skip lorry wheel fr",
+    "skip lorry wheel rl",
+    "skip lorry wheel rr"
+   ],
+   "note": "skip loader carrying a skip"
+  },
+  {
+   "name": "road sweeper",
+   "category": "vehicles2",
+   "file": "vehicles2/road_sweeper.glb",
+   "triangles": 1008,
+   "size_m": {
+    "width": 2.34,
+    "length": 4.666,
+    "height": 2.32
+   },
+   "nodes": [
+    "road sweeper",
+    "road sweeper wheel fl",
+    "road sweeper wheel fr",
+    "road sweeper wheel rl",
+    "road sweeper wheel rr"
+   ],
+   "note": "compact street sweeper with brushes"
+  },
+  {
+   "name": "articulated lorry",
+   "category": "vehicles2",
+   "file": "vehicles2/articulated_lorry.glb",
+   "triangles": 2808,
+   "size_m": {
+    "width": 2.9,
+    "length": 16.462,
+    "height": 4.0
+   },
+   "nodes": [
+    "articulated lorry",
+    "articulated lorry wheel fl",
+    "articulated lorry wheel fr",
+    "articulated lorry wheel rl",
+    "articulated lorry wheel rr",
+    "articulated lorry wheel r2l",
+    "articulated lorry wheel r2r",
+    "articulated lorry trailer",
+    "articulated lorry wheel t1l",
+    "articulated lorry wheel t1r",
+    "articulated lorry wheel t2l",
+    "articulated lorry wheel t2r",
+    "articulated lorry wheel t3l",
+    "articulated lorry wheel t3r"
+   ],
+   "note": "tractor unit 4.5 m plus tri-axle 13.6 m box trailer; trailer is a child node pivoting on the fifth wheel"
+  },
+  {
+   "name": "coach",
+   "category": "vehicles2",
+   "file": "vehicles2/coach.glb",
+   "triangles": 2424,
+   "size_m": {
+    "width": 3.05,
+    "length": 12.056,
+    "height": 3.5
+   },
+   "nodes": [
+    "coach",
+    "coach wheel fl",
+    "coach wheel fr",
+    "coach wheel rl",
+    "coach wheel rr",
+    "coach wheel r2l",
+    "coach wheel r2r"
+   ],
+   "note": "12 m three-axle touring coach, door on the nearside"
+  },
+  {
+   "name": "milk float",
+   "category": "vehicles2",
+   "file": "vehicles2/milk_float.glb",
+   "triangles": 1116,
+   "size_m": {
+    "width": 1.612,
+    "length": 3.63,
+    "height": 2.08
+   },
+   "nodes": [
+    "milk float",
+    "milk float wheel fl",
+    "milk float wheel fr",
+    "milk float wheel rl",
+    "milk float wheel rr"
+   ],
+   "note": "electric milk float with open crate deck"
+  },
+  {
+   "name": "tractor",
+   "category": "vehicles2",
+   "file": "vehicles2/tractor.glb",
+   "triangles": 828,
+   "size_m": {
+    "width": 2.42,
+    "length": 4.03,
+    "height": 2.92
+   },
+   "nodes": [
+    "tractor",
+    "tractor wheel fl",
+    "tractor wheel rl",
+    "tractor wheel fr",
+    "tractor wheel rr"
+   ],
+   "note": "farm tractor with cab, big rear wheels"
+  },
+  {
+   "name": "tractor trailer",
+   "category": "vehicles2",
+   "file": "vehicles2/tractor_trailer.glb",
+   "triangles": 480,
+   "size_m": {
+    "width": 2.36,
+    "length": 6.16,
+    "height": 2.2
+   },
+   "nodes": [
+    "tractor trailer",
+    "tractor trailer wheel rl",
+    "tractor trailer wheel rr"
+   ],
+   "note": "single-axle farm trailer with hay bales, drawbar at +y"
+  },
+  {
+   "name": "caravan",
+   "category": "vehicles2",
+   "file": "vehicles2/caravan.glb",
+   "triangles": 584,
+   "size_m": {
+    "width": 2.216,
+    "length": 6.13,
+    "height": 2.6
+   },
+   "nodes": [
+    "caravan",
+    "caravan wheel rl",
+    "caravan wheel rr"
+   ],
+   "note": "touring caravan, door on the nearside, towbar at +y"
+  },
+  {
+   "name": "motorbike",
+   "category": "vehicles2",
+   "file": "vehicles2/motorbike.glb",
+   "triangles": 552,
+   "size_m": {
+    "width": 0.64,
+    "length": 2.05,
+    "height": 1.3
+   },
+   "nodes": [
+    "motorbike",
+    "motorbike wheel f",
+    "motorbike wheel r"
+   ],
+   "note": "sports motorbike 2.05 m long"
+  },
+  {
+   "name": "moped with l plate",
+   "category": "vehicles2",
+   "file": "vehicles2/moped_with_l_plate.glb",
+   "triangles": 468,
+   "size_m": {
+    "width": 0.6,
+    "length": 1.891,
+    "height": 1.15
+   },
+   "nodes": [
+    "moped with l plate",
+    "moped with l plate wheel f",
+    "moped with l plate wheel r"
+   ],
+   "note": "learner scooter with L plates and top box"
+  },
+  {
+   "name": "bicycle",
+   "category": "vehicles2",
+   "file": "vehicles2/bicycle.glb",
+   "triangles": 528,
+   "size_m": {
+    "width": 0.54,
+    "length": 1.73,
+    "height": 1.04
+   },
+   "nodes": [
+    "bicycle",
+    "bicycle wheel f",
+    "bicycle wheel r"
+   ],
+   "note": "pedal cycle, 1.75 m long"
+  },
+  {
+   "name": "delivery cargo bike",
+   "category": "vehicles2",
+   "file": "vehicles2/delivery_cargo_bike.glb",
+   "triangles": 944,
+   "size_m": {
+    "width": 0.662,
+    "length": 2.79,
+    "height": 1.1
+   },
+   "nodes": [
+    "delivery cargo bike",
+    "delivery cargo bike wheel f",
+    "delivery cargo bike wheel r"
+   ],
+   "note": "long-john cargo bike with delivery box"
+  },
+  {
+   "name": "mobility scooter",
+   "category": "vehicles2",
+   "file": "vehicles2/mobility_scooter.glb",
+   "triangles": 692,
+   "size_m": {
+    "width": 0.62,
+    "length": 1.32,
+    "height": 1.0
+   },
+   "nodes": [
+    "mobility scooter",
+    "mobility scooter wheel fl",
+    "mobility scooter wheel fr",
+    "mobility scooter wheel rl",
+    "mobility scooter wheel rr"
+   ],
+   "note": "four-wheel mobility scooter, 1.3 m long"
+  },
+  {
+   "name": "pushchair",
+   "category": "vehicles2",
+   "file": "vehicles2/pushchair.glb",
+   "triangles": 728,
+   "size_m": {
+    "width": 0.54,
+    "length": 0.906,
+    "height": 1.036
+   },
+   "nodes": [
+    "pushchair",
+    "pushchair wheel fl",
+    "pushchair wheel fr",
+    "pushchair wheel rl",
+    "pushchair wheel rr"
+   ],
+   "note": "child's pushchair"
+  },
+  {
+   "name": "shopping trolley",
+   "category": "vehicles2",
+   "file": "vehicles2/shopping_trolley.glb",
+   "triangles": 1040,
+   "size_m": {
+    "width": 0.56,
+    "length": 0.958,
+    "height": 1.038
+   },
+   "nodes": [
+    "shopping trolley",
+    "shopping trolley wheel fl",
+    "shopping trolley wheel fr",
+    "shopping trolley wheel rl",
+    "shopping trolley wheel rr"
+   ],
+   "note": "supermarket trolley"
+  },
+  {
+   "name": "builders skip",
+   "category": "vehicles2",
+   "file": "vehicles2/builders_skip.glb",
+   "triangles": 60,
+   "size_m": {
+    "width": 1.86,
+    "length": 3.5,
+    "height": 1.38
+   },
+   "nodes": [
+    "builders skip"
+   ],
+   "note": "yellow 8-yard builder's skip with rubble"
+  },
+  {
+   "name": "narrowboat",
+   "category": "vehicles2",
+   "file": "vehicles2/narrowboat.glb",
+   "triangles": 2172,
+   "size_m": {
+    "width": 2.08,
+    "length": 15.2,
+    "height": 2.5
+   },
+   "nodes": [
+    "narrowboat"
+   ],
+   "note": "canal narrowboat 15.2 m x 2.06 m; hull bottom at z=0, waterline about z=0.55"
+  },
+  {
+   "name": "rowing boat",
+   "category": "vehicles2",
+   "file": "vehicles2/rowing_boat.glb",
+   "triangles": 248,
+   "size_m": {
+    "width": 3.4,
+    "length": 3.44,
+    "height": 0.6
+   },
+   "nodes": [
+    "rowing boat"
+   ],
+   "note": "small clinker-style rowing boat with oars, 3.4 m; hull bottom at z=0"
+  }
+ ]
+}

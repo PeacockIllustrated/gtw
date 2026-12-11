@@ -1,0 +1,1229 @@
+{
+ "units": "metres",
+ "up": "+Y",
+ "forward": "-Z (vehicle nose, sign and person face)",
+ "origin": "ground, centre",
+ "count": 68,
+ "assets": [
+  {
+   "name": "hatchback red",
+   "category": "vehicles",
+   "file": "vehicles/hatchback_red.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 2.04,
+    "length": 4.122,
+    "height": 1.525
+   },
+   "nodes": [
+    "hatchback red",
+    "hatchback red wheel fl",
+    "hatchback red wheel fr",
+    "hatchback red wheel rl",
+    "hatchback red wheel rr"
+   ],
+   "note": "supermini, 5-door"
+  },
+  {
+   "name": "hatchback blue",
+   "category": "vehicles",
+   "file": "vehicles/hatchback_blue.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 2.04,
+    "length": 4.122,
+    "height": 1.525
+   },
+   "nodes": [
+    "hatchback blue",
+    "hatchback blue wheel fl",
+    "hatchback blue wheel fr",
+    "hatchback blue wheel rl",
+    "hatchback blue wheel rr"
+   ],
+   "note": "supermini, 5-door"
+  },
+  {
+   "name": "hatchback silver",
+   "category": "vehicles",
+   "file": "vehicles/hatchback_silver.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 2.04,
+    "length": 4.122,
+    "height": 1.525
+   },
+   "nodes": [
+    "hatchback silver",
+    "hatchback silver wheel fl",
+    "hatchback silver wheel fr",
+    "hatchback silver wheel rl",
+    "hatchback silver wheel rr"
+   ],
+   "note": "supermini, 5-door"
+  },
+  {
+   "name": "hatchback white",
+   "category": "vehicles",
+   "file": "vehicles/hatchback_white.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 2.04,
+    "length": 4.122,
+    "height": 1.525
+   },
+   "nodes": [
+    "hatchback white",
+    "hatchback white wheel fl",
+    "hatchback white wheel fr",
+    "hatchback white wheel rl",
+    "hatchback white wheel rr"
+   ],
+   "note": "supermini, 5-door"
+  },
+  {
+   "name": "hatchback black",
+   "category": "vehicles",
+   "file": "vehicles/hatchback_black.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 2.04,
+    "length": 4.122,
+    "height": 1.525
+   },
+   "nodes": [
+    "hatchback black",
+    "hatchback black wheel fl",
+    "hatchback black wheel fr",
+    "hatchback black wheel rl",
+    "hatchback black wheel rr"
+   ],
+   "note": "supermini, 5-door"
+  },
+  {
+   "name": "city car green",
+   "category": "vehicles",
+   "file": "vehicles/city_car_green.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 1.88,
+    "length": 3.172,
+    "height": 1.475
+   },
+   "nodes": [
+    "city car green",
+    "city car green wheel fl",
+    "city car green wheel fr",
+    "city car green wheel rl",
+    "city car green wheel rr"
+   ],
+   "note": "small 3-door city car"
+  },
+  {
+   "name": "city car yellow",
+   "category": "vehicles",
+   "file": "vehicles/city_car_yellow.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 1.88,
+    "length": 3.172,
+    "height": 1.475
+   },
+   "nodes": [
+    "city car yellow",
+    "city car yellow wheel fl",
+    "city car yellow wheel fr",
+    "city car yellow wheel rl",
+    "city car yellow wheel rr"
+   ],
+   "note": "small 3-door city car"
+  },
+  {
+   "name": "saloon grey",
+   "category": "vehicles",
+   "file": "vehicles/saloon_grey.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 2.1,
+    "length": 4.772,
+    "height": 1.495
+   },
+   "nodes": [
+    "saloon grey",
+    "saloon grey wheel fl",
+    "saloon grey wheel fr",
+    "saloon grey wheel rl",
+    "saloon grey wheel rr"
+   ],
+   "note": "4-door saloon with boot"
+  },
+  {
+   "name": "saloon navy",
+   "category": "vehicles",
+   "file": "vehicles/saloon_navy.glb",
+   "triangles": 1108,
+   "size_m": {
+    "width": 2.1,
+    "length": 4.772,
+    "height": 1.495
+   },
+   "nodes": [
+    "saloon navy",
+    "saloon navy wheel fl",
+    "saloon navy wheel fr",
+    "saloon navy wheel rl",
+    "saloon navy wheel rr"
+   ],
+   "note": "4-door saloon with boot"
+  },
+  {
+   "name": "estate burgundy",
+   "category": "vehicles",
+   "file": "vehicles/estate_burgundy.glb",
+   "triangles": 1156,
+   "size_m": {
+    "width": 2.1,
+    "length": 4.822,
+    "height": 1.535
+   },
+   "nodes": [
+    "estate burgundy",
+    "estate burgundy wheel fl",
+    "estate burgundy wheel fr",
+    "estate burgundy wheel rl",
+    "estate burgundy wheel rr"
+   ],
+   "note": "estate car"
+  },
+  {
+   "name": "suv white",
+   "category": "vehicles",
+   "file": "vehicles/suv_white.glb",
+   "triangles": 1156,
+   "size_m": {
+    "width": 2.2,
+    "length": 4.672,
+    "height": 1.805
+   },
+   "nodes": [
+    "suv white",
+    "suv white wheel fl",
+    "suv white wheel fr",
+    "suv white wheel rl",
+    "suv white wheel rr"
+   ],
+   "note": "4x4 / SUV"
+  },
+  {
+   "name": "suv dark green",
+   "category": "vehicles",
+   "file": "vehicles/suv_dark_green.glb",
+   "triangles": 1156,
+   "size_m": {
+    "width": 2.2,
+    "length": 4.672,
+    "height": 1.805
+   },
+   "nodes": [
+    "suv dark green",
+    "suv dark green wheel fl",
+    "suv dark green wheel fr",
+    "suv dark green wheel rl",
+    "suv dark green wheel rr"
+   ],
+   "note": "4x4 / SUV"
+  },
+  {
+   "name": "black cab",
+   "category": "vehicles",
+   "file": "vehicles/black_cab.glb",
+   "triangles": 1436,
+   "size_m": {
+    "width": 2.08,
+    "length": 4.672,
+    "height": 1.995
+   },
+   "nodes": [
+    "black cab",
+    "black cab wheel fl",
+    "black cab wheel fr",
+    "black cab wheel rl",
+    "black cab wheel rr"
+   ],
+   "note": "London-style hackney carriage with TAXI light"
+  },
+  {
+   "name": "police car",
+   "category": "vehicles",
+   "file": "vehicles/police_car.glb",
+   "triangles": 1324,
+   "size_m": {
+    "width": 2.08,
+    "length": 4.472,
+    "height": 1.675
+   },
+   "nodes": [
+    "police car",
+    "police car wheel fl",
+    "police car wheel fr",
+    "police car wheel rl",
+    "police car wheel rr"
+   ],
+   "note": "patrol car, blue/yellow battenburg, light bar"
+  },
+  {
+   "name": "white van",
+   "category": "vehicles",
+   "file": "vehicles/white_van.glb",
+   "triangles": 1072,
+   "size_m": {
+    "width": 2.28,
+    "length": 5.372,
+    "height": 2.155
+   },
+   "nodes": [
+    "white van",
+    "white van wheel fl",
+    "white van wheel fr",
+    "white van wheel rl",
+    "white van wheel rr"
+   ],
+   "note": "panel van"
+  },
+  {
+   "name": "post van",
+   "category": "vehicles",
+   "file": "vehicles/post_van.glb",
+   "triangles": 1552,
+   "size_m": {
+    "width": 2.18,
+    "length": 4.672,
+    "height": 1.955
+   },
+   "nodes": [
+    "post van",
+    "post van wheel fl",
+    "post van wheel fr",
+    "post van wheel rl",
+    "post van wheel rr"
+   ],
+   "note": "red delivery van (generic, no real branding)"
+  },
+  {
+   "name": "ambulance",
+   "category": "vehicles",
+   "file": "vehicles/ambulance.glb",
+   "triangles": 2312,
+   "size_m": {
+    "width": 2.33,
+    "length": 5.672,
+    "height": 2.675
+   },
+   "nodes": [
+    "ambulance",
+    "ambulance wheel fl",
+    "ambulance wheel fr",
+    "ambulance wheel rl",
+    "ambulance wheel rr"
+   ],
+   "note": "yellow/green battenburg ambulance"
+  },
+  {
+   "name": "builder van blue",
+   "category": "vehicles",
+   "file": "vehicles/builder_van_blue.glb",
+   "triangles": 1072,
+   "size_m": {
+    "width": 2.26,
+    "length": 5.072,
+    "height": 2.055
+   },
+   "nodes": [
+    "builder van blue",
+    "builder van blue wheel fl",
+    "builder van blue wheel fr",
+    "builder van blue wheel rl",
+    "builder van blue wheel rr"
+   ],
+   "note": "tradesman's van"
+  },
+  {
+   "name": "double decker bus",
+   "category": "vehicles",
+   "file": "vehicles/double_decker_bus.glb",
+   "triangles": 2152,
+   "size_m": {
+    "width": 3.12,
+    "length": 10.951,
+    "height": 4.521
+   },
+   "nodes": [
+    "double decker bus",
+    "double decker bus wheel fl",
+    "double decker bus wheel fr",
+    "double decker bus wheel rl",
+    "double decker bus wheel rr"
+   ],
+   "note": "double-decker city bus, doors on the nearside (left)"
+  },
+  {
+   "name": "single decker bus",
+   "category": "vehicles",
+   "file": "vehicles/single_decker_bus.glb",
+   "triangles": 1936,
+   "size_m": {
+    "width": 3.12,
+    "length": 10.951,
+    "height": 3.141
+   },
+   "nodes": [
+    "single decker bus",
+    "single decker bus wheel fl",
+    "single decker bus wheel fr",
+    "single decker bus wheel rl",
+    "single decker bus wheel rr"
+   ],
+   "note": "single-decker bus"
+  },
+  {
+   "name": "red phone box",
+   "category": "props",
+   "file": "props/red_phone_box.glb",
+   "triangles": 2440,
+   "size_m": {
+    "width": 0.948,
+    "length": 0.948,
+    "height": 2.45
+   },
+   "nodes": [
+    "red phone box"
+   ],
+   "note": "K6-style kiosk"
+  },
+  {
+   "name": "pillar post box",
+   "category": "props",
+   "file": "props/pillar_post_box.glb",
+   "triangles": 348,
+   "size_m": {
+    "width": 0.57,
+    "length": 0.57,
+    "height": 1.56
+   },
+   "nodes": [
+    "pillar post box"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bollard cast iron",
+   "category": "props",
+   "file": "props/bollard_cast_iron.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 0.228,
+    "length": 0.24,
+    "height": 1.04
+   },
+   "nodes": [
+    "bollard cast iron"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bollard concrete",
+   "category": "props",
+   "file": "props/bollard_concrete.glb",
+   "triangles": 136,
+   "size_m": {
+    "width": 0.247,
+    "length": 0.26,
+    "height": 0.805
+   },
+   "nodes": [
+    "bollard concrete"
+   ],
+   "note": ""
+  },
+  {
+   "name": "bollard keep left",
+   "category": "props",
+   "file": "props/bollard_keep_left.glb",
+   "triangles": 228,
+   "size_m": {
+    "width": 0.34,
+    "length": 0.34,
+    "height": 1.0
+   },
+   "nodes": [
+    "bollard keep left"
+   ],
+   "note": "illuminated traffic island bollard"
+  },
+  {
+   "name": "bus stop",
+   "category": "props",
+   "file": "props/bus_stop.glb",
+   "triangles": 1208,
+   "size_m": {
+    "width": 0.64,
+    "length": 0.085,
+    "height": 2.9
+   },
+   "nodes": [
+    "bus stop"
+   ],
+   "note": "pole, flag and timetable case"
+  },
+  {
+   "name": "bus shelter",
+   "category": "props",
+   "file": "props/bus_shelter.glb",
+   "triangles": 776,
+   "size_m": {
+    "width": 3.9,
+    "length": 1.554,
+    "height": 2.53
+   },
+   "nodes": [
+    "bus shelter"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lamp post victorian",
+   "category": "props",
+   "file": "props/lamp_post_victorian.glb",
+   "triangles": 268,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.48,
+    "height": 3.925
+   },
+   "nodes": [
+    "lamp post victorian"
+   ],
+   "note": ""
+  },
+  {
+   "name": "lamp post modern",
+   "category": "props",
+   "file": "props/lamp_post_modern.glb",
+   "triangles": 92,
+   "size_m": {
+    "width": 0.28,
+    "length": 1.85,
+    "height": 8.0
+   },
+   "nodes": [
+    "lamp post modern"
+   ],
+   "note": "8 m column"
+  },
+  {
+   "name": "belisha beacon",
+   "category": "props",
+   "file": "props/belisha_beacon.glb",
+   "triangles": 336,
+   "size_m": {
+    "width": 0.32,
+    "length": 0.32,
+    "height": 2.71
+   },
+   "nodes": [
+    "belisha beacon"
+   ],
+   "note": "zebra crossing beacon"
+  },
+  {
+   "name": "traffic light",
+   "category": "props",
+   "file": "props/traffic_light.glb",
+   "triangles": 260,
+   "size_m": {
+    "width": 0.44,
+    "length": 0.37,
+    "height": 3.39
+   },
+   "nodes": [
+    "traffic light"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign speed 20",
+   "category": "props",
+   "file": "props/sign_speed_20.glb",
+   "triangles": 348,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.102,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign speed 20"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign speed 30",
+   "category": "props",
+   "file": "props/sign_speed_30.glb",
+   "triangles": 380,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.102,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign speed 30"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign speed 40",
+   "category": "props",
+   "file": "props/sign_speed_40.glb",
+   "triangles": 336,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.102,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign speed 40"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign no entry",
+   "category": "props",
+   "file": "props/sign_no_entry.glb",
+   "triangles": 132,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.097,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign no entry"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign national speed limit",
+   "category": "props",
+   "file": "props/sign_national_speed_limit.glb",
+   "triangles": 132,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.097,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign national speed limit"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign give way",
+   "category": "props",
+   "file": "props/sign_give_way.glb",
+   "triangles": 332,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.114,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign give way"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign warning",
+   "category": "props",
+   "file": "props/sign_warning.glb",
+   "triangles": 124,
+   "size_m": {
+    "width": 0.693,
+    "length": 0.114,
+    "height": 2.5
+   },
+   "nodes": [
+    "sign warning"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sign mini roundabout",
+   "category": "props",
+   "file": "props/sign_mini_roundabout.glb",
+   "triangles": 192,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.098,
+    "height": 2.45
+   },
+   "nodes": [
+    "sign mini roundabout"
+   ],
+   "note": ""
+  },
+  {
+   "name": "street name high street",
+   "category": "props",
+   "file": "props/street_name_high_street.glb",
+   "triangles": 556,
+   "size_m": {
+    "width": 1.24,
+    "length": 0.066,
+    "height": 1.0
+   },
+   "nodes": [
+    "street name high street"
+   ],
+   "note": ""
+  },
+  {
+   "name": "street name station road",
+   "category": "props",
+   "file": "props/street_name_station_road.glb",
+   "triangles": 604,
+   "size_m": {
+    "width": 1.24,
+    "length": 0.066,
+    "height": 1.0
+   },
+   "nodes": [
+    "street name station road"
+   ],
+   "note": ""
+  },
+  {
+   "name": "street name church lane",
+   "category": "props",
+   "file": "props/street_name_church_lane.glb",
+   "triangles": 580,
+   "size_m": {
+    "width": 1.24,
+    "length": 0.066,
+    "height": 1.0
+   },
+   "nodes": [
+    "street name church lane"
+   ],
+   "note": ""
+  },
+  {
+   "name": "street name grey street",
+   "category": "props",
+   "file": "props/street_name_grey_street.glb",
+   "triangles": 628,
+   "size_m": {
+    "width": 1.24,
+    "length": 0.066,
+    "height": 1.0
+   },
+   "nodes": [
+    "street name grey street"
+   ],
+   "note": ""
+  },
+  {
+   "name": "traffic cone",
+   "category": "props",
+   "file": "props/traffic_cone.glb",
+   "triangles": 144,
+   "size_m": {
+    "width": 0.38,
+    "length": 0.38,
+    "height": 0.55
+   },
+   "nodes": [
+    "traffic cone"
+   ],
+   "note": ""
+  },
+  {
+   "name": "wheelie bin green",
+   "category": "props",
+   "file": "props/wheelie_bin_green.glb",
+   "triangles": 108,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.83,
+    "height": 1.025
+   },
+   "nodes": [
+    "wheelie bin green"
+   ],
+   "note": ""
+  },
+  {
+   "name": "wheelie bin blue",
+   "category": "props",
+   "file": "props/wheelie_bin_blue.glb",
+   "triangles": 108,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.83,
+    "height": 1.025
+   },
+   "nodes": [
+    "wheelie bin blue"
+   ],
+   "note": ""
+  },
+  {
+   "name": "wheelie bin grey",
+   "category": "props",
+   "file": "props/wheelie_bin_grey.glb",
+   "triangles": 108,
+   "size_m": {
+    "width": 0.6,
+    "length": 0.83,
+    "height": 1.025
+   },
+   "nodes": [
+    "wheelie bin grey"
+   ],
+   "note": ""
+  },
+  {
+   "name": "litter bin",
+   "category": "props",
+   "file": "props/litter_bin.glb",
+   "triangles": 588,
+   "size_m": {
+    "width": 0.54,
+    "length": 0.54,
+    "height": 1.157
+   },
+   "nodes": [
+    "litter bin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "park bench",
+   "category": "props",
+   "file": "props/park_bench.glb",
+   "triangles": 180,
+   "size_m": {
+    "width": 1.8,
+    "length": 0.555,
+    "height": 0.855
+   },
+   "nodes": [
+    "park bench"
+   ],
+   "note": ""
+  },
+  {
+   "name": "grit bin",
+   "category": "props",
+   "file": "props/grit_bin.glb",
+   "triangles": 244,
+   "size_m": {
+    "width": 1.04,
+    "length": 0.68,
+    "height": 0.75
+   },
+   "nodes": [
+    "grit bin"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pub sign red lion",
+   "category": "props",
+   "file": "props/pub_sign_red_lion.glb",
+   "triangles": 1056,
+   "size_m": {
+    "width": 1.08,
+    "length": 0.16,
+    "height": 3.72
+   },
+   "nodes": [
+    "pub sign red lion"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pub sign crown",
+   "category": "props",
+   "file": "props/pub_sign_crown.glb",
+   "triangles": 1024,
+   "size_m": {
+    "width": 1.08,
+    "length": 0.16,
+    "height": 3.72
+   },
+   "nodes": [
+    "pub sign crown"
+   ],
+   "note": ""
+  },
+  {
+   "name": "guard rail",
+   "category": "props",
+   "file": "props/guard_rail.glb",
+   "triangles": 228,
+   "size_m": {
+    "width": 2.06,
+    "length": 0.06,
+    "height": 1.1
+   },
+   "nodes": [
+    "guard rail"
+   ],
+   "note": "pedestrian guard rail panel, 2 m"
+  },
+  {
+   "name": "roadworks barrier",
+   "category": "props",
+   "file": "props/roadworks_barrier.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 2.0,
+    "length": 0.5,
+    "height": 1.0
+   },
+   "nodes": [
+    "roadworks barrier"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pay and display machine",
+   "category": "props",
+   "file": "props/pay_and_display_machine.glb",
+   "triangles": 124,
+   "size_m": {
+    "width": 0.4,
+    "length": 0.31,
+    "height": 1.75
+   },
+   "nodes": [
+    "pay and display machine"
+   ],
+   "note": ""
+  },
+  {
+   "name": "planter",
+   "category": "props",
+   "file": "props/planter.glb",
+   "triangles": 408,
+   "size_m": {
+    "width": 1.2,
+    "length": 0.72,
+    "height": 0.86
+   },
+   "nodes": [
+    "planter"
+   ],
+   "note": ""
+  },
+  {
+   "name": "commuter suit",
+   "category": "people",
+   "file": "people/commuter_suit.glb",
+   "triangles": 264,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.282,
+    "height": 1.785
+   },
+   "nodes": [
+    "commuter suit",
+    "commuter suit torso",
+    "commuter suit head",
+    "commuter suit upper arm l",
+    "commuter suit lower arm l",
+    "commuter suit upper leg l",
+    "commuter suit lower leg l",
+    "commuter suit upper arm r",
+    "commuter suit lower arm r",
+    "commuter suit upper leg r",
+    "commuter suit lower leg r"
+   ],
+   "note": "office worker in a navy suit"
+  },
+  {
+   "name": "commuter coat",
+   "category": "people",
+   "file": "people/commuter_coat.glb",
+   "triangles": 288,
+   "size_m": {
+    "width": 0.597,
+    "length": 0.294,
+    "height": 1.839
+   },
+   "nodes": [
+    "commuter coat",
+    "commuter coat torso",
+    "commuter coat head",
+    "commuter coat upper arm l",
+    "commuter coat lower arm l",
+    "commuter coat upper leg l",
+    "commuter coat lower leg l",
+    "commuter coat upper arm r",
+    "commuter coat lower arm r",
+    "commuter coat upper leg r",
+    "commuter coat lower leg r"
+   ],
+   "note": "long grey overcoat"
+  },
+  {
+   "name": "woman coat",
+   "category": "people",
+   "file": "people/woman_coat.glb",
+   "triangles": 312,
+   "size_m": {
+    "width": 0.545,
+    "length": 0.268,
+    "height": 1.678
+   },
+   "nodes": [
+    "woman coat",
+    "woman coat torso",
+    "woman coat head",
+    "woman coat upper arm l",
+    "woman coat lower arm l",
+    "woman coat upper leg l",
+    "woman coat lower leg l",
+    "woman coat upper arm r",
+    "woman coat lower arm r",
+    "woman coat upper leg r",
+    "woman coat lower leg r"
+   ],
+   "note": "red coat, long hair"
+  },
+  {
+   "name": "woman dress",
+   "category": "people",
+   "file": "people/woman_dress.glb",
+   "triangles": 300,
+   "size_m": {
+    "width": 0.539,
+    "length": 0.316,
+    "height": 1.66
+   },
+   "nodes": [
+    "woman dress",
+    "woman dress torso",
+    "woman dress head",
+    "woman dress upper arm l",
+    "woman dress lower arm l",
+    "woman dress upper leg l",
+    "woman dress lower leg l",
+    "woman dress upper arm r",
+    "woman dress lower arm r",
+    "woman dress upper leg r",
+    "woman dress lower leg r"
+   ],
+   "note": ""
+  },
+  {
+   "name": "builder hi-vis",
+   "category": "people",
+   "file": "people/builder_hi_vis.glb",
+   "triangles": 412,
+   "size_m": {
+    "width": 0.592,
+    "length": 0.328,
+    "height": 1.881
+   },
+   "nodes": [
+    "builder hi-vis",
+    "builder hi-vis torso",
+    "builder hi-vis head",
+    "builder hi-vis upper arm l",
+    "builder hi-vis lower arm l",
+    "builder hi-vis upper leg l",
+    "builder hi-vis lower leg l",
+    "builder hi-vis upper arm r",
+    "builder hi-vis lower arm r",
+    "builder hi-vis upper leg r",
+    "builder hi-vis lower leg r"
+   ],
+   "note": "hi-vis vest and hard hat"
+  },
+  {
+   "name": "police officer",
+   "category": "people",
+   "file": "people/police_officer.glb",
+   "triangles": 424,
+   "size_m": {
+    "width": 0.603,
+    "length": 0.312,
+    "height": 2.015
+   },
+   "nodes": [
+    "police officer",
+    "police officer torso",
+    "police officer head",
+    "police officer upper arm l",
+    "police officer lower arm l",
+    "police officer upper leg l",
+    "police officer lower leg l",
+    "police officer upper arm r",
+    "police officer lower arm r",
+    "police officer upper leg r",
+    "police officer lower leg r"
+   ],
+   "note": "custodian helmet, hi-vis vest"
+  },
+  {
+   "name": "teen hoodie",
+   "category": "people",
+   "file": "people/teen_hoodie.glb",
+   "triangles": 288,
+   "size_m": {
+    "width": 0.534,
+    "length": 0.368,
+    "height": 1.656
+   },
+   "nodes": [
+    "teen hoodie",
+    "teen hoodie torso",
+    "teen hoodie head",
+    "teen hoodie upper arm l",
+    "teen hoodie lower arm l",
+    "teen hoodie upper leg l",
+    "teen hoodie lower leg l",
+    "teen hoodie upper arm r",
+    "teen hoodie lower arm r",
+    "teen hoodie upper leg r",
+    "teen hoodie lower leg r"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pensioner flat cap",
+   "category": "people",
+   "file": "people/pensioner_flat_cap.glb",
+   "triangles": 288,
+   "size_m": {
+    "width": 0.551,
+    "length": 0.28,
+    "height": 1.71
+   },
+   "nodes": [
+    "pensioner flat cap",
+    "pensioner flat cap torso",
+    "pensioner flat cap head",
+    "pensioner flat cap upper arm l",
+    "pensioner flat cap lower arm l",
+    "pensioner flat cap upper leg l",
+    "pensioner flat cap lower leg l",
+    "pensioner flat cap upper arm r",
+    "pensioner flat cap lower arm r",
+    "pensioner flat cap upper leg r",
+    "pensioner flat cap lower leg r"
+   ],
+   "note": ""
+  },
+  {
+   "name": "football fan",
+   "category": "people",
+   "file": "people/football_fan.glb",
+   "triangles": 364,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.294,
+    "height": 1.836
+   },
+   "nodes": [
+    "football fan",
+    "football fan torso",
+    "football fan head",
+    "football fan upper arm l",
+    "football fan lower arm l",
+    "football fan upper leg l",
+    "football fan lower leg l",
+    "football fan upper arm r",
+    "football fan lower arm r",
+    "football fan upper leg r",
+    "football fan lower leg r"
+   ],
+   "note": "black and white kit colours"
+  },
+  {
+   "name": "jogger",
+   "category": "people",
+   "file": "people/jogger.glb",
+   "triangles": 264,
+   "size_m": {
+    "width": 0.568,
+    "length": 0.276,
+    "height": 1.749
+   },
+   "nodes": [
+    "jogger",
+    "jogger torso",
+    "jogger head",
+    "jogger upper arm l",
+    "jogger lower arm l",
+    "jogger upper leg l",
+    "jogger lower leg l",
+    "jogger upper arm r",
+    "jogger lower arm r",
+    "jogger upper leg r",
+    "jogger lower leg r"
+   ],
+   "note": ""
+  },
+  {
+   "name": "shopkeeper",
+   "category": "people",
+   "file": "people/shopkeeper.glb",
+   "triangles": 240,
+   "size_m": {
+    "width": 0.58,
+    "length": 0.28,
+    "height": 1.76
+   },
+   "nodes": [
+    "shopkeeper",
+    "shopkeeper torso",
+    "shopkeeper head",
+    "shopkeeper upper arm l",
+    "shopkeeper lower arm l",
+    "shopkeeper upper leg l",
+    "shopkeeper lower leg l",
+    "shopkeeper upper arm r",
+    "shopkeeper lower arm r",
+    "shopkeeper upper leg r",
+    "shopkeeper lower leg r"
+   ],
+   "note": "white shirt"
+  },
+  {
+   "name": "student",
+   "category": "people",
+   "file": "people/student.glb",
+   "triangles": 300,
+   "size_m": {
+    "width": 0.557,
+    "length": 0.384,
+    "height": 1.714
+   },
+   "nodes": [
+    "student",
+    "student torso",
+    "student head",
+    "student upper arm l",
+    "student lower arm l",
+    "student upper leg l",
+    "student lower leg l",
+    "student upper arm r",
+    "student lower arm r",
+    "student upper leg r",
+    "student lower leg r"
+   ],
+   "note": ""
+  }
+ ]
+}

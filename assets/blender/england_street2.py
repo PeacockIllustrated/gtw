@@ -121,6 +121,8 @@ def man(p, x, z, s=1.0, m=BLACK, y=0.03):
     for d in (-1, 1):
         rot_y(p, (x + d * 0.012 * s, y, z + 0.075 * s), d * 20)
         p.box(m, (-0.014 * s, -0.003, -0.085 * s), (0.014 * s, 0.003, 0))
+        rot_y(p, (x + d * 0.03 * s, y, z + 0.16 * s), d * 35)
+        p.box(m, (-0.01 * s, -0.003, -0.08 * s), (0.01 * s, 0.003, 0))
     p.M = I4
 
 
@@ -171,6 +173,8 @@ def direction_sign(bg, border, lines, txtm=WHITE, w=2.4, h=1.3, z=2.3, num=None,
         n = len(lines)
         for i, t in enumerate(lines):
             p.text(txtm, t, min(0.2, h / (n + 1.2) * 0.75), (0.15 if num else 0, 0.02, z + h - (i + 1) * h / (n + 1)), "+y")
+        if w >= 2.0 and h >= 1.0:
+            arrow(p, txtm, (w / 2 - 0.22, 0.02, z + h / 2), 0, L=min(0.6, h * 0.5), w=0.07)
         if num:
             p.box(numbg or bg, (-w / 2 + 0.1, 0.017, z + h - 0.4), (-w / 2 + 0.62, 0.021, z + h - 0.12))
             p.text(YELLOW if numbg is None else WHITE, num, 0.17, (-w / 2 + 0.36, 0.024, z + h - 0.26), "+y")
@@ -479,7 +483,8 @@ def parcel_locker(p):
             p.box(GREY, (x, 0.3, z), (x + 0.45, 0.305, z + 0.33))
     p.box(BLACK, (0.02, 0.3, 0.88), (0.47, 0.305, 1.58))
     p.box(SCREEN, (0.07, 0.305, 1.25), (0.42, 0.309, 1.52))
-    p.text(BLACK, "PARCELS", 0.09, (-0.7, 0.31, 1.93), "+y") if False else None
+    p.box(DGREY, (-0.9, 0.28, 2.06), (0.9, 0.34, 2.34))
+    p.text(WHITE, "PARCELS", 0.17, (0, 0.343, 2.2), "+y")
 
 
 def cash_machine(p):
@@ -1228,6 +1233,830 @@ def build():
     st("site cabin", site_cabin)
     st("digger", digger)
 
+# ================================================================ pass 2: gameplay props + extras
+PI = math.pi
+LBLUE = mat("#2a6cff", 0.3, emit=2.5)
+GLOW = mat("#ffd21a", 0.3, emit=2.0)
+FIRE = mat("#ff7a10", 0.3, emit=3.0)
+CARD = mat("#b08a55", 0.85)
+PAVE = mat("#b9b6ae", 0.9)
+COBBLE = mat("#77726a", 0.95)
+CYC = mat("#2f7d4a", 0.9)
+KHAKI = mat("#5a5a3a", 0.8)
+CANVAS = mat("#c8b98a", 0.9)
+MONEY = mat("#7fae6a", 0.7)
+
+
+def flat(p, m, pts, z0, z1):
+    p.M = Matrix.Rotation(-PI / 2, 4, "X")
+    p.prism(m, pts, -z1, -z0, "y")
+    p.M = I4
+
+
+def ring_pts(r, n, a0=0.0):
+    return [(r * math.cos(a0 + i * 2 * PI / n), r * math.sin(a0 + i * 2 * PI / n)) for i in range(n)]
+
+
+def g_pistol(p):
+    p.box(DGREY, (-0.1, -0.015, 0.1), (0.1, 0.015, 0.14))
+    p.box(BLACK, (-0.1, -0.014, 0.0), (-0.055, 0.014, 0.1))
+    p.box(BLACK, (-0.05, -0.006, 0.06), (-0.01, 0.006, 0.07))
+
+
+def g_shotgun(p):
+    p.cyl(DGREY, 0.014, 0.7, (0.2, 0, 0.1), "x", 8)
+    p.cyl(DGREY, 0.012, 0.5, (0.15, 0, 0.07), "x", 8)
+    p.box(WOOD, (-0.05, -0.022, 0.045), (0.2, 0.022, 0.085))
+    p.box(DGREY, (-0.25, -0.02, 0.06), (-0.05, 0.02, 0.12))
+    p.prism(WOOD, [(-0.55, 0.0), (-0.25, 0.06), (-0.25, 0.115), (-0.55, 0.09)], -0.02, 0.02, "y")
+
+
+def g_rifle(p):
+    p.cyl(BLACK, 0.01, 0.45, (0.33, 0, 0.11), "x", 8)
+    p.box(DGREY, (-0.2, -0.02, 0.07), (0.15, 0.02, 0.14))
+    p.box(BLACK, (0.1, -0.022, 0.08), (0.35, 0.022, 0.13))
+    p.prism(BLACK, [(-0.02, -0.08), (0.04, -0.1), (0.08, 0.07), (0.02, 0.07)], -0.014, 0.014, "y")
+    p.box(BLACK, (-0.14, -0.014, -0.03), (-0.1, 0.014, 0.07))
+    p.prism(DGREY, [(-0.5, 0.02), (-0.2, 0.08), (-0.2, 0.13), (-0.5, 0.12)], -0.016, 0.016, "y")
+    p.box(BLACK, (-0.1, -0.008, 0.14), (0.05, 0.008, 0.17))
+
+
+def g_bat(p):
+    p.cyl(WOOD, 0.016, 0.85, (0, 0, 0.04), "x", 10, r2=0.036)
+    p.cyl(BLACK, 0.024, 0.02, (-0.43, 0, 0.04), "x", 10)
+
+
+def g_cricket(p):
+    p.box(CREAM, (-0.1, -0.055, 0.0), (0.47, 0.055, 0.035))
+    p.cyl(BLUE, 0.016, 0.3, (-0.25, 0, 0.018), "x", 8)
+
+
+def g_crowbar(p):
+    p.cyl(RED, 0.011, 0.6, (0, 0, 0.012), "x", 6)
+    rot_y(p, (0.3, 0, 0.012), -60)
+    p.box(RED, (0, -0.011, -0.011), (0.1, 0.011, 0.011))
+    p.M = I4
+    p.box(DGREY, (-0.36, -0.014, 0.004), (-0.3, 0.014, 0.02))
+
+
+def ammo_box(p):
+    p.box(KHAKI, (-0.15, -0.09, 0), (0.15, 0.09, 0.18))
+    p.box(DGREY, (-0.155, -0.095, 0.18), (0.155, 0.095, 0.2))
+    p.box(DGREY, (-0.06, -0.01, 0.2), (0.06, 0.01, 0.23))
+    p.text(YELLOW, "AMMO", 0.07, (0, 0.092, 0.09), "+y")
+
+
+def health_kit(p):
+    p.box(WHITE, (-0.17, -0.07, 0), (0.17, 0.07, 0.24))
+    p.box(GREEN, (-0.03, 0.07, 0.05), (0.03, 0.076, 0.19))
+    p.box(GREEN, (-0.07, 0.07, 0.09), (0.07, 0.076, 0.15))
+    p.box(DGREY, (-0.05, -0.01, 0.24), (0.05, 0.01, 0.27))
+
+
+def armour(p):
+    p.box(BLACK, (-0.2, -0.09, 0), (0.2, 0.09, 0.4))
+    for d in (-1, 1):
+        p.box(BLACK, (d * 0.16 - 0.045, -0.08, 0.4), (d * 0.16 + 0.045, 0.08, 0.55))
+        p.box(DGREY, (d * 0.1 - 0.07, 0.09, 0.05), (d * 0.1 + 0.07, 0.1, 0.17))
+    p.box(DGREY, (-0.17, 0.09, 0.22), (0.17, 0.1, 0.36))
+
+
+def cash(p):
+    for i in range(3):
+        p.box(MONEY, (-0.08, -0.035 + i * 0.002, i * 0.022), (0.08, 0.035, i * 0.022 + 0.02))
+    p.box(WHITE, (-0.02, -0.037, 0), (0.02, 0.037, 0.068))
+
+
+def briefcase(p):
+    p.box(BLACK, (-0.23, -0.17, 0), (0.23, 0.17, 0.06))
+    rot_y(p, (0, 0, 0), 0)
+    p.M = Matrix.Translation((0, -0.17, 0.06)) @ Matrix.Rotation(math.radians(100), 4, "X")
+    p.box(BLACK, (-0.23, 0, 0), (0.23, 0.34, 0.05))
+    p.M = I4
+    for i in range(3):
+        for j in range(2):
+            p.box(MONEY, (-0.2 + i * 0.14, -0.14 + j * 0.15, 0.06), (-0.08 + i * 0.14, -0.01 + j * 0.15, 0.085))
+            p.box(WHITE, (-0.155 + i * 0.14, -0.142 + j * 0.15, 0.06), (-0.125 + i * 0.14, -0.008 + j * 0.15, 0.087))
+    p.box(CHROME, (-0.05, 0.17, 0.02), (0.05, 0.19, 0.04))
+
+
+def star(p):
+    pts = []
+    for i in range(10):
+        r = 0.2 if i % 2 == 0 else 0.085
+        a = PI / 2 + i * PI / 5
+        pts.append((r * math.cos(a), 0.25 + r * math.sin(a)))
+    p.prism(GLOW, pts, -0.025, 0.025, "y")
+
+
+def marker_ring(p):
+    for i in range(20):
+        a = i * 2 * PI / 20
+        p.M = Matrix.Rotation(a, 4, "Z")
+        p.box(GLOW, (1.42, -0.24, 0), (1.5, 0.24, 0.35))
+    p.M = I4
+    flat(p, mat("#ffe680", 0.4, emit=0.6), ring_pts(1.42, 20, PI / 20), 0, 0.01)
+
+
+def checkpoint(p):
+    p.zc(GREY, 0.14, 0, 0.04)
+    p.zc(WHITE, 0.025, 0, 2.2, segs=8)
+    for i in range(4):
+        for j in range(3):
+            p.box(BLACK if (i + j) % 2 else WHITE, (0.025 + i * 0.2, -0.008, 1.6 + j * 0.2), (0.225 + i * 0.2, 0.008, 1.8 + j * 0.2))
+
+
+def roadblock(p):
+    for x in (-0.9, 0.9):
+        p.prism(DGREY, [(-0.3, 0), (0.3, 0), (0.03, 1.0), (-0.03, 1.0)], x - 0.03, x + 0.03, "x")
+    p.box(BLUE, (-1.1, -0.03, 0.62), (1.1, 0.03, 0.95))
+    for i in range(8):
+        p.box(YELLOW if i % 2 else BLUE, (-1.1 + i * 0.275, -0.035, 0.62), (-0.825 + i * 0.275, 0.035, 0.7))
+    p.box(WHITE, (-0.6, -0.036, 0.72), (0.6, 0.036, 0.93))
+    p.text(BLUE, "POLICE", 0.17, (0, 0.04, 0.825), "+y")
+    p.text(BLUE, "POLICE", 0.17, (0, -0.04, 0.825), "-y")
+    for x in (-0.9, 0.9):
+        p.zc(LBLUE, 0.06, 1.0, 1.12, x=x, segs=10)
+
+
+def spike_strip(p):
+    p.box(BLACK, (-1.8, -0.09, 0), (1.8, 0.09, 0.025))
+    for i in range(30):
+        p.cyl(STEEL, 0.012, 0.07, (-1.74 + i * 0.12, 0.03 if i % 2 else -0.03, 0.06), "z", 5, r2=0.001)
+
+
+def cordon(p):
+    for x in (-1.5, 1.5):
+        p.zc(BLACK, 0.16, 0, 0.05, x=x)
+        p.zc(GREY, 0.02, 0, 1.0, x=x, segs=8)
+    for i in range(15):
+        p.box(BLUE if i % 2 else WHITE, (-1.5 + i * 0.2, -0.004, 0.86), (-1.3 + i * 0.2, 0.004, 0.94))
+    p.text(BLUE, "POLICE", 0.055, (0.1, 0.006, 0.9), "+y")
+
+
+def evidence(n):
+    def f(p):
+        p.prism(YELLOW, [(-0.07, 0), (0.07, 0), (0, 0.16)], -0.05, 0.05, "x")
+        p.M = Matrix.Translation((0, 0.036, 0.08)) @ Matrix.Rotation(math.radians(-24), 4, "X")
+        p.text(BLACK, n, 0.09, (0, 0.006, 0), "+y")
+        p.M = I4
+    return f
+
+
+def stunt_ramp(p):
+    p.prism(WOOD, [(-2.0, 0), (2.0, 0), (2.0, 1.2), (0.8, 0.55), (-0.6, 0.15)], -1.5, 1.5, "x")
+    for x in (-1.5, 1.42):
+        p.prism(RED, [(-2.0, 0), (2.0, 0), (2.0, 1.2), (0.8, 0.55), (-0.6, 0.15)], x, x + 0.08, "x")
+    for i in range(4):
+        p.box(WHITE if i % 2 else RED, (-1.42 + i * 0.71, 1.99, 0.0), (-0.71 + i * 0.71, 2.02, 1.2))
+
+
+def barrel(body, band, label=None, lm=WHITE):
+    def f(p):
+        p.zc(body, 0.29, 0, 0.88, segs=16)
+        for z in (0.0, 0.29, 0.58, 0.86):
+            p.zc(band, 0.3, z, z + 0.03, segs=16)
+        p.zc(DGREY, 0.03, 0.88, 0.9, x=0.15, segs=6)
+        if label:
+            p.box(YELLOW, (-0.12, 0.27, 0.36), (0.12, 0.3, 0.56))
+            p.text(lm, label, 0.05, (0, 0.303, 0.46), "+y")
+    return f
+
+
+def gas_cyl(p):
+    p.zc(ORANGE, 0.15, 0.03, 0.5, segs=12)
+    p.zc(DGREY, 0.16, 0, 0.04, segs=12)
+    p.sphere(ORANGE, 0.15, (0, 0, 0.5), (1, 1, 0.5))
+    p.zc(GREY, 0.03, 0.56, 0.64, segs=6)
+    p.zc(DGREY, 0.1, 0.56, 0.66, segs=10, r2=0.1)
+    p.zc(ORANGE, 0.097, 0.57, 0.67, segs=10)
+
+
+def crate(p):
+    p.box(WOOD, (-0.4, -0.4, 0), (0.4, 0.4, 0.8))
+    W2 = mat("#8f6540", 0.8)
+    for s in (-1, 1):
+        for z in (0.0, 0.7):
+            p.box(W2, (-0.42, s * 0.41 - 0.012, z), (0.42, s * 0.41 + 0.012, z + 0.1))
+            p.box(W2, (s * 0.41 - 0.012, -0.42, z), (s * 0.41 + 0.012, 0.42, z + 0.1))
+        for x in (-0.37, 0.37):
+            p.box(W2, (x - 0.05, s * 0.41 - 0.012, 0.1), (x + 0.05, s * 0.41 + 0.012, 0.7))
+            p.box(W2, (s * 0.41 - 0.012, x - 0.05, 0.1), (s * 0.41 + 0.012, x + 0.05, 0.7))
+
+
+def pallet(p, z=0.0):
+    for x in (-0.55, 0, 0.55):
+        p.box(WOOD, (x - 0.05, -0.5, z), (x + 0.05, 0.5, z + 0.1))
+    for i in range(5):
+        p.box(CANVAS, (-0.6, -0.5 + i * 0.225, z + 0.1), (0.6, -0.4 + i * 0.225, z + 0.125))
+
+
+def pallet_bricks(p):
+    pallet(p)
+    for k in range(5):
+        for i in range(5):
+            p.box(BRICK if (i + k) % 2 else mat("#8a3f2e", 0.9), (-0.56 + i * 0.225, -0.46, 0.13 + k * 0.15), (-0.345 + i * 0.225, 0.46, 0.27 + k * 0.15))
+    p.box(BLUE, (-0.58, -0.02, 0.125), (0.58, 0.02, 0.89))
+
+
+def boxes(p):
+    for (x, y, z, w, d, h) in ((0, 0, 0, 0.6, 0.45, 0.4), (0.03, 0.02, 0.4, 0.5, 0.4, 0.35), (-0.02, 0, 0.75, 0.4, 0.3, 0.28), (0.6, 0.05, 0, 0.45, 0.4, 0.45)):
+        p.box(CARD, (x - w / 2, y - d / 2, z), (x + w / 2, y + d / 2, z + h))
+        p.box(CANVAS, (x - w / 2 - 0.002, y - 0.03, z), (x + w / 2 + 0.002, y + 0.03, z + h + 0.002))
+
+
+def container(col):
+    def f(p):
+        p.box(col, (-3.03, -1.22, 0.1), (3.03, 1.22, 2.59))
+        for i in range(30):
+            x = -2.9 + i * 0.2
+            for s in (-1, 1):
+                p.box(col, (x, s * 1.22 - 0.02, 0.25), (x + 0.1, s * 1.22 + 0.02, 2.45))
+        for x in (-3.0, 3.0):
+            for y in (-1.19, 1.19):
+                p.box(DGREY, (x - 0.06, y - 0.06, 0), (x + 0.06, y + 0.06, 2.62))
+        for y in (-0.6, -0.2, 0.2, 0.6):
+            p.zc(GREY, 0.02, 0.2, 2.5, x=3.05, y=y, segs=6)
+        p.box(DGREY, (3.03, -0.01, 0.15), (3.06, 0.01, 2.55))
+        p.text(WHITE, "CARGO", 0.5, (0, 1.245, 1.9), "+y")
+    return f
+
+
+def dumpster(p):
+    p.prism(MGREEN, [(-0.95, 0.15), (0.95, 0.15), (1.05, 1.15), (-1.05, 1.15)], -0.6, 0.6, "y")
+    p.M = Matrix.Translation((0, 0, 1.15)) @ Matrix.Rotation(math.radians(6), 4, "X")
+    p.box(BLACK, (-1.08, -0.63, 0), (1.08, 0.63, 0.05))
+    p.M = I4
+    for x in (-0.8, 0.8):
+        for y in (-0.5, 0.5):
+            p.cyl(BLACK, 0.08, 0.05, (x, y, 0.08), "x", 8)
+    for x in (-1.08, 1.02):
+        p.box(DGREY, (x, -0.2, 0.85), (x + 0.06, 0.2, 0.95))
+
+
+def tyres(p):
+    for i in range(4):
+        p.zc(TYRE, 0.32, i * 0.21, i * 0.21 + 0.2, x=(i % 2) * 0.03, segs=14)
+        p.zc(BLACK, 0.19, i * 0.21 + 0.005, i * 0.21 + 0.203, x=(i % 2) * 0.03, segs=10)
+
+
+def traffic_barrel(p):
+    p.zc(BLACK, 0.34, 0, 0.08, segs=12)
+    for i in range(5):
+        p.zc(WHITE if i % 2 else ORANGE, 0.27 - i * 0.012, 0.08 + i * 0.19, 0.27 + i * 0.19, segs=12, r2=0.26 - i * 0.012)
+
+
+def water_barrier(p):
+    for i in range(4):
+        m = WHITE if i % 2 else RED
+        p.prism(m, [(-0.25, 0), (0.25, 0), (0.12, 0.45), (0.1, 0.8), (-0.1, 0.8), (-0.12, 0.45)], -1.0 + i * 0.5, -0.5 + i * 0.5, "x")
+
+
+def jersey(p):
+    p.prism(CONC, [(-0.3, 0), (0.3, 0), (0.3, 0.08), (0.14, 0.3), (0.08, 0.81), (-0.08, 0.81), (-0.14, 0.3), (-0.3, 0.08)], -1.5, 1.5, "x")
+
+
+def sandbags(p):
+    for k in range(4):
+        n = 5 - (k % 2)
+        for i in range(n):
+            p.sphere(CANVAS, 0.25, (-1.0 + i * 0.5 + (k % 2) * 0.25, 0, 0.1 + k * 0.18), (1, 0.6, 0.42), 8, 5)
+
+
+def brazier(p):
+    p.zc(DGREY, 0.28, 0.25, 0.85, segs=12)
+    for a in range(3):
+        p.M = Matrix.Rotation(a * 2 * PI / 3, 4, "Z")
+        p.box(DGREY, (0.2, -0.02, 0), (0.24, 0.02, 0.3))
+        for z in (0.4, 0.55, 0.7):
+            p.box(FIRE, (0.25, -0.05, z), (0.285, 0.05, z + 0.06))
+    p.M = I4
+    for (x, y, h) in ((0, 0, 0.5), (0.1, 0.05, 0.32), (-0.1, 0.04, 0.36), (0.02, -0.11, 0.28)):
+        p.zc(FIRE, 0.1, 0.8, 0.85 + h, x=x, y=y, segs=6, r2=0.005)
+
+
+def ticket_machine(p):
+    p.box(DGREY, (-0.2, -0.15, 0), (0.2, 0.15, 0.1))
+    p.box(mat("#2a2f55", 0.5), (-0.22, -0.16, 0.1), (0.22, 0.16, 1.6))
+    p.box(YELLOW, (-0.22, 0.16, 1.35), (0.22, 0.166, 1.55))
+    p.text(BLACK, "PAY HERE", 0.07, (0, 0.169, 1.45), "+y")
+    p.box(SCREEN, (-0.13, 0.16, 1.1), (0.13, 0.166, 1.28))
+    p.box(BLACK, (-0.1, 0.16, 0.75), (0.1, 0.166, 0.82))
+    for i in range(3):
+        p.cyl(GREEN if i == 0 else GREY, 0.025, 0.02, (-0.1 + i * 0.1, 0.165, 0.98), "y", 8)
+    p.box(BLUE, (-0.24, -0.02, 1.62), (0.24, 0.02, 2.0))
+    p.text(WHITE, "P", 0.3, (0, 0.023, 1.81), "+y")
+
+
+def safe(p):
+    p.box(DGREY, (-0.35, -0.3, 0), (0.35, 0.3, 0.9))
+    p.box(mat("#55595e", 0.45, 0.6), (-0.3, 0.3, 0.06), (0.3, 0.33, 0.84))
+    p.cyl(CHROME, 0.08, 0.04, (0, 0.34, 0.5), "y", 16)
+    p.cyl(BLACK, 0.05, 0.02, (0, 0.365, 0.5), "y", 12)
+    p.box(CHROME, (0.14, 0.33, 0.47), (0.25, 0.36, 0.53))
+    for z in (0.2, 0.74):
+        p.zc(CHROME, 0.02, z - 0.05, z + 0.05, x=-0.32, y=0.31, segs=6)
+
+
+def cit_box(p):
+    p.box(mat("#2b4f8a", 0.5), (-0.22, -0.09, 0), (0.22, 0.09, 0.32))
+    p.box(DGREY, (-0.23, -0.1, 0.27), (0.23, 0.1, 0.29))
+    p.box(BLACK, (-0.07, -0.015, 0.32), (0.07, 0.015, 0.37))
+    p.box(LRED, (0.14, 0.09, 0.2), (0.18, 0.096, 0.24))
+    p.text(WHITE, "CASH", 0.08, (-0.03, 0.093, 0.13), "+y")
+
+
+def duffel(p):
+    p.cyl(BLACK, 0.17, 0.7, (0, 0, 0.17), "x", 10)
+    p.box(DGREY, (-0.3, -0.01, 0.335), (0.3, 0.01, 0.345))
+    for x in (-0.15, 0.15):
+        p.box(DGREY, (x - 0.02, -0.18, 0.1), (x + 0.02, 0.18, 0.36))
+    p.box(MONEY, (0.36, -0.06, 0.12), (0.4, 0.06, 0.2))
+
+
+# ---- street extras
+def gantry(p):
+    for x in (-8.5, 8.5):
+        p.box(GREY, (x - 0.2, -0.2, 0), (x + 0.2, 0.2, 6.6))
+        p.box(CONC, (x - 0.5, -0.5, 0), (x + 0.5, 0.5, 0.6))
+    for z in (5.9, 6.5):
+        p.box(GREY, (-8.5, -0.25, z), (8.5, -0.15, z + 0.1))
+        p.box(GREY, (-8.5, 0.15, z), (8.5, 0.25, z + 0.1))
+    for i in range(17):
+        p.box(GREY, (-8.5 + i, -0.22, 5.9), (-8.45 + i, 0.22, 6.6))
+    for x, lines, num in ((-4.0, ["The NORTH", "Leeds"], "M1"), (4.0, ["The SOUTH", "London"], "M1")):
+        p.box(WHITE, (x - 3.2, 0.25, 5.3), (x + 3.2, 0.3, 7.3))
+        p.box(MBLUE, (x - 3.12, 0.3, 5.38), (x + 3.12, 0.31, 7.22))
+        p.text(WHITE, num, 0.5, (x - 2.2, 0.315, 6.75), "+y")
+        for i, t in enumerate(lines):
+            p.text(WHITE, t, 0.42, (x + 0.6, 0.315, 6.8 - i * 0.6), "+y")
+        arrow(p, WHITE, (x - 2.2, 0.315, 5.85), 180, L=0.7, w=0.12, y=0.006)
+    for x in (-5.5, -1.8, 1.8, 5.5):
+        p.box(BLACK, (x - 0.5, 0.25, 4.5), (x + 0.5, 0.35, 5.25))
+        p.text(AMBER, "50", 0.45, (x, 0.355, 4.87), "+y")
+
+
+def sos_phone(p):
+    p.zc(GREY, 0.05, 0, 1.0, segs=8)
+    p.box(ORANGE, (-0.2, -0.15, 0.9), (0.2, 0.15, 1.6))
+    p.box(BLACK, (-0.14, 0.15, 1.0), (0.14, 0.155, 1.3))
+    p.text(BLACK, "SOS", 0.13, (0, 0.155, 1.45), "+y")
+
+
+def crash_barrier(p):
+    for x in (-1.6, 0, 1.6):
+        p.box(GREY, (x - 0.04, -0.03, 0), (x + 0.04, 0.03, 0.75))
+    p.prism(STEEL, [(0.03, 0.42), (0.09, 0.47), (0.05, 0.56), (0.09, 0.65), (0.03, 0.7), (0.03, 0.66), (0.06, 0.64), (0.03, 0.56), (0.06, 0.48), (0.03, 0.46)], -2.0, 2.0, "x")
+
+
+def chevrons(p):
+    for x in (-1.0, 1.0):
+        p.zc(GREY, 0.04, 0, 1.6, x=x, y=-0.05, segs=8)
+    p.box(BLACK, (-1.5, -0.012, 0.9), (1.5, 0.012, 1.6))
+    for i in range(4):
+        x = -1.35 + i * 0.75
+        p.prism(WHITE, [(x, 0.95), (x + 0.3, 0.95), (x + 0.6, 1.25), (x + 0.3, 1.55), (x, 1.55), (x + 0.3, 1.25)], 0.012, 0.018, "y")
+
+
+def temp_light(p):
+    p.box(YELLOW, (-0.35, -0.3, 0), (0.35, 0.3, 0.45))
+    for x in (-0.3, 0.3):
+        p.cyl(BLACK, 0.1, 0.06, (x, -0.33, 0.1), "y", 8)
+    p.zc(GREY, 0.035, 0.45, 2.0, segs=8)
+    p.box(BLACK, (-0.14, -0.08, 2.0), (0.14, 0.08, 2.8))
+    for i, m in enumerate((LGREEN, mat("#5a3a08", 0.5), mat("#4a0c0c", 0.5))):
+        p.cyl(m, 0.085, 0.02, (0, 0.085, 2.14 + i * 0.26), "y", 12)
+    p.box(DGREY, (-0.2, -0.01, 2.85), (0.2, 0.01, 3.1))
+
+
+def frame_sign(txt_lines, bg=RED, tm=WHITE, w=1.05, h=0.75, arrow_deg=None):
+    def f(p):
+        for x in (-w / 2 + 0.05, w / 2 - 0.05):
+            for s in (-1, 1):
+                p.M = Matrix.Translation((x, 0, h + 0.3)) @ Matrix.Rotation(math.radians(s * 16), 4, "X")
+                p.box(GREY, (-0.015, -0.015, -h - 0.31), (0.015, 0.015, 0))
+        p.M = Matrix.Rotation(math.radians(-16), 4, "X") @ Matrix.Translation((0, 0.105, 0))
+        p.M = Matrix.Translation((0, 0, h + 0.3)) @ Matrix.Rotation(math.radians(-16), 4, "X") @ Matrix.Translation((0, 0.02, -h - 0.05))
+        p.box(bg, (-w / 2, 0, 0), (w / 2, 0.012, h))
+        p.box(WHITE if bg is RED else BLACK, (-w / 2, 0.0, 0), (w / 2, 0.013, 0.02))
+        n = len(txt_lines)
+        for i, t in enumerate(txt_lines):
+            p.text(tm, t, min(0.2, 0.8 * w / max(len(t), 1) * 1.5), (0, 0.016, h - (i + 1) * h / (n + 1) + (0.08 if arrow_deg is not None else 0)), "+y")
+        if arrow_deg is not None:
+            sM = p.M.copy()
+            p.M = sM @ Matrix.Translation((0, 0.016, 0.16)) @ Matrix.Rotation(math.radians(arrow_deg), 4, "Y")
+            p.box(tm, (-0.03, -0.004, -0.2), (0.03, 0.004, 0.1))
+            p.prism(tm, [(-0.1, 0.08), (0.1, 0.08), (0, 0.22)], -0.004, 0.004, "y")
+        p.M = I4
+        p.sphere(CANVAS, 0.18, (0, -0.1, 0.06), (1.4, 0.8, 0.4), 8, 5)
+    return f
+
+
+def cone_lamp(p):
+    cone(p)
+    p.zc(DGREY, 0.035, 0.55, 0.62, segs=6)
+    p.cyl(AMBER, 0.08, 0.06, (0, 0, 0.7), "y", 12)
+
+
+def wall_lamp(p):
+    p.box(DGREY, (-0.08, -0.03, 2.9), (0.08, 0, 3.3))
+    p.box(BLACK, (-0.02, 0, 3.2), (0.02, 0.7, 3.24))
+    rot_y(p, (0, 0, 0), 0)
+    p.M = Matrix.Translation((0, 0, 2.95)) @ Matrix.Rotation(math.radians(-22), 4, "X")
+    p.box(BLACK, (-0.012, 0, 0), (0.012, 0.6, 0.02))
+    p.M = I4
+    p.zc(BLACK, 0.16, 3.08, 3.2, y=0.66, segs=6, r2=0.03)
+    p.zc(HEAD, 0.09, 2.82, 3.08, y=0.66, segs=6, r2=0.14)
+    p.zc(BLACK, 0.1, 2.79, 2.82, y=0.66, segs=6)
+
+
+def hang_sign(p):
+    p.box(BLACK, (-0.06, -0.03, 2.9), (0.06, 0, 3.3))
+    p.box(BLACK, (-0.015, 0, 3.2), (0.015, 0.95, 3.23))
+    for y in (0.2, 0.85):
+        p.box(BLACK, (-0.006, y, 3.1), (0.006, y + 0.012, 3.2))
+    p.box(mat("#22364f", 0.6), (-0.02, 0.12, 2.6), (0.02, 0.93, 3.1))
+    for s, fc in ((1, "+x"), (-1, "-x")):
+        p.text(GOLD, "SHOP", 0.2, (s * 0.023, 0.525, 2.85), fc)
+
+
+def shop_awning(p):
+    for i in range(10):
+        m = WHITE if i % 2 else MGREEN
+        x = -2.0 + i * 0.4
+        p.prism(m, [(0, 3.0), (1.2, 2.5), (1.2, 2.32), (1.17, 2.32), (1.17, 2.47), (0, 2.96)], x, x + 0.4, "x")
+    p.box(DGREY, (-2.02, -0.03, 2.95), (2.02, 0, 3.05))
+    for x in (-1.98, 1.98):
+        p.M = Matrix.Translation((x, 0, 2.3)) @ Matrix.Rotation(math.radians(9), 4, "X")
+        p.box(GREY, (-0.012, 0, 0), (0.012, 1.2, 0.02))
+    p.M = I4
+
+
+def h_plate(p):
+    p.box(CONC, (-0.06, -0.04, 0), (0.06, 0.04, 0.75))
+    p.box(YELLOW, (-0.16, 0.04, 0.42), (0.16, 0.05, 0.76))
+    p.box(BLACK, (-0.1, 0.05, 0.47), (-0.06, 0.056, 0.71))
+    p.box(BLACK, (0.06, 0.05, 0.47), (0.1, 0.056, 0.71))
+    p.box(BLACK, (-0.1, 0.05, 0.57), (0.1, 0.056, 0.61))
+    p.text(BLACK, "100", 0.05, (0, 0.058, 0.67), "+y")
+    p.text(BLACK, "3", 0.05, (0, 0.058, 0.51), "+y")
+
+
+def plate_sign(lines, bg, tm, w=0.7, h=0.5, z=2.0, top=None):
+    def f(p):
+        sign_post(p, z + h)
+        p.box(bg, (-w / 2, 0.03, z), (w / 2, 0.05, z + h))
+        n = len(lines)
+        for i, t in enumerate(lines):
+            p.text(tm, t, min(0.14, w / max(len(t), 1) * 1.3), (0, 0.053, z + h - (i + 1) * h / (n + 1)), "+y")
+        if top:
+            top(p, z + h)
+    return f
+
+
+def bus_totem(p):
+    p.box(DGREY, (-0.3, -0.08, 0), (0.3, 0.08, 0.1))
+    p.box(RED, (-0.27, -0.06, 0.1), (0.27, 0.06, 2.4))
+    p.box(WHITE, (-0.22, 0.06, 0.9), (0.22, 0.066, 1.9))
+    for i in range(9):
+        p.box(DGREY, (-0.18, 0.066, 1.0 + i * 0.09), (0.18, 0.069, 1.03 + i * 0.09))
+    p.text(WHITE, "BUS", 0.16, (0, 0.063, 2.2), "+y")
+    p.text(WHITE, "TIMES", 0.09, (0, 0.063, 2.02), "+y")
+
+
+def bus_display(p):
+    p.zc(GREY, 0.045, 0, 2.9, segs=8)
+    p.box(BLACK, (-0.1, -0.06, 2.4), (0.9, 0.06, 2.9))
+    for i, t in enumerate(("12 City 2 min", "7 Station 9 min", "X5 Airport due")):
+        p.text(AMBER, t, 0.085, (0.4, 0.063, 2.78 - i * 0.13), "+y")
+
+
+def tram_shelter(p):
+    for x in (-2.8, 0, 2.8):
+        p.box(DGREY, (x - 0.05, -0.65, 0), (x + 0.05, -0.55, 2.6))
+        p.box(DGREY, (x - 0.04, -0.65, 2.5), (x + 0.04, 1.0, 2.58))
+    p.box(mat("#9fc4d6", 0.1), (-3.0, -0.8, 2.6), (3.0, 1.1, 2.64))
+    p.box(GLASS, (-2.75, -0.61, 0.3), (2.75, -0.59, 2.3))
+    p.box(GREY, (-2.0, -0.5, 0.45), (2.0, -0.15, 0.5))
+    for x in (-1.8, 1.8):
+        p.box(DGREY, (x - 0.03, -0.45, 0), (x + 0.03, -0.2, 0.45))
+    p.box(MBLUE, (-3.0, 1.08, 2.4), (3.0, 1.12, 2.64))
+    p.text(WHITE, "TRAM STOP", 0.16, (0, 1.123, 2.52), "+y")
+    p.box(BLACK, (1.2, -0.58, 1.3), (2.4, -0.55, 1.9))
+    p.text(AMBER, "City 3 min", 0.12, (1.8, -0.547, 1.6), "+y")
+
+
+def tram_pole(p):
+    p.zc(DGREY, 0.11, 0, 7.5, segs=10, r2=0.08)
+    p.zc(DGREY, 0.16, 0, 0.5, segs=10)
+    p.box(DGREY, (0, -0.03, 6.3), (3.2, 0.03, 6.36))
+    p.M = Matrix.Translation((0, 0, 7.3)) @ Matrix.Rotation(math.radians(17.5), 4, "Y")
+    p.box(DGREY, (0, -0.01, -0.01), (3.3, 0.01, 0.01))
+    p.M = I4
+    p.box(BROWN, (2.95, -0.04, 6.0), (3.05, 0.04, 6.3))
+    p.cyl(mat("#b56a2a", 0.4, 0.8), 0.012, 6.0, (3.0, 0, 5.98), "y", 5)
+
+
+def metro_totem(p):
+    p.zc(DGREY, 0.07, 0, 3.4, segs=10)
+    p.box(YELLOW, (-0.4, -0.06, 3.0), (0.4, 0.06, 3.8))
+    for s, fc in ((1, "+y"), (-1, "-y")):
+        p.text(BLACK, "M", 0.6, (0, s * 0.063, 3.4), fc)
+    p.box(BLACK, (-0.4, -0.065, 2.7), (0.4, 0.065, 2.98))
+    p.text(WHITE, "METRO", 0.15, (0, 0.068, 2.84), "+y")
+
+
+def wand(p):
+    p.zc(BLACK, 0.1, 0, 0.04, segs=10)
+    p.zc(ORANGE, 0.04, 0.04, 0.8, segs=8)
+    for z in (0.45, 0.62):
+        p.zc(WHITE, 0.042, z, z + 0.09, segs=8)
+
+
+def planter_bollard(p):
+    p.zc(DGREY, 0.45, 0, 0.75, segs=12, r2=0.5)
+    p.zc(mat("#3a2a1c", 0.9), 0.46, 0.72, 0.76, segs=12)
+    for (x, y, r) in ((0, 0, 0.3), (0.2, 0.1, 0.2), (-0.2, -0.1, 0.22), (0.05, -0.22, 0.18)):
+        p.sphere(LEAF, r, (x, y, 0.85 + r * 0.5), (1, 1, 0.8), 8, 5)
+    for (x, y, m) in ((0.25, 0.2, PINK), (-0.28, 0.1, YELLOW), (0.0, -0.33, RED), (-0.1, 0.3, PINK)):
+        p.sphere(m, 0.06, (x, y, 1.0), (1, 1, 1), 6, 4)
+
+
+def hvm(p):
+    for i in range(4):
+        x = -1.8 + i * 1.2
+        p.zc(STEEL, 0.1, 0, 1.0, x=x, segs=12)
+        p.zc(BLACK, 0.102, 0.82, 0.88, x=x, segs=12)
+        p.zc(STEEL, 0.11, 1.0, 1.02, x=x, segs=12)
+        p.zc(DGREY, 0.16, 0, 0.02, x=x, segs=12)
+
+
+def cobble_patch(p):
+    p.box(mat("#55514a", 0.95), (-2, -2, 0), (2, 2, 0.03))
+    for i in range(16):
+        for j in range(16):
+            o = 0.06 if j % 2 else 0
+            p.box(COBBLE if (i * 7 + j * 3) % 4 else STONE, (-1.98 + i * 0.25 + o - 0.03 * (j % 2), -1.98 + j * 0.25, 0.03), (-1.78 + i * 0.25 + o - 0.03 * (j % 2), -1.78 + j * 0.25, 0.05))
+
+
+def slab_patch(p):
+    p.box(DGREY, (-2, -2, 0), (2, 2, 0.03))
+    for i in range(7):
+        for j in range(7):
+            o = 0.3 if j % 2 else 0
+            x0, x1 = max(-2, -2.3 + i * 0.6 + o + 0.01), min(2, -1.7 + i * 0.6 + o - 0.01)
+            if x1 > x0:
+                p.box(PAVE if (i + j) % 3 else mat("#aaa79f", 0.9), (x0, -2 + j * 0.5714 + 0.01, 0.03), (x1, -2 + (j + 1) * 0.5714 - 0.01, 0.05))
+
+
+def dashes(p, y0, y1, x=0.0, along="y", L=2.0, gap=1.33):
+    y = y0 + gap / 2
+    while y + L <= y1 + 1e-6:
+        if along == "y":
+            p.box(WHITE, (x - 0.05, y, 0.02), (x + 0.05, y + L, 0.024))
+        else:
+            p.box(WHITE, (y, x - 0.05, 0.02), (y + L, x + 0.05, 0.024))
+        y += L + gap
+
+
+def road_straight(p):
+    p.box(TARMAC, (-3.65, -5, 0), (3.65, 5, 0.02))
+    dashes(p, -5, 5)
+
+
+def road_t(p):
+    p.box(TARMAC, (-3.65, -5, 0), (3.65, 5, 0.02))
+    p.box(TARMAC, (3.65, -3.65, 0), (5, 3.65, 0.02))
+    dashes(p, -5, 5)
+    for k in range(6):
+        for dx in (0, 0.25):
+            p.box(WHITE, (3.7 + dx, -3.5 + k * 1.2, 0.02), (3.85 + dx, -2.9 + k * 1.2, 0.024))
+
+
+def road_x(p):
+    p.box(TARMAC, (-3.65, -5, 0), (3.65, 5, 0.02))
+    p.box(TARMAC, (3.65, -3.65, 0), (5, 3.65, 0.02))
+    p.box(TARMAC, (-5, -3.65, 0), (-3.65, 3.65, 0.02))
+    for s in (-1, 1):
+        for k in range(6):
+            p.box(WHITE, (s * 3.75 - 0.08, -3.5 + k * 1.2, 0.02), (s * 3.75 + 0.08, -2.9 + k * 1.2, 0.024))
+        p.box(WHITE, (-0.05, s * 4.9 - 0.1 * s - 0.6, 0.02), (0.05, s * 4.9 - 0.1 * s + 0.6 if s < 0 else s * 4.9, 0.024))
+
+
+def road_bend(p):
+    def arc(r, n=12):
+        return [(5 + r * math.cos(PI - i * PI / 2 / n), -5 + r * math.sin(PI - i * PI / 2 / n)) for i in range(n + 1)]
+    flat(p, TARMAC, arc(8.65) + list(reversed(arc(1.35))), 0, 0.02)
+    a = arc(5.0, 12)
+    for i in range(0, 12, 2):
+        (x0, y0), (x1, y1) = a[i], a[i + 1]
+        dx, dy = x1 - x0, y1 - y0
+        L = math.hypot(dx, dy)
+        nx, ny = -dy / L * 0.05, dx / L * 0.05
+        flat(p, WHITE, [(x0 + nx, y0 + ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny), (x0 - nx, y0 - ny)], 0.02, 0.024)
+
+
+def pave_tile(p):
+    p.box(CONC, (-0.15, -5, 0), (0, 5, 0.14))
+    p.box(mat("#8f8d86", 0.9), (0, -5, 0), (2.4, 5, 0.1))
+    for i in range(4):
+        for j in range(16):
+            o = 0.3 if i % 2 else 0
+            y0, y1 = max(-5, -5.3 + j * 0.667 + o + 0.008), min(5, -4.633 + j * 0.667 + o - 0.008)
+            if y1 > y0:
+                p.box(PAVE, (0.008 + i * 0.6, y0, 0.1), (0.592 + i * 0.6, y1, 0.14))
+    for j in range(11):
+        p.box(DGREY, (-0.15, -5 + j * 0.909 - 0.004, 0.141), (0, -5 + j * 0.909 + 0.004, 0.142)) if 0 < j < 11 else None
+
+
+def cycle_tile(p):
+    p.box(CYC, (-0.9, -5, 0), (0.9, 5, 0.02))
+    for x in (-0.85, 0.85):
+        p.box(WHITE, (x - 0.05, -5, 0.02), (x + 0.05, 5, 0.024))
+    p.M = Matrix.Rotation(-PI / 2, 4, "X") @ Matrix.Translation((0, -0.036, 0)) @ Matrix.Diagonal((3.5, 1, 3.5, 1)) @ Matrix.Translation((0, 0, -2.02))
+    bike(p, 0, 2.0, WHITE)
+    p.M = I4
+
+
+# ---- pub / shop
+def beer_table(p):
+    p.box(WOOD, (-0.9, -0.38, 0.72), (0.9, 0.38, 0.77))
+    for s in (-1, 1):
+        p.box(WOOD, (-0.9, s * 0.72 - 0.14, 0.43), (0.9, s * 0.72 + 0.14, 0.47))
+        for x in (-0.7, 0.7):
+            p.prism(WOOD, [(s * 0.8, 0), (s * 0.7, 0), (s * 0.25, 0.72), (s * 0.35, 0.72)], x - 0.03, x + 0.03, "x")
+    for x in (-0.7, 0.7):
+        p.box(WOOD, (x - 0.03, -0.82, 0.38), (x + 0.03, 0.82, 0.43))
+    p.zc(GREY, 0.025, 0, 2.3, segs=8)
+    p.zc(GREEN, 1.3, 2.0, 2.35, segs=8, r2=0.03)
+    p.zc(WHITE, 1.31, 1.95, 2.0, segs=8)
+    for (x, y) in ((0.4, 0.1), (-0.5, -0.15)):
+        p.zc(mat("#d9a11e", 0.2), 0.04, 0.77, 0.9, x=x, y=y, segs=8)
+        p.zc(WHITE, 0.04, 0.9, 0.92, x=x, y=y, segs=8)
+
+
+def keg(p):
+    p.zc(STEEL, 0.2, 0.03, 0.55, segs=14)
+    for z in (0.0, 0.2, 0.36, 0.55):
+        p.zc(STEEL, 0.21, z, z + 0.04, segs=14)
+    p.zc(DGREY, 0.035, 0.56, 0.6, segs=8)
+
+
+def blackboard(p):
+    for s in (-1, 1):
+        p.M = Matrix.Translation((0, 0, 1.1)) @ Matrix.Rotation(math.radians(s * 14), 4, "X")
+        p.box(WOOD, (-0.36, -0.015, -1.13), (0.36, 0.015, 0))
+        p.box(BLACK, (-0.31, -s * 0.016 - 0.004, -1.05), (0.31, -s * 0.016 + 0.004, -0.08))
+    p.M = Matrix.Translation((0, 0, 1.1)) @ Matrix.Rotation(math.radians(-14), 4, "X")
+    for i, (t, sz) in enumerate((("TODAY", 0.11), ("PIE & CHIPS", 0.065), ("SUNDAY ROAST", 0.06), ("REAL ALE", 0.085), ("QUIZ THU 8PM", 0.06))):
+        p.text(CREAM if i % 2 else YELLOW, t, sz, (0, 0.023, -0.22 - i * 0.18), "+y")
+    p.M = I4
+
+
+def heater(p):
+    p.zc(DGREY, 0.23, 0, 0.75, segs=10, r2=0.2)
+    p.zc(STEEL, 0.035, 0.75, 1.95, segs=8)
+    p.zc(FIRE, 0.1, 1.95, 2.15, segs=10)
+    p.zc(STEEL, 0.11, 1.93, 1.96, segs=10)
+    p.zc(STEEL, 0.42, 2.15, 2.25, segs=12, r2=0.1)
+
+
+def ice_cream_sign(p):
+    p.zc(BLUE, 0.25, 0, 0.12, segs=10, r2=0.2)
+    p.zc(WHITE, 0.03, 0.12, 0.7, segs=8)
+    p.cyl(mat("#d9a55a", 0.8), 0.18, 0.7, (0, 0, 1.0), "z", 10, r2=0.02) if False else p.zc(mat("#d9a55a", 0.8), 0.02, 0.65, 1.3, segs=10, r2=0.19)
+    p.sphere(WHITE, 0.2, (0, 0, 1.36), (1, 1, 0.8))
+    p.sphere(WHITE, 0.15, (0, 0, 1.55), (1, 1, 0.8))
+    p.zc(WHITE, 0.09, 1.62, 1.8, segs=8, r2=0.01)
+    p.M = Matrix.Translation((0.06, 0, 1.55)) @ Matrix.Rotation(math.radians(25), 4, "Y")
+    p.box(BROWN, (-0.02, -0.02, 0), (0.02, 0.02, 0.3))
+    p.M = I4
+    p.box(PINK, (-0.3, 0.18, 0.2), (0.3, 0.2, 0.42))
+    p.text(WHITE, "ICES", 0.14, (0, 0.203, 0.31), "+y")
+
+
+def fruit_crates(p):
+    cols = (RED, ORANGE, YELLOW, mat("#7fbf3a", 0.6), PURPLE, mat("#d94a2a", 0.6))
+    for i in range(3):
+        for k in range(2):
+            x, y, z = -0.66 + i * 0.66, k * 0.32, k * 0.3
+            p.M = Matrix.Translation((x, y, z + 0.25)) @ Matrix.Rotation(math.radians(-18), 4, "X")
+            p.box(mat("#2f6b3a", 0.7) if (i + k) % 2 else WOOD, (-0.3, -0.2, 0), (0.3, 0.2, 0.16))
+            c = cols[i * 2 + k]
+            for a in range(4):
+                for b in range(3):
+                    p.sphere(c, 0.065, (-0.21 + a * 0.14, -0.12 + b * 0.12, 0.17), (1, 1, 1), 6, 4)
+    p.M = I4
+    p.box(DGREY, (-0.98, -0.2, 0), (0.98, 0.55, 0.22))
+    p.box(DGREY, (-0.98, 0.2, 0.22), (0.98, 0.55, 0.5))
+
+
+def baskets(p):
+    p.box(DGREY, (-0.25, -0.18, 0), (0.25, 0.18, 0.06))
+    for k in range(6):
+        z = 0.06 + k * 0.07
+        p.prism(RED if k % 2 else mat("#d8262e", 0.5), [(-0.2, z), (0.2, z), (0.23, z + 0.2), (-0.23, z + 0.2)], -0.15, 0.15, "y") if k == 5 else p.box(RED, (-0.23, -0.16, z + 0.14), (0.23, 0.16, z + 0.2))
+    p.box(BLACK, (-0.15, -0.01, 0.62), (0.15, 0.01, 0.64))
+    for x in (-0.15, 0.15):
+        p.box(BLACK, (x - 0.008, -0.01, 0.6), (x + 0.008, 0.01, 0.64))
+
+
+def trolley_bay(p):
+    for x in (-0.7, 0.7):
+        for y in (-1.5, 1.5):
+            p.zc(GREY, 0.03, 0, 2.1, x=x, y=y, segs=6)
+        p.box(GREY, (x - 0.02, -1.5, 0.5), (x + 0.02, 1.5, 0.54))
+        p.box(GREY, (x - 0.02, -1.5, 1.0), (x + 0.02, 1.5, 1.04))
+    p.cyl(mat("#9fc4d6", 0.1), 0.75, 3.1, (0, 0, 2.05), "y", 12)
+    p.box(GREEN, (-0.7, 1.5, 1.6), (0.7, 1.54, 2.0))
+    p.text(WHITE, "TROLLEYS", 0.16, (0, 1.543, 1.8), "+y")
+    for k in range(4):
+        y = -1.2 + k * 0.28
+        p.prism(STEEL, [(y, 0.45), (y + 0.75, 0.5), (y + 0.8, 0.95), (y - 0.05, 0.95)], -0.25, 0.25, "x")
+        p.box(RED, (-0.27, y - 0.1, 0.98), (0.27, y - 0.06, 1.02))
+        p.box(DGREY, (-0.22, y, 0.1), (0.22, y + 0.7, 0.14))
+        for x in (-0.2, 0.2):
+            p.cyl(BLACK, 0.05, 0.03, (x, y + 0.05, 0.05), "x", 6)
+
+
+def build2():
+    for n, f in (("pistol pickup", g_pistol), ("shotgun pickup", g_shotgun), ("rifle pickup", g_rifle), ("baseball bat pickup", g_bat),
+                 ("cricket bat pickup", g_cricket), ("crowbar pickup", g_crowbar)):
+        st(n, f, "weapon pickup, lies along x, real size")
+    st("ammo box", ammo_box)
+    st("health kit", health_kit)
+    st("body armour vest", armour)
+    st("cash bundle", cash)
+    st("briefcase of cash", briefcase)
+    st("wanted star token", star, "emissive, spin about z")
+    st("mission marker ring", marker_ring, "3 m diameter, emissive")
+    st("checkpoint flag", checkpoint)
+    st("police roadblock barrier", roadblock)
+    st("spike strip", spike_strip)
+    st("police cordon tape", cordon)
+    st("evidence marker", evidence("1"))
+    st("stunt ramp", stunt_ramp, "drive up +y, 1.2 m lip")
+    st("explosive red barrel", barrel(RED, DGREY, "FLAMMABLE", BLACK))
+    st("oil drum", barrel(mat("#2a5d8a", 0.5), DGREY))
+    st("gas cylinder", gas_cyl)
+    st("wooden crate", crate)
+    st("pallet", pallet)
+    st("pallet of bricks", pallet_bricks)
+    st("cardboard box stack", boxes)
+    st("shipping container blue", container(mat("#24507a", 0.6)), "20 ft")
+    st("shipping container red", container(mat("#8a2a22", 0.6)), "20 ft")
+    st("dumpster", dumpster)
+    st("tyre stack", tyres)
+    st("traffic barrel", traffic_barrel)
+    st("water filled barrier", water_barrier)
+    st("concrete jersey barrier", jersey)
+    st("sandbag wall", sandbags)
+    st("burning brazier", brazier)
+    st("parking ticket machine", ticket_machine)
+    st("safe", safe)
+    st("cash in transit box", cit_box)
+    st("getaway duffel bag", duffel)
+    st("motorway gantry", gantry, "spans 17 m")
+    st("motorway emergency phone", sos_phone)
+    st("crash barrier section", crash_barrier, "4 m")
+    st("chevron bend sign", chevrons)
+    st("temporary traffic light", temp_light)
+    st("road closed sign", frame_sign(["ROAD", "CLOSED"]))
+    st("diversion sign", frame_sign(["DIVERSION"], YELLOW, BLACK, arrow_deg=-90))
+    st("cone with lamp", cone_lamp)
+    st("street lamp wall bracket", wall_lamp, "mount on wall at y=0")
+    st("hanging shop sign bracket", hang_sign, "mount on wall at y=0")
+    st("shop awning", shop_awning, "mount on wall at y=0, 4 m wide")
+    st("fire hydrant marker", h_plate)
+    st("grit lorry warning sign", frame_sign(["GRITTING", "IN PROGRESS"], YELLOW, BLACK))
+    st("taxi rank sign", plate_sign(["TAXIS", "RANK"], YELLOW, BLACK))
+    st("bus timetable totem", bus_totem)
+    st("real time bus display", bus_display)
+    st("tram stop shelter", tram_shelter)
+    st("tram overhead pole", tram_pole)
+    st("metro station totem", metro_totem)
+    st("cycle lane wand", wand)
+    st("planter bollard", planter_bollard)
+    st("steel security bollards", hvm)
+    st("cobble patch", cobble_patch, "4 m square")
+    st("pavement slab patch", slab_patch, "4 m square")
+    st("road tile straight", road_straight, "7.3 m wide, 10 m long along y")
+    st("road tile t junction", road_t, "side arm to +x")
+    st("road tile crossroads", road_x)
+    st("road tile bend", road_bend, "enters at -y edge, leaves at +x edge of 10 m tile")
+    st("pavement tile with kerb", pave_tile, "10 m, kerb on -x side")
+    st("cycle lane tile", cycle_tile, "1.8 m wide, 10 m")
+    st("beer garden table", beer_table)
+    st("beer keg", keg)
+    st("pub blackboard", blackboard)
+    st("outdoor heater", heater)
+    st("ice cream sign", ice_cream_sign)
+    st("fruit crates", fruit_crates)
+    st("shopping basket stack", baskets)
+    st("trolley bay", trolley_bay)
+
+
 
 build()
+build2()
 finish_pack("street2")

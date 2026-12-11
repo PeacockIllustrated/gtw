@@ -1019,6 +1019,22 @@ def finish_pack(tag, render=True):
     scene.render.resolution_x, scene.render.resolution_y = 1800, 1200
     scene.render.filepath = os.path.join(PACK, "preview_%s.jpg" % tag)
     bpy.ops.render.render(write_still=True)
+    # GTW_PAGES=<n>: also render close-up pages of n assets each to /tmp/pages/<tag>_pNN.jpg
+    n = int(os.environ.get("GTW_PAGES", "0") or 0)
+    only = os.environ.get("GTW_ONLY", "")
+    if n:
+        os.makedirs("/tmp/pages", exist_ok=True)
+        scene.render.resolution_x, scene.render.resolution_y = 1500, 1000
+        scene.cycles.samples = 8
+        for k in range(0, len(ASSETS), n):
+            if only and str(k // n) not in only.split(","):
+                continue
+            obs = [o for a in ASSETS[k:k + n] for o in a[3]]
+            lo, hi = bounds(obs)
+            cam.data.ortho_scale = ((hi.x - lo.x) + (hi.y - lo.y)) * 0.75 + (hi.z - lo.z) * 0.6 + 1
+            cam.location = (lo + hi) / 2 + d * 400
+            scene.render.filepath = "/tmp/pages/%s_p%02d.jpg" % (tag, k // n)
+            bpy.ops.render.render(write_still=True)
     return man
 
 

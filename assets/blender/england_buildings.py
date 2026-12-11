@@ -275,10 +275,11 @@ def thatched_cottage(p):
     for x in (-4.4, -2.1, 0.2, 2.2, 4.4):
         p.box(TIMBER_B, (x - .07, 3.0, 0), (x + .07, 3.025, 2.5))
     p.box(TIMBER_B, (-4.5, 3.0, 2.3), (4.5, 3.03, 2.45))
-    p.prism(mat("#9a7f40", .95), [(-.7, 6.0), (0, 6.75), (.7, 6.0), (0, 6.3)][:3], -4.9, 4.9, "x")
-    for s in (-1, 1):
-        with on(p, "+y"):
-            window(p, s * 2.2, 3.6, .8, .7, 2.2 if False else 3.0 - 1.2, sill=False)
+    p.prism(mat("#9a7f40", .95), [(-.7, 6.0), (0, 6.75), (.7, 6.0)], -4.9, 4.9, "x")
+    for x in (-2.2, 2.2):
+        p.box(CREAM, (x - .6, 1.2, 3.3), (x + .6, 2.6, 4.45))
+        p.prism(THATCH, [(x - .85, 4.35), (x + .85, 4.35), (x, 4.95)], 1.0, 2.8, "y")
+        window(p, x, 3.55, .8, .7, 2.6, sill=False)
 
 
 def georgian(p):
@@ -1033,5 +1034,824 @@ bld("wooden fence panel", fence_panel, "1.83 m panel with concrete posts")
 bld("iron railings", railings, "3 m section on a stone plinth")
 bld("farm gate", farm_gate)
 bld("garden gate", garden_gate)
+
+# ---------------------------------------------------------------- landmarks and infrastructure
+STEELG = mat("#3f7d5c", 0.5, 0.4)
+WATER = mat("#3d6b6a", 0.15)
+SOIL = mat("#4a3626", 0.95)
+LEAF = mat("#3f7a34", 0.9)
+SEAT = mat("#1f4fa8", 0.6)
+
+
+def beam(p, m, a, b, t, t2=None):
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    old = p.M.copy()
+    p.M = old @ Matrix.Translation((a + b) / 2) @ d.to_track_quat("X", "Z").to_matrix().to_4x4()
+    t2 = t if t2 is None else t2
+    p.box(m, (-d.length / 2, -t / 2, -t2 / 2), (d.length / 2, t / 2, t2 / 2))
+    p.M = old
+
+
+def hip(p, m, W, D, z0, rise, o=.3, c=(0, 0)):
+    n0 = p._n()
+    a, b, r = W / 2 + o, D / 2 + o, max(W / 2 - D / 2, 0)
+    P = [(-a, -b, z0), (a, -b, z0), (a, b, z0), (-a, b, z0), (-r, 0, z0 + rise), (r, 0, z0 + rise)]
+    V = [p.bm.verts.new(p.M @ Vector((x + c[0], y + c[1], z))) for x, y, z in P]
+    for f in ((0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4), (3, 2, 1, 0)):
+        p.bm.faces.new([V[i] for i in f])
+    p._tag(n0, m)
+
+
+def wins(p, xs, zs, w, h, d, face="+y", **k):
+    with on(p, face):
+        for x in xs:
+            for z in zs:
+                window(p, x, z, w, h, d, **k)
+
+
+def bands(p, W, D, z0, fh, n, m=GLASS, h=1.3, inset=.6):
+    for i in range(n):
+        z = z0 + i * fh
+        p.box(m, (-W / 2 + inset, -D / 2 - .03, z), (W / 2 - inset, D / 2 + .03, z + h))
+        p.box(m, (-W / 2 - .03, -D / 2 + inset, z), (W / 2 + .03, D / 2 - inset, z + h))
+
+
+def cren(p, m, x0, x1, y0, y1, z, n, h=.8, axis="x"):
+    for i in range(n):
+        a = x0 + (x1 - x0) * (i * 2) / (2 * n - 1)
+        b = x0 + (x1 - x0) * (i * 2 + 1) / (2 * n - 1)
+        if axis == "x":
+            p.box(m, (a, y0, z), (b, y1, z + h))
+        else:
+            p.box(m, (y0, a, z), (y1, b, z + h))
+
+
+def fr(a, b, n):
+    return [a + (b - a) * i / (n - 1) for i in range(n)]
+
+
+def arch_bridge(p):
+    p.box(CONC, (-36, -5, 7), (36, 5, 8))
+    p.box(TRIM, (-36, -4, 8), (36, 4, 8.05))
+    az = lambda x: 3 + 24 * (1 - (x / 31) ** 2)
+    xs = fr(-31, 31, 15)
+    for y in (-5.6, 5.6):
+        for a, b in zip(xs, xs[1:]):
+            beam(p, STEELG, (a, y, az(a)), (b, y, az(b)), .9, 1.2)
+        for x in xs[2:-2]:
+            p.box(STEELG, (x - .08, y - .08, 8), (x + .08, y + .08, az(x)))
+        p.box(STEELG, (-36, y - .1, 8), (36, y + .1, 9.1))
+    for x in xs[4:-4]:
+        p.box(STEELG, (x - .2, -5.6, az(x) - .2), (x + .2, 5.6, az(x) + .2))
+    for s in (-1, 1):
+        p.box(STONE_G, (s * 31, -7, 0), (s * 37, 7, 7))
+        for y in (-6, 6):
+            p.box(STONE_G, (s * 32, y - 1.2, 7), (s * 35, y + 1.2, 13))
+            hip(p, SLATE, 3, 2.4, 13, 1.2, .2, (s * 33.5, y))
+
+
+def viaduct(p):
+    for i in range(3):
+        x0 = -15 + i * 10
+        pts = [(x0, 17), (x0 + 10, 17), (x0 + 10, 11)] + [(x0 + 5 + 4 * math.cos(t), 11 + 4 * math.sin(t)) for t in fr(0, math.pi, 9)] + [(x0, 11)]
+        p.prism(BRICK_D, pts, -2.4, 2.4, "y")
+    for x in (-15, -5, 5, 15):
+        p.box(BRICK_D, (x - 1, -2.6, 0), (x + 1, 2.6, 11))
+        p.box(STONE, (x - 1.15, -2.75, 10.6), (x + 1.15, 2.75, 11))
+    for y in (-2.5, 2.2):
+        p.box(STONE, (-15, y, 17), (15, y + .3, 18.1))
+    p.box(mat("#6b6259", .95), (-15, -2.2, 17), (15, 2.2, 17.15))
+
+
+def flyover(p):
+    p.box(CONC, (-20, -6, 7), (20, 6, 8.2))
+    p.box(TRIM, (-20, -5.3, 8.2), (20, 5.3, 8.25))
+    p.box(WHITE, (-20, -.08, 8.25), (20, .08, 8.27))
+    for y in (-6, 5.6):
+        p.box(CONC, (-20, y, 8.2), (20, y + .4, 9.2))
+    p.box(GREY, (-20, -.3, 8.25), (20, .3, 8.9))
+    for x in (-11, 11):
+        p.box(CONC, (x - 1, -5, 6), (x + 1, 5, 7))
+        for y in (-3, 3):
+            p.zc(CONC, .8, 0, 6, x, y, 10)
+    for x in (-15, 0, 15):
+        p.zc(GREY, .1, 9.2, 17, x, -5.8, 6)
+        p.box(GREY, (x - .1, -5.8, 16.9), (x + .1, -3.5, 17.05))
+
+
+def underpass(p):
+    p.box(CONC, (-6, -1.2, 0), (6, 0, 4))
+    p.box(BLACK, (-2, -.05, 0), (2, .03, 2.7))
+    p.box(BLUE, (-2, 0, 2.8), (2, .06, 3.3))
+    p.text(WHITE, "SUBWAY", .32, (0, .07, 3.05))
+    for s in (-1, 1):
+        p.prism(CONC, [(0, 0), (6, 0), (0, 4)], s * 2.3, s * 2.7, "x")
+        p.box(CONC, (s * 6 - .3 * (s > 0), 0, 0), (s * 6 + .3 * (s < 0), .3, 4))
+    for x in fr(-5.9, 5.9, 13):
+        p.box(GREY, (x - .03, -.2, 4), (x + .03, -.14, 5.1))
+    p.box(GREY, (-6, -.22, 5.05), (6, -.12, 5.15))
+
+
+def canal_lock(p):
+    for s in (-1, 1):
+        p.box(STONE_G, (s * 2.2, -14, -3), (s * 4.2, 14, 0.3))
+        p.box(STONE, (s * 2.15, -14, .3), (s * 4.25, 14, .4))
+        for y in (-11, 11):
+            p.zc(BLACK, .15, .4, .9, s * 2.6, y * .5, 8)
+            p.box(BLACK, (s * 2.25 - .06, y - .3, -1.3 if y > 0 else -.6), (s * 2.25 + .06, y + .3, .3))
+    p.box(STONE_G, (-2.2, -14, -3.2), (2.2, 14, -3))
+    p.box(WATER, (-2.2, -11, -3), (2.2, 11, -1.4))
+    p.box(WATER, (-2.2, 11, -3), (2.2, 14, -.2))
+    p.box(WATER, (-2.2, -14, -3), (2.2, -11, -2.4))
+    for y, z in ((11, -3), (-11, -3)):
+        for s in (-1, 1):
+            beam(p, BLACK, (s * 2.2, y, -1.2), (0, y + .9, -1.2), .25, 3.2)
+            beam(p, BLACK, (0, y + .9, .75), (s * 6.5, y - .9, .75), .3, .3)
+            beam(p, WHITE, (s * 5.2, y - .5, .76), (s * 6.5, y - .9, .76), .31, .31)
+
+
+def quay_wall(p):
+    p.box(STONE_G, (-10, -3, -4), (10, 0, 0))
+    p.box(CONC, (-10, -3, 0), (10, .1, .25))
+    for x in fr(-8, 8, 5):
+        p.zc(BLACK, .22, .25, .75, x, -.6, 8, .18)
+        p.zc(BLACK, .3, .75, .85, x, -.6, 8)
+        p.cyl(TYRE, .45, .25, (x + 2, .14, -1.2), "y", 10)
+    p.box(RUST, (-5.3, 0, -4), (-5.25, .1, .25))
+    p.box(RUST, (-4.75, 0, -4), (-4.7, .1, .25))
+    for z in fr(-3.7, 0, 10):
+        p.box(RUST, (-5.3, .03, z), (-4.7, .07, z + .04))
+    p.box(YELLOW, (-10, -.25, .25), (10, -.1, .26))
+
+
+def pier(p):
+    p.box(WOOD, (-4.5, -15, 5), (4.5, 15, 5.3))
+    for y in fr(-13.5, 13.5, 6):
+        for x in (-3.8, 3.8):
+            p.zc(DGREY, .18, -1, 5, x, y, 6)
+        beam(p, DGREY, (-3.8, y, 1), (3.8, y, 4.6), .1)
+        beam(p, DGREY, (3.8, y, 1), (-3.8, y, 4.6), .1)
+    for s in (-1, 1):
+        p.box(WHITE, (s * 4.4 - .04, -15, 6.3), (s * 4.4 + .04, 15, 6.38))
+        for y in fr(-15, 15, 16):
+            p.box(WHITE, (s * 4.4 - .04, y - .04, 5.3), (s * 4.4 + .04, y + .04, 6.3))
+    p.box(WHITE, (-3, -12, 5.3), (3, -3, 8.6))
+    p.box(GLASS, (-3.04, -11, 6.2), (3.04, -4, 7.8))
+    p.box(GLASS, (-2.2, -3.04, 6.2), (2.2, -2.96, 7.8))
+    hip(p, TEAL, 6, 9, 8.6, 1.8, .5, (0, -7.5))
+    p.zc(WHITE, 1.1, 10.2, 11.2, 0, -7.5, 8)
+    p.sphere(TEAL, 1.2, (0, -7.5, 11.2), (1, 1, .9), 10, 6)
+    p.zc(GOLD, .04, 12, 13.5, 0, -7.5, 4)
+    for y in (2, 9):
+        p.zc(BLACK, .06, 5.3, 9, 4.1, y, 6)
+        p.sphere(HEAD, .2, (4.1, y, 9.1), u=6, v=4)
+
+
+def stadium_stand(p):
+    pts = [(-9, 0), (5, 0), (5, 1.2)] + [q for i in range(8) for q in ((5 - i * 1.6, 1.2 + i * 1.3), (5 - (i + 1) * 1.6, 1.2 + i * 1.3))] + [(-9, 10.3)]
+    p.prism(SEAT, pts, -30, 30, "x")
+    p.box(BRICK, (-30.3, -9.6, 0), (30.3, -8.9, 15))
+    for s in (-1, 1):
+        p.prism(CLAD_L, [(-9, 0), (5, 0), (5, 1.2), (-9, 15)], s * 30, s * 30.4, "x")
+    p.prism(CLAD, [(-9.8, 15.5), (7, 17.8), (7, 18.1), (-9.8, 16.2)], -31, 31, "x")
+    for x in fr(-30, 30, 9):
+        beam(p, WHITE, (x, -9, 16.5), (x, 7, 18.6), .25, .6)
+    p.box(WHITE, (-30, 4.9, 1.2), (30, 5.05, 2.1))
+    for x in (-12, 0, 12):
+        p.box(BLACK, (x - 1.3, -4.5, 5.6), (x + 1.3, -4.3, 7.8))
+    p.text(WHITE, "ROVERS", 2.4, (0, -1.1, 6.9), "+y", .02)
+
+
+def cricket_pavilion(p):
+    p.box(WHITE, (-8, -3.5, 0.6), (8, 3.5, 4.2))
+    p.box(BRICK, (-8.1, -3.6, 0), (8.1, 5.6, .6))
+    gable(p, 16, 9, 4.2, 2.6, TILE, WHITE, c=(0, 1))
+    for x in fr(-7.7, 7.7, 8):
+        p.box(WHITE, (x - .07, 5.3, .6), (x + .07, 5.44, 4.2))
+    p.box(WHITE, (-7.8, 5.3, 1.5), (7.8, 5.4, 1.56))
+    wins(p, (-5.5, -2.5, 2.5, 5.5), (1.6,), 1.6, 1.6, 3.5)
+    with on(p, "+y"):
+        door(p, 0, 3.5, DGREEN, 1.4, z=.6)
+    p.prism(WHITE, [(-1.6, 6.2), (1.6, 6.2), (0, 8.3)], 4.6, 5.9, "y")
+    p.cyl(CREAM, .6, .1, (0, 5.92, 7), "y", 12)
+    p.box(BLACK, (-.03, 5.97, 7), (.03, 6.0, 7.45))
+    p.box(BLACK, (0, 5.97, 6.97), (.3, 6.0, 7.03))
+    p.box(BLACK, (9, -1, 0), (13, -.8, 3))
+    p.box(WHITE, (9.3, -.8, 1.6), (12.7, -.76, 2.7))
+    p.box(CONC, (-1.5, 5.6, 0), (1.5, 6.4, .3))
+
+
+def windmill(p):
+    p.zc(WHITE, 4, 0, 11, segs=12, r2=2.6)
+    p.zc(BRICK_D, 4.1, 0, 1, segs=12, r2=3.95)
+    p.sphere(BLACK, 2.9, (0, 0, 11), (1, 1, .75), 12, 6)
+    with on(p, "+y"):
+        door(p, 0, 3.85, DGREEN, fan=False, z=0)
+    for z, r in ((4, 3.45), (7.5, 2.95)):
+        p.box(GLASS, (-.4, r - .3, z), (.4, r + .05, z + 1))
+    p.cyl(BLACK, .25, 1.6, (0, 3, 11.6), "y", 8)
+    for k in range(4):
+        a = k * math.pi / 2 + .5
+        d = Vector((math.cos(a), 0, math.sin(a)))
+        c = Vector((0, 3.7, 11.6))
+        beam(p, WOOD, c, c + d * 9.5, .15)
+        n = Vector((-d.z, 0, d.x))
+        beam(p, CREAM, c + d * 2 + n * .9, c + d * 9.5 + n * .9, .05, 1.7)
+    beam(p, WOOD, (0, -2.5, 11.5), (0, -6.5, 8), .15)
+    p.cyl(WHITE, 1.2, .1, (0, -6.5, 8), "x", 8)
+
+
+def wind_turbine(p):
+    p.zc(WHITE, 2.1, 0, 80, segs=14, r2=1.2)
+    p.box(WHITE, (-1.6, -4.5, 79.5), (1.6, 3, 82.7))
+    p.sphere(WHITE, 1.7, (0, 3.6, 81.1), (1, 1.5, 1), 10, 6)
+    for k in range(3):
+        a = math.pi / 2 + k * 2 * math.pi / 3
+        d = Vector((math.cos(a), 0, math.sin(a)))
+        c = Vector((0, 4, 81.1))
+        beam(p, WHITE, c, c + d * 14, .5, 3)
+        beam(p, WHITE, c + d * 14, c + d * 30, .35, 2.2)
+        beam(p, WHITE, c + d * 30, c + d * 42, .2, 1.2)
+    p.box(DGREY, (-.5, 2, 0), (.5, 2.15, 2.1))
+
+
+def pylon(p):
+    def w(z):
+        return 4.5 - 3.6 * min(z / 30, 1)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            beam(p, GREY, (sx * 4.5, sy * 4.5, 0), (sx * .9, sy * .9, 30), .22)
+            p.box(GREY, (sx * .9 - .1, sy * .9 - .1, 30), (sx * .9 + .1, sy * .9 + .1, 46))
+    zs = (0, 7, 13, 18.5, 23, 27, 30)
+    for a, b in zip(zs, zs[1:]):
+        for s in (-1, 1):
+            beam(p, GREY, (-w(a), s * w(a), a), (w(b), s * w(b), b), .12)
+            beam(p, GREY, (w(a), s * w(a), a), (-w(b), s * w(b), b), .12)
+            beam(p, GREY, (s * w(a), -w(a), a), (s * w(b), w(b), b), .12)
+            beam(p, GREY, (s * w(a), w(a), a), (s * w(b), -w(b), b), .12)
+    for z, L in ((30, 8), (36, 11), (42, 7)):
+        for s in (-1, 1):
+            beam(p, GREY, (s * .9, 0, z + 2.2), (s * L, 0, z), .16)
+            beam(p, GREY, (s * .9, 0, z - .2), (s * L, 0, z), .16)
+            p.zc(GLASS_L, .12, z - 2.6, z, s * L, 0, 6)
+    p.box(GREY, (-.9, -.9, 45.8), (.9, .9, 46))
+    p.zc(GREY, .06, 46, 49, segs=4)
+
+
+def cooling_tower(p):
+    prof = [(0, 42), (20, 36), (45, 29), (70, 25.5), (85, 25), (100, 26.5), (110, 28)]
+    for (z0, r0), (z1, r1) in zip(prof, prof[1:]):
+        p.zc(CONC, r0, z0, z1, segs=24, r2=r1)
+    p.zc(DGREY, 27.6, 109.6, 110.05, segs=24)
+    for k in range(24):
+        a = k * math.pi / 12
+        p.box(DGREY, (41.5 * math.cos(a) - 1.2, 41.5 * math.sin(a) - 1.2, 0), (41.5 * math.cos(a) + 1.2, 41.5 * math.sin(a) + 1.2, 7))
+
+
+def gasholder(p):
+    p.zc(mat("#5d7f76", .6, .3), 18, 0, 20, segs=24)
+    p.zc(mat("#5d7f76", .6, .3), 18, 20, 23, segs=24, r2=2)
+    for k in range(12):
+        a = k * math.pi / 6
+        b = a + math.pi / 6
+        A = Vector((19.5 * math.cos(a), 19.5 * math.sin(a), 0))
+        B = Vector((19.5 * math.cos(b), 19.5 * math.sin(b), 0))
+        p.box(RUST, (A.x - .3, A.y - .3, 0), (A.x + .3, A.y + .3, 30))
+        for z in (10, 20, 29.7):
+            beam(p, RUST, A + Vector((0, 0, z)), B + Vector((0, 0, z)), .3)
+        beam(p, RUST, A + Vector((0, 0, 20)), B + Vector((0, 0, 29.7)), .12)
+        beam(p, RUST, B + Vector((0, 0, 20)), A + Vector((0, 0, 29.7)), .12)
+
+
+def headframe(p):
+    for y in (-2, 2):
+        p.box(DGREY, (-1.6, y - .25, 0), (-1.1, y + .25, 25))
+        p.box(DGREY, (1.1, y - .25, 0), (1.6, y + .25, 25))
+        beam(p, DGREY, (1.4, y, 24), (16, y * 1.6, 0), .5)
+        for a, b in ((0, 6), (6, 12), (12, 18), (18, 24)):
+            beam(p, DGREY, (-1.35, y, a), (1.35, y, b), .15)
+        beam(p, DGREY, (1.35, y, 12), (8.7, y * 1.3, 12), .2)
+    p.box(DGREY, (-3, -3, 25), (3, 3, 25.4))
+    for y in (-1.1, 1.1):
+        p.cyl(RED, 2.6, .25, (0, y, 27.4), "y", 16)
+        p.cyl(DGREY, .25, .5, (0, y, 27.4), "y", 6)
+    for z in fr(6, 24, 4):
+        p.box(DGREY, (-1.6, -2, z), (-1.3, 2, z + .3))
+    p.box(BRICK, (17, -5, 0), (27, 5, 7))
+    gable(p, 10, 10, 7, 2.5, SLATE, BRICK, c=(22, 0), axis="y")
+    p.box(GLASS, (16.96, -3, 3), (17, 3, 5.5))
+    p.box(BRICK_D, (-3.5, -3.5, 0), (3.5, 3.5, 1.2))
+
+
+def shipyard_crane(p):
+    Y = mat("#e8b81a", .5, .3)
+    for x in (-30, 30):
+        for y in (-5, 5):
+            beam(p, Y, (x, y, 0), (x, y * .3, 62), 2.2)
+        p.box(Y, (x - 1.2, -5.5, 0), (x + 1.2, 5.5, 1.6))
+        p.box(Y, (x - 1, -4, 30), (x + 1, 4, 31.5))
+    p.box(Y, (-38, -2.2, 62), (38, 2.2, 69))
+    p.box(DGREY, (-6, -3.2, 60), (0, 3.2, 62))
+    for x in (-4.5, -1.5):
+        p.box(TRIM, (x - .05, -.05, 30), (x + .05, .05, 60))
+    p.box(DGREY, (-5, -.6, 28), (-1, .6, 30))
+    p.text(BLACK, "NORTHSHIP", 4, (0, 2.25, 65.5), "+y", .05)
+
+
+def containers(p):
+    cols = (RUST, BLUE, mat("#1f6f5a", .6), ORANGE, mat("#8f1d1d", .6), GREY, YELLOW)
+    lay = ((0, 0, 0), (0, 1, 0), (0, 2, 0), (1, 0, 0), (1, 1, 0), (0, 0, 1), (0, 1, 1), (1, 0, 1), (0, 0, 2))
+    for i, (r, c, l) in enumerate(lay):
+        x, y, z = (r - .5) * 12.4, (c - 1) * 2.6, l * 2.6
+        m = cols[i % 7]
+        p.box(m, (x - 6.1, y - 1.22, z), (x + 6.1, y + 1.22, z + 2.59))
+        for k in range(12):
+            p.box(m, (x - 5.8 + k, 1.22 + y, z + .2), (x - 5.4 + k, y + 1.26, z + 2.4))
+        p.box(DGREY, (x + 6.1, y - 1.1, z + .15), (x + 6.13, y + 1.1, z + 2.45))
+        for s in (-.5, .5):
+            p.box(CHROME, (x + 6.13, y + s - .02, z + .2), (x + 6.16, y + s + .02, z + 2.4))
+
+
+def lifeboat_station(p):
+    p.box(BRICK, (-6, -9, 0), (6, 9, 6))
+    gable(p, 12, 18, 6, 3.5, SLATE, BRICK, axis="y")
+    p.box(NAVY, (-3.5, 9, 0), (3.5, 9.06, 5))
+    for x in fr(-3.5, 3.5, 6):
+        p.box(WHITE, (x - .04, 9.06, 0), (x + .04, 9.08, 5))
+    p.box(NAVY, (-4, 9, 5.2), (4, 9.08, 6))
+    p.text(WHITE, "LIFEBOATS", .55, (0, 9.09, 5.6))
+    p.prism(CONC, [(9, 0), (30, -3.2), (30, -3.6), (9, -.4)], -3, 3, "x")
+    for x in (-.8, .8):
+        p.prism(RUST, [(9, .1), (30, -3.1), (30, -3.2), (9, 0)], x - .06, x + .06, "x")
+    wins(p, (-5, 0, 5), (2.5,), 1.2, 1.5, 6, "+x")
+    wins(p, (-5, 0, 5), (2.5,), 1.2, 1.5, 6, "-x")
+    p.zc(WHITE, .08, 9.5, 14, 0, -8.5, 6)
+    p.box(ORANGE, (.08, -8.52, 12.6), (1.6, -8.48, 13.6))
+
+
+def car_park(p):
+    for i in range(5):
+        z = i * 2.9
+        p.box(CONC, (-18, -16, z + 2.6), (18, 16, z + 2.9))
+        for a, b in (((-18.1, -16.1), (18.1, -15.9)), ((-18.1, 15.9), (18.1, 16.1)), ((-18.1, -16), (-17.9, 16)), ((17.9, -16), (18.1, 16))):
+            p.box(CLAD_L, (a[0], a[1], z + 2.9), (b[0], b[1], z + 4.0))
+    for x in fr(-17.6, 17.6, 6):
+        for y in fr(-15.6, 15.6, 4):
+            p.box(CONC, (x - .3, y - .3, 0), (x + .3, y + .3, 14.5))
+    p.box(DGREY, (-17.5, -15.5, 0), (17.5, 15.5, .05))
+    p.box(BRICK_Y, (13, 16, 0), (18.5, 20, 17.5))
+    p.box(GLASS, (14.5, 20, 0), (17, 20.05, 16.5))
+    p.box(BLUE, (9.5, 16.1, 4.5), (12.5, 16.25, 7.5))
+    p.text(WHITE, "P", 2.4, (11, 16.27, 6))
+    p.box(BLACK, (-4, 16.02, 0), (4, 16.12, 2.6))
+    p.box(YELLOW, (-4, 16.1, 2.2), (4, 16.2, 2.6))
+
+
+def shopping_centre(p):
+    p.box(BRICK_Y, (-16, -8, 0), (16, 6, 11))
+    flat_roof(p, 32, 14, 11, BRICK_Y)
+    p.box(GLASS_L, (-6, 6, 0), (6, 9, 12.5))
+    for x in fr(-6, 6, 7):
+        p.box(WHITE, (x - .08, 9, 0), (x + .08, 9.06, 12.5))
+    for z in (3.2, 6.4, 9.6, 12.4):
+        p.box(WHITE, (-6, 9, z), (6, 9.07, z + .15))
+    p.box(WHITE, (-7, 6, 12.5), (7, 10, 12.9))
+    p.box(TEAL, (-6, 9.05, 3.4), (6, 9.3, 4.8))
+    p.text(WHITE, "KINGSGATE CENTRE", .8, (0, 9.32, 4.1))
+    p.box(BLACK, (-2.2, 9.02, 0), (2.2, 9.1, 2.8))
+    for s in (-1, 1):
+        p.box(GLASS, (s * 11 - 3.5, 6, .6), (s * 11 + 3.5, 6.05, 3.2))
+        p.box(DGREY, (s * 11 - 3.5, 6, 3.3), (s * 11 + 3.5, 6.1, 4.1))
+
+
+def cinema(p):
+    p.box(CREAM, (-11, -14, 0), (11, 0, 12))
+    flat_roof(p, 22, 14, 12, CREAM, c=(0, -7))
+    p.box(CREAM, (-7, 0, 0), (7, 1.5, 14))
+    p.box(CREAM, (-1.3, 1.5, 0), (1.3, 2.3, 18))
+    p.box(RED, (-.25, 2.3, 8), (.25, 2.45, 17.5))
+    p.box(BLACK, (-7.5, 1.5, 3.4), (7.5, 4, 4.3))
+    p.box(HEAD, (-7.4, 4, 3.5), (7.4, 4.03, 4.2))
+    p.text(RED, "REGENT", 1.5, (-4.2, 1.52, 11), "+y", .05)
+    p.text(RED, "CINEMA", 1.5, (4.2, 1.52, 11), "+y", .05)
+    for x in (-4.5, 4.5):
+        p.box(GLASS, (x - 1.8, 1.5, 0), (x + 1.8, 1.55, 3))
+        p.box(GLASS, (x - 1.5, 1.5, 5.5), (x + 1.5, 1.55, 9))
+    for x in (-9.5, 9.5):
+        p.box(MAROON, (x - 1, 0, 1), (x + 1, .05, 3.2))
+
+
+def portico(p, x, d, w, z0, z1, n, m=STONE, out=3, ped=2.2):
+    for cx in fr(x - w / 2 + .5, x + w / 2 - .5, n):
+        p.zc(m, .42, z0, z1, cx, d + out - .6, 10, .36)
+    p.box(m, (x - w / 2, d, z1), (x + w / 2, d + out, z1 + .8))
+    p.prism(m, [(x - w / 2 - .2, z1 + .8), (x + w / 2 + .2, z1 + .8), (x, z1 + .8 + ped)], d, d + out + .1, "y")
+    p.box(m, (x - w / 2 - .3, d, 0), (x + w / 2 + .3, d + out + 1, z0))
+
+
+def theatre(p):
+    p.box(BRICK, (-11, -16, 0), (11, 0, 13))
+    flat_roof(p, 22, 16, 13, BRICK, STONE, c=(0, -8))
+    p.box(BRICK_D, (-9, -15, 13), (9, -5, 19))
+    portico(p, 0, 0, 12, .6, 8.5, 6, CREAM)
+    for x in (-3.3, 0, 3.3):
+        with on(p, "+y"):
+            door(p, x, 0, MAROON, 1.6, 2.4, z=.6)
+    wins(p, (-8.5, 8.5), (2, 6.5), 1.4, 2.4, 0)
+    p.box(MAROON, (-5.5, 3.1, 7), (5.5, 3.2, 8.3))
+    p.text(GOLD, "PLAYHOUSE", .9, (0, 3.22, 7.65))
+
+
+def town_hall(p):
+    p.box(STONE, (-14, -8, 0), (14, 8, 12))
+    p.box(STONE_G, (-14.2, -8.2, 0), (14.2, 8.2, 1))
+    hip(p, SLATE, 28, 16, 12.5, 4, .2)
+    p.box(STONE, (-14.3, -8.3, 12), (14.3, 8.3, 12.5))
+    portico(p, 0, 8, 10, 1, 9.5, 6)
+    wins(p, (-11.5, -8.5, 8.5, 11.5), (2, 7), 1.5, 2.8, 8)
+    wins(p, (-5.5, 0, 5.5), (2, 7), 1.5, 2.8, 8, "+x")
+    wins(p, (-5.5, 0, 5.5), (2, 7), 1.5, 2.8, 8, "-x")
+    with on(p, "+y"):
+        door(p, 0, 8, BLACK, 2, 3, z=1)
+    p.box(STONE, (-2.5, -2.5, 12), (2.5, 2.5, 27))
+    p.box(STONE, (-2.8, -2.8, 27), (2.8, 2.8, 27.5))
+    for f in ("+y", "-y", "+x", "-x"):
+        with on(p, f):
+            p.cyl(WHITE, 1.6, .1, (0, 2.52, 23.5), "y", 16)
+            p.box(BLACK, (-.06, 2.58, 23.5), (.06, 2.62, 24.8))
+            p.box(BLACK, (0, 2.58, 23.44), (.9, 2.62, 23.56))
+            p.box(TRIM, (-.6, 2.5, 18), (.6, 2.55, 20.5))
+    hip(p, mat("#5f8f7c", .6), 5, 5, 27.5, 5, .2)
+    p.zc(GOLD, .06, 32, 35, segs=4)
+
+
+def library(p):
+    p.box(BRICK, (-10, -7, 0), (10, 7, 8))
+    p.box(STONE, (-10.15, -7.15, 0), (10.15, 7.15, .8))
+    p.box(STONE, (-10.15, -7.15, 7.6), (10.15, 7.15, 8.3))
+    hip(p, SLATE, 20, 14, 8.3, 3.2, .3)
+    p.box(STONE, (-2.6, 7, 0), (2.6, 7.6, 9.6))
+    p.prism(STONE, [(-3, 9.6), (3, 9.6), (0, 11.4)], 7, 7.7, "y")
+    with on(p, "+y"):
+        door(p, 0, 7.6, DGREEN, 1.8, 2.6, z=.8)
+    p.text(TRIM, "PUBLIC LIBRARY", .5, (0, 7.62, 5.2), "+y", .03)
+    wins(p, (-7.6, -5, 5, 7.6), (1.8,), 1.4, 4.2, 7)
+    wins(p, (-4, 0, 4), (1.8,), 1.4, 4.2, 10, "+x")
+    wins(p, (-4, 0, 4), (1.8,), 1.4, 4.2, 10, "-x")
+
+
+def hospital(p):
+    p.box(CLAD_L, (-25, -8, 0), (25, 8, 22))
+    bands(p, 50, 16, 1.2, 3.6, 6, h=1.7, inset=1)
+    flat_roof(p, 50, 16, 22, CLAD_L)
+    p.box(GREY, (-6, -4, 22.4), (6, 4, 25))
+    p.box(BRICK_Y, (-25, 8, 0), (-5, 18, 7.5))
+    flat_roof(p, 20, 10, 7.5, BRICK_Y, c=(-15, 13))
+    p.box(GLASS, (-23, 18, 1.2), (-7, 18.05, 2.8))
+    p.box(GLASS, (-23, 18, 4.6), (-7, 18.05, 6.2))
+    p.box(WHITE, (2, 8, 3.6), (14, 15, 4))
+    for x in (3, 13):
+        p.zc(GREY, .2, 0, 3.6, x, 14, 8)
+    p.box(GLASS, (5, 8, 0), (11, 8.05, 3))
+    p.box(BLUE, (2, 15, 3.5), (14, 15.1, 4.5))
+    p.text(WHITE, "ST AIDANS HOSPITAL", .6, (8, 15.12, 4))
+    p.box(RED, (16, 8.02, 0), (22, 8.2, 3.4))
+    p.text(WHITE, "A + E", .9, (19, 8.22, 2.4))
+
+
+def university(p):
+    p.box(BRICK, (-22, -7, 0), (22, 7, 12))
+    gable(p, 44, 14, 12, 4, SLATE, BRICK)
+    for s in (-1, 1):
+        p.box(BRICK, (s * 22 - 5, -9, 0), (s * 22 + 5, 10, 12))
+        gable(p, 10, 19, 12, 4.5, SLATE, BRICK, axis="y", c=(s * 22, .5))
+        wins(p, (s * 22,), (2, 6.5), 3, 3, 10, frame=STONE)
+    p.box(BRICK, (-4, 5, 0), (4, 10, 28))
+    p.box(STONE, (-4.2, 4.8, 27), (4.2, 10.2, 28))
+    cren(p, STONE, -4.2, 4.2, 9.8, 10.2, 28, 4)
+    cren(p, STONE, -4.2, 4.2, 4.8, 5.2, 28, 4)
+    hip(p, mat("#5f8f7c", .6), 6, 3, 28, 4, .2, (0, 7.5))
+    p.box(STONE, (-2, 10, 0), (2, 10.3, 6))
+    p.box(BLACK, (-1.2, 10.3, 0), (1.2, 10.35, 4.4))
+    p.cyl(WHITE, 1.5, .1, (0, 10.02, 22), "y", 14)
+    p.box(GLASS, (-1, 10, 9), (1, 10.05, 17))
+    wins(p, fr(-15, -6.5, 4) + fr(6.5, 15, 4), (1.6, 5.2, 8.8), 1.3, 2.3, 7, frame=STONE)
+
+
+def cathedral(p):
+    p.box(STONE, (-7, -30, 0), (7, 30, 22))
+    gable(p, 14, 60, 22, 8, mat("#7d8a86", .6), STONE, axis="y")
+    for s in (-1, 1):
+        p.box(STONE, (s * 12.5 - 5.5, -30, 0), (s * 12.5 + 5.5, 20, 10))
+        p.prism(mat("#7d8a86", .6), [(s * 7, 13), (s * 18.2, 10), (s * 18.2, 10.3), (s * 7, 13.3)] [::s], -30, 20, "y")
+        p.box(STONE, (s * 16 - 9, -12, 0), (s * 16 + 9, 0, 22))
+        gable(p, 18, 12, 22, 8, mat("#7d8a86", .6), STONE, c=(s * 16, -6))
+        p.box(GLASS, (s * 25, -8, 6), (s * 25.06, -4, 19))
+        p.box(STONE, (s * 10.5 - 4.5, 21, 0), (s * 10.5 + 4.5, 30.5, 42))
+        cren(p, STONE, s * 10.5 - 4.5, s * 10.5 + 4.5, 30.1, 30.5, 42, 4, 1.5)
+        cren(p, STONE, s * 10.5 - 4.5, s * 10.5 + 4.5, 21, 21.4, 42, 4, 1.5)
+        p.box(TRIM, (s * 10.5 - 1.2, 30.5, 30), (s * 10.5 + 1.2, 30.56, 38))
+        for y in fr(-27, 17, 8):
+            p.box(GLASS, (s * 18, y - 1, 2.5), (s * 18.06, y + 1, 8))
+            p.box(GLASS, (s * 7, y - 1, 14), (s * 7.06, y + 1, 20))
+            beam(p, STONE, (s * 18.6, y + 2.75, 0), (s * 18.6, y + 2.75, 12), .9, 1.2)
+    p.box(STONE, (-8, -14, 22), (8, 2, 52))
+    cren(p, STONE, -8, 8, 1.5, 2, 52, 6, 2)
+    cren(p, STONE, -8, 8, -14, -13.5, 52, 6, 2)
+    for f in ("+y", "-y", "+x", "-x"):
+        with at(p, 0, -6), on(p, f):
+            for x in (-3.5, 3.5):
+                p.box(TRIM, (x - 1.3, 8, 36), (x + 1.3, 8.06, 47))
+    p.box(GLASS, (-3.5, 30, 12), (3.5, 30.06, 24))
+    p.box(BLACK, (-2.2, 30, 0), (2.2, 30.08, 6.5))
+    p.prism(STONE, [(-3.2, 6.5), (3.2, 6.5), (0, 10)], 30, 30.5, "y")
+
+
+def gatehouse(p):
+    for s in (-1, 1):
+        p.zc(STONE_G, 4, 0, 15, s * 6, 2, 12)
+        p.zc(STONE_G, 4.4, 15, 15.6, s * 6, 2, 12)
+        for k in range(6):
+            a = k * math.pi / 3
+            x, y = s * 6 + 4.1 * math.cos(a), 2 + 4.1 * math.sin(a)
+            p.box(STONE_G, (x - .7, y - .7, 15.6), (x + .7, y + .7, 16.8))
+        for z in (5, 10):
+            p.box(BLACK, (s * 6 - .12, 5.9, z), (s * 6 + .12, 6.02, z + 1.6))
+    p.box(STONE_G, (-6, -4, 0), (6, 3, 12.5))
+    p.box(STONE_G, (-6, 2.6, 12.5), (6, 3.2, 13))
+    cren(p, STONE_G, -3, 3, 2.7, 3.2, 13, 3, 1.1)
+    cren(p, STONE_G, -6, 6, -4, -3.5, 12.5, 6, 1.1)
+    pts = [(-2, 0), (2, 0), (2, 3.5)] + [(2 * math.cos(t), 3.5 + 2.2 * math.sin(t)) for t in fr(0, math.pi, 7)][1:-1] + [(-2, 3.5)]
+    p.prism(BLACK, pts, 2.9, 3.05, "y")
+    for x in fr(-1.7, 1.7, 6):
+        p.box(WOOD, (x - .06, 3.05, 3.2), (x + .06, 3.12, 5.6))
+    p.box(WOOD, (-1.9, 3.05, 3.3), (1.9, 3.13, 3.45))
+    p.box(GLASS, (-.6, 3, 8), (.6, 3.05, 10))
+    p.zc(WHITE, .08, 16.8, 21, 6, 2, 5)
+    p.box(RED, (6.08, 1.98, 19.4), (8.4, 2.02, 20.9))
+
+
+def stately_home(p):
+    p.box(STONE, (-20, -7, 0), (20, 7, 11.5))
+    p.box(STONE, (-20.2, -7.2, 11.5), (20.2, 7.2, 12.6))
+    hip(p, SLATE, 38, 12, 12.6, 2.5, 0)
+    for s in (-1, 1):
+        p.box(STONE, (s * 28 - 8, -5.5, 0), (s * 28 + 8, 5.5, 8))
+        p.box(STONE, (s * 28 - 8.15, -5.65, 8), (s * 28 + 8.15, 5.65, 8.8))
+        wins(p, [s * 28 + q for q in (-5.5, -2, 2, 5.5)], (1.2, 4.6), 1.3, 2.4, 5.5)
+        for x in (s * 12, s * 17):
+            chimney(p, x, 0, 13, 16.5, STONE, 3, 1.6)
+    portico(p, 0, 7, 12, 1.2, 9.5, 6, out=3.5, ped=2.6)
+    wins(p, (-17.5, -14, -10.5, -7.5, 7.5, 10.5, 14, 17.5), (1.4, 5, 8.6), 1.3, 2.3, 7)
+    wins(p, (-4, 0, 4), (5, 8.6), 1.3, 2.3, 7)
+    with on(p, "+y"):
+        door(p, 0, 7, BLACK, 1.8, 2.8, z=1.2)
+    p.box(GLASS, (-17, -7.05, 1.5), (17, -7, 4))
+    p.box(GLASS, (-17, -7.05, 5.5), (17, -7, 8))
+
+
+def stone_circle(p):
+    M = mat("#8f8c84", .95)
+    for k in range(12):
+        if k == 7:
+            continue
+        a = k * math.pi / 6
+        with at(p, 9 * math.cos(a), 9 * math.sin(a)):
+            old = p.M.copy()
+            p.M = old @ Matrix.Rotation(a + math.pi / 2 + .2 * math.sin(k * 3), 4, "Z") @ Matrix.Rotation(.06 * math.sin(k * 5), 4, "Y")
+            h = 3.6 + .7 * math.sin(k * 2.3)
+            p.box(M, (-1, -.45, -.3), (1, .45, h * .6))
+            p.box(M, (-.85, -.4, h * .6), (.8, .38, h))
+            p.M = old
+    for k in (0, 1, 2):
+        a, b = k * math.pi / 6, (k + 1) * math.pi / 6
+        beam(p, M, (9 * math.cos(a), 9 * math.sin(a), 4.3), (9 * math.cos(b), 9 * math.sin(b), 4.3), 1, .7)
+    old = p.M.copy()
+    p.M = old @ Matrix.Rotation(.5, 4, "Z")
+    p.box(M, (-2.2, -.9, 0), (2.2, .9, .6))
+    p.M = old
+
+
+def city_wall(p):
+    p.box(STONE, (-10, -1.3, 0), (10, 1.3, 6))
+    p.box(STONE_G, (-10, -1.5, 0), (10, 1.5, .8))
+    p.box(STONE, (-10, .8, 6), (10, 1.3, 7))
+    cren(p, STONE, -10, 10, .8, 1.3, 7, 9, .9)
+    p.box(STONE, (-10, -1.3, 6), (10, -1.1, 6.9))
+    p.zc(STONE, 3, 0, 9, 0, 1.5, 10)
+    for k in range(5):
+        a = k * math.pi / 4
+        p.box(STONE, (3 * math.cos(a) - .5, 1.5 + 3 * math.sin(a) - .5, 9), (3 * math.cos(a) + .5, 1.5 + 3 * math.sin(a) + .5, 10))
+    p.box(BLACK, (-.1, 4.4, 4), (.1, 4.52, 5.5))
+    p.prism(STONE, [(-1.1, 0), (-5, 0), (-1.1, 6)], -8, -6.8, "x")
+
+
+def market_hall(p):
+    p.box(BRICK, (-12, -18, 0), (12, 18, 7))
+    gable(p, 24, 36, 7, 5, SLATE, BRICK, axis="y")
+    p.box(GLASS_L, (-2.5, -17, 11.2), (2.5, 17, 12.6))
+    gable(p, 5, 34, 12.6, 1, SLATE, axis="y", o=.3)
+    pts = [(-3, 0), (3, 0), (3, 4)] + [(3 * math.cos(t), 4 + 3 * math.sin(t)) for t in fr(0, math.pi, 7)][1:-1] + [(-3, 4)]
+    p.prism(GLASS, pts, 18, 18.06, "y")
+    p.box(STONE, (-3.6, 18, 0), (-3, 18.3, 7.6))
+    p.box(STONE, (3, 18, 0), (3.6, 18.3, 7.6))
+    p.box(DGREEN, (-5, 18, 7.6), (5, 18.2, 8.8))
+    p.text(GOLD, "MARKET HALL", .75, (0, 18.22, 8.2))
+    wins(p, (-8.5, 8.5), (2.2,), 2.2, 3.2, 18)
+    wins(p, fr(-14, 14, 5), (2.2,), 2.2, 3.2, 12, "+x")
+    wins(p, fr(-14, 14, 5), (2.2,), 2.2, 3.2, 12, "-x")
+
+
+def signal_box(p):
+    p.box(BRICK, (-4, -1.8, 0), (4, 1.8, 2.8))
+    p.box(CREAM, (-4.05, -1.85, 2.8), (4.05, 1.85, 5.4))
+    p.box(GLASS, (-3.8, 1.85, 3.7), (3.8, 1.9, 5.0))
+    p.box(GLASS, (-4.1, -1.2, 3.7), (-4.05, 1.6, 5.0))
+    p.box(GLASS, (4.05, -1.2, 3.7), (4.1, 1.6, 5.0))
+    for x in fr(-3.8, 3.8, 9):
+        p.box(MAROON, (x - .04, 1.9, 3.7), (x + .04, 1.93, 5.0))
+    p.box(MAROON, (-4.1, 1.85, 3.5), (4.1, 1.95, 3.7))
+    gable(p, 8.1, 3.7, 5.4, 1.5, SLATE, CREAM, o=.4, ov=.4)
+    for i in range(9):
+        p.box(WOOD, (4.1, -1.7 + i * .3, .3 * i), (5, -1.4 + i * .3, .3 * i + .08))
+    p.box(WOOD, (4.1, 1, 2.7), (5, 1.8, 2.8))
+    p.box(MAROON, (4.05, 1.1, 2.8), (4.1, 1.75, 4.8))
+    p.box(WHITE, (-1.6, 1.86, 3.0), (1.6, 1.9, 3.4))
+    p.text(BLACK, "MOORFOOT JN", .22, (0, 1.91, 3.2))
+    wins(p, (-2, 2), (.9,), .9, 1.0, 1.8)
+    chimney(p, -3, -1.2, 5.4, 7.4, pots=1, w=.6)
+
+
+def bus_station(p):
+    p.box(DGREY, (-18, -6, 0), (18, 6, .12))
+    p.box(CLAD_L, (-18, -3.5, 4.2), (18, 4.5, 4.5))
+    p.box(BLUE, (-18.05, 4.5, 4.0), (18.05, 4.6, 4.7))
+    for x in fr(-16, 16, 6):
+        p.zc(GREY, .15, .12, 4.2, x, 3.6, 8)
+        p.zc(GREY, .15, .12, 4.2, x, -2.6, 8)
+        p.box(GLASS, (x - 2, -3.1, .3), (x + 2, -3.05, 2.4))
+        p.box(WOOD, (x - 1.4, -2.9, .5), (x + 1.4, -2.5, .58))
+    for i, x in enumerate(fr(-13, 13, 5)):
+        p.zc(GREY, .05, .12, 3, x, 4.3, 6)
+        p.box(YELLOW, (x - .4, 4.3, 2.6), (x + .4, 4.34, 3.3))
+        p.text(BLACK, "ABCDE"[i], .5, (x, 4.35, 2.95))
+        beam(p, WHITE, (x - 3.2, 4.8, .13), (x - 2, 9, .13), .12, .02)
+    p.box(BRICK_Y, (-18, -6, .12), (-12, -3.5, 3.4))
+    p.box(GLASS, (-17.3, -3.5, 1.2), (-12.7, -3.45, 2.6))
+    p.text(WHITE, "BUS STATION", .45, (0, 4.62, 4.35))
+
+
+def allotments(p):
+    p.box(LEAF, (-10, -7, 0), (10, 7, .04))
+    k = 0
+    for x in (-7.5, -2.5, 2.5, 7.5):
+        for y in (-3.6, 3.6):
+            p.box(SOIL, (x - 2.1, y - 2.9, .04), (x + 2.1, y + 2.9, .14))
+            for r in range(4):
+                if (k + r) % 3 == 0:
+                    for q in fr(y - 2.4, y + 2.4, 5):
+                        beam(p, WOOD, (x - 1.8 + r * 1.1, q - .3, .1), (x - 1.8 + r * 1.1, q, 1.9), .03)
+                        beam(p, WOOD, (x - 1.8 + r * 1.1, q + .3, .1), (x - 1.8 + r * 1.1, q, 1.9), .03)
+                else:
+                    p.box(LEAF, (x - 1.95 + r * 1.1, y - 2.6, .14), (x - 1.55 + r * 1.1, y + 2.6, .3 + .1 * ((k + r) % 2)))
+            k += 1
+    for x, y, m in ((-8.6, 6, DGREEN), (3.4, -6, WOOD), (8.4, 6, BLUE)):
+        p.box(m, (x - 1, y - .8, 0), (x + 1, y + .8, 1.9))
+        p.prism(FELT, [(y - .95, 1.85), (y + .95, 1.85), (y, 2.4)], x - 1.1, x + 1.1, "x")
+        p.zc(mat("#2a5a8a", .6), .3, 0, .9, x + 1.4, y, 8)
+    p.box(GLASS_L, (-4.6, 5.9, 0), (-1.8, 6.9, 1.6))
+    for y in (-7, 7):
+        for x in fr(-10, 10, 9):
+            p.box(WOOD, (x - .04, y - .04, 0), (x + .04, y + .04, 1.1))
+        p.box(GREY, (-10, y - .01, .3), (10, y + .01, 1.0))
+
+
+def static_caravan(p):
+    C = mat("#dfe3d3", .5)
+    p.box(C, (-5.5, -1.85, .6), (5.5, 1.85, 2.9))
+    p.box(mat("#6f7f5f", .6), (-5.52, -1.87, .6), (5.52, 1.87, 1.1))
+    gable(p, 11, 3.7, 2.9, .5, DGREY, C, o=.1, ov=.1, t=.06)
+    p.box(DGREY, (-5.3, -1.6, .25), (5.3, 1.6, .6))
+    for x in (-.5, .5):
+        for y in (-1.5, 1.5):
+            p.cyl(TYRE, .3, .2, (x * 1.4, y, .3), "y", 10)
+    for x in (-4, 4):
+        p.box(CONC, (x - .2, -1.4, 0), (x + .2, 1.4, .25))
+    wins(p, (-3.8, -1.6, 3.6), (1.4,), 1.3, 1.0, 1.85, sill=False)
+    wins(p, (-3, 3), (1.4,), 1.3, 1.0, 1.85, "-y", sill=False)
+    p.box(GLASS, (-5.56, -1.4, 1.3), (-5.5, 1.4, 2.5))
+    p.box(WHITE, (.9, 1.85, .6), (1.75, 1.9, 2.6))
+    p.box(WOOD, (-.2, 1.85, .45), (3, 3.6, .6))
+    for x in (-.2, 3):
+        p.box(WOOD, (x - .05, 1.9, 0), (x + .05, 3.6, 1.5))
+    p.box(WOOD, (-.2, 3.55, 1.4), (3, 3.6, 1.5))
+    p.box(WOOD, (3, 2.2, .2), (3.6, 3.2, .3))
+    p.zc(ORANGE, .2, 0, 1.2, -5.9, 1, 8)
+
+
+def glass_tower(p):
+    G = mat("#5f8ea3", .08, .3)
+    p.box(G, (-15, -15, 0), (15, 15, 120))
+    for z in fr(8, 120, 15):
+        p.box(CLAD_L, (-15.06, -15.06, z - .25), (15.06, 15.06, z))
+    for x in fr(-15, 15, 7):
+        p.box(CLAD_L, (x - .15, -15.1, 0), (x + .15, 15.1, 120))
+        p.box(CLAD_L, (-15.1, x - .15, 0), (15.1, x + .15, 120))
+    p.box(DGREY, (-9, -9, 120), (9, 9, 125))
+    p.box(G, (-12, -12, 120), (12, 0, 132))
+    p.zc(GREY, .25, 125, 150, 5, 5, 5)
+    p.box(BLACK, (-5, 15.1, 0), (5, 15.25, 5))
+    p.box(CLAD_L, (-7, 15, 5), (7, 19, 5.5))
+
+
+def apartments(p):
+    p.box(BRICK_Y, (-13, -7, 0), (13, 7, 19))
+    p.box(CLAD, (-13.05, -7.05, 16), (13.05, 7.05, 19))
+    flat_roof(p, 26, 14, 19, CLAD)
+    p.box(DGREY, (-3, -3, 19.4), (3, 3, 21.5))
+    for i in range(6):
+        z = .2 + i * 3.15
+        for x in (-9.5, -4.2, 4.2, 9.5):
+            p.box(GLASS, (x - 1.6, 7, z + .1), (x + 1.6, 7.05, z + 2.3))
+            p.box(GLASS, (x - 1.3, -7.05, z + .9), (x + 1.3, -7, z + 2.3))
+            if i:
+                p.box(CONC, (x - 2, 7, z - .1), (x + 2, 8.5, z + .05))
+                p.box(GLASS_L, (x - 2, 8.44, z + .05), (x + 2, 8.5, z + 1.15))
+                for s in (-2, 1.94):
+                    p.box(GLASS_L, (x + s, 7, z + .05), (x + s + .06, 8.5, z + 1.15))
+        p.box(GLASS, (-1.2, 7, z + .3), (1.2, 7.05, z + 2.6))
+        for s in (-1, 1):
+            p.box(GLASS, (s * 13, -4 - .8, z + .9), (s * 13.05, -4 + .8, z + 2.3))
+            p.box(GLASS, (s * 13, 3.2, z + .9), (s * 13.05, 4.8, z + 2.3))
+    p.box(WHITE, (-2.2, 7, 2.9), (2.2, 9, 3.1))
+    p.box(BLACK, (-1, 7.05, 0), (1, 7.1, 2.3))
+
+
+def newbuild(wall, roofm, hipped, doorc, garage):
+    def f(p):
+        W, D, H = 6.4, 7.6, 5.2
+        p.box(wall, (-W / 2, -D / 2, 0), (W / 2, D / 2, H))
+        if hipped:
+            hip(p, roofm, W, D, H, 2.3, .35)
+        else:
+            gable(p, W, D, H, 2.6, roofm, wall)
+        p.box(WHITE, (-W / 2 - .36, -D / 2 - .36, H - .2), (W / 2 + .36, D / 2 + .36, H)) if hipped else None
+        wins(p, (-1.6, 1.6), (3.3,), 1.1, 1.2, D / 2)
+        wins(p, (1.4,), (.8,), 1.6, 1.4, D / 2)
+        wins(p, (-1.6, 1.6), (.8, 3.3), 1.1, 1.2, D / 2, "-y")
+        with on(p, "+y"):
+            door(p, -1.6, D / 2, doorc, fan=False)
+        p.prism(roofm, [(-2.5, 2.5), (-.7, 2.5), (-1.6, 3.05)], D / 2, D / 2 + .9, "y")
+        for x in (-2.4, -.8):
+            p.box(WHITE, (x - .05, D / 2 + .75, .15), (x + .05, D / 2 + .85, 2.5))
+        gutters(p, W, D, H) if not hipped else None
+        if garage:
+            p.box(wall, (W / 2, -1.5, 0), (W / 2 + 3, 3.3, 2.6))
+            gable(p, 3, 4.8, 2.6, 1.1, roofm, wall, axis="y", c=(W / 2 + 1.5, .9), o=.15)
+            p.box(WHITE, (W / 2 + .3, 3.3, 0), (W / 2 + 2.7, 3.35, 2.15))
+    return f
+
+
+bld("steel arch road bridge", arch_bridge, "green through-arch river crossing, 72 m, deck at 8 m")
+bld("stone railway viaduct section", viaduct, "three 10 m arches, track bed at 17 m; tiles along x")
+bld("motorway flyover section", flyover, "40 m concrete deck on piers, tiles along x")
+bld("pedestrian underpass portal", underpass)
+bld("canal lock", canal_lock, "narrow lock, chamber along y, ground level at z=0")
+bld("harbour quay wall", quay_wall, "20 m section with bollards, water side +y")
+bld("seaside pier section", pier, "30 m of deck with a pavilion, along y")
+bld("football stadium stand", stadium_stand, "60 m stand, pitch side +y")
+bld("cricket pavilion", cricket_pavilion)
+bld("windmill", windmill, "tower mill with four sails")
+bld("wind turbine", wind_turbine, "80 m hub height")
+bld("electricity pylon", pylon, "46 m lattice tower, lines run along y")
+bld("cooling tower", cooling_tower, "110 m power station cooling tower")
+bld("gasholder", gasholder)
+bld("colliery headframe", headframe, "winding headframe and winding house")
+bld("shipyard gantry crane", shipyard_crane, "70 m gantry crane")
+bld("container stack", containers)
+bld("lifeboat station", lifeboat_station, "boathouse with slipway on +y")
+bld("multi storey car park", car_park)
+bld("shopping centre entrance", shopping_centre)
+bld("cinema", cinema, "art deco cinema")
+bld("theatre", theatre)
+bld("town hall", town_hall, "with clock tower")
+bld("library", library)
+bld("hospital block", hospital)
+bld("university building", university, "redbrick with clock tower")
+bld("cathedral", cathedral, "simple gothic cathedral, west front +y")
+bld("castle gatehouse", gatehouse)
+bld("stately home", stately_home)
+bld("stone circle", stone_circle)
+bld("city wall section", city_wall, "20 m of medieval wall with a tower")
+bld("market hall", market_hall)
+bld("railway signal box", signal_box)
+bld("bus station", bus_station)
+bld("allotment plots", allotments)
+bld("static caravan", static_caravan)
+bld("glass office tower", glass_tower, "120 m")
+bld("apartment block balconies", apartments)
+bld("new build house hipped", newbuild(BRICK, TILE, True, NAVY, False))
+bld("new build house garage", newbuild(BRICK_Y, SLATE, False, DGREEN, True))
 
 finish_pack("buildings")

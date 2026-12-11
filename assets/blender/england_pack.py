@@ -95,14 +95,17 @@ class Part:
         self.M = Matrix.Identity(4)
 
     def _n(self):
-        return len(self.bm.faces)
+        # the faces that exist now; bmesh operators do not keep creation order
+        return set(self.bm.faces)
+
+    def _new(self, n0):
+        return [f for f in self.bm.faces if f not in n0]
 
     def _tag(self, n0, m, smooth=False):
         if m not in self.mats:
             self.mats.append(m)
         k = self.mats.index(m)
-        self.bm.faces.ensure_lookup_table()
-        for f in self.bm.faces[n0:]:
+        for f in self._new(n0):
             f.material_index = k
             f.smooth = smooth
 
@@ -120,8 +123,7 @@ class Part:
         bmesh.ops.create_cone(self.bm, cap_ends=True, segments=segs, radius1=r, radius2=r if r2 is None else r2, depth=h, matrix=mx)
         self._tag(n0, m, False)
         if smooth:
-            self.bm.faces.ensure_lookup_table()
-            for f in self.bm.faces[n0:]:
+            for f in self._new(n0):
                 if len(f.verts) == 4:
                     f.smooth = True
 
@@ -260,8 +262,6 @@ def car(name, L, W, H, paint, *, g=0.17, belt=0.92, hood=0.78, ws_base=1.25, ws_
         # mirrors, sills, arches
         b.box(P, (sx * (hw - 0.02), Y(ws_base + 0.22), belt + 0.03), (sx * (hw + 0.14), Y(ws_base + 0.12), belt + 0.14))
         b.box(TRIM, (sx * (hw - 0.01), Y(axle_r - wheel_r), g - 0.01), (sx * (hw + 0.012), Y(axle_f + wheel_r), g + 0.07))
-        for a in (axle_f, axle_r):
-            b.cyl(TRIM, wheel_r + 0.055, 0.03, (sx * hw, Y(a), wheel_r), "x", 16)
         # door seams
         for s in [ws_base + 0.02] + list(pillars):
             if s < win_to + 0.5:
@@ -273,7 +273,7 @@ def car(name, L, W, H, paint, *, g=0.17, belt=0.92, hood=0.78, ws_base=1.25, ws_
     root = b.finish()
     objs = [root]
     for nm, a, sx in (("wheel fl", axle_f, -1), ("wheel fr", axle_f, 1), ("wheel rl", axle_r, -1), ("wheel rr", axle_r, 1)):
-        objs.append(wheel(f"{name} {nm}", wheel_r, 0.21, (sx * (hw - 0.125), Y(a), wheel_r), root))
+        objs.append(wheel(f"{name} {nm}", wheel_r, 0.21, (sx * (hw - 0.1), Y(a), wheel_r), root))
     register("vehicles", name, objs, note)
 
 
@@ -386,15 +386,13 @@ def bus(name, paint, double):
         b.box(TAIL, (sx * (hw - 0.3), Y(L + 0.015), 0.7), (sx * (hw - 0.08), Y(L - 0.02), 1.25))
         b.box(AMBER, (sx * (hw - 0.3), Y(L + 0.015), 1.27), (sx * (hw - 0.08), Y(L - 0.02), 1.45))
         b.box(TRIM, (sx * (hw + 0.05), Y(0.25), 2.0), (sx * (hw + 0.3), Y(0.15), 2.45))
-        for a in (2.45, L - 2.9):
-            b.cyl(TRIM, 0.6, 0.03, (sx * hw, Y(a), 0.5), "x", 18)
     b.box(TRIM, (-0.9, Y(L + 0.012), 0.55), (0.9, Y(L - 0.01), 1.4))
     b.box(PLATE_W, (-0.26, Y(0.0), 0.4), (0.26, Y(-0.02), 0.51))
     b.box(PLATE_Y, (-0.26, Y(L + 0.03), 0.36), (0.26, Y(L), 0.47))
     root = b.finish()
     objs = [root]
     for nm, a, sx in (("wheel fl", 2.45, -1), ("wheel fr", 2.45, 1), ("wheel rl", L - 2.9, -1), ("wheel rr", L - 2.9, 1)):
-        objs.append(wheel(f"{name} {nm}", 0.5, 0.32, (sx * (hw - 0.19), Y(a), 0.5), root))
+        objs.append(wheel(f"{name} {nm}", 0.5, 0.32, (sx * (hw - 0.15), Y(a), 0.5), root))
     register("vehicles", name, objs, "double-decker city bus, doors on the nearside (left)" if double else "single-decker bus")
 
 
